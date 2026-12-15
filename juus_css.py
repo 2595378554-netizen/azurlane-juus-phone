@@ -174,6 +174,39 @@ details[open] summary:after{transform:rotate(180deg)}
 .edits{gap:3px}.edits button{padding:3px 5px;border:0;background:none;font-size:11px;color:var(--hint)}
 .sendrow{flex:none;padding:10px 12px;background:var(--card);border-top:1px solid var(--line)}
 .sendrow input{flex:1}.sendrow button{flex:none}
+.sendrow .smile-button{border:none;background:none;color:var(--blue2);padding:6px 1px}
+.smile-button .ico{width:27px;height:27px}
+.smile-button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sticker-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 4px;margin:10px 0}
+.sticker-tabs button{font-size:12px;white-space:nowrap;padding:7px 0;border-radius:10px}
+.sticker-tabs .on{background:var(--blue);color:var(--card);border-color:transparent}
+#sticker-results{display:flex;flex-direction:column;height:clamp(110px,calc(86dvh - 225px),478px)}
+#sticker-results>.sm{align-self:flex-end}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;min-height:0;
+ overflow-y:auto;overscroll-behavior:contain;padding:4px 0 10px}
+.sticker-tile,.sticker-msg,.sticker-draft>button:first-child{padding:0;border:none;background:none}
+.sticker-tile{position:relative;background:var(--bg);padding:4px 2px 6px}
+.sticker-tile:hover{background:var(--wash)}
+.sticker-tile em{position:absolute;right:3px;top:3px;color:var(--blue2);background:var(--wash);border-radius:5px;font:10px/16px sans-serif;width:16px}
+.sticker-tile small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticker-tile i{position:absolute;right:0;top:0;font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--pink);color:white}
+.sticker-art{width:100%;aspect-ratio:1;display:grid;grid-template:100% / 100%;place-items:center;container-type:inline-size;line-height:1.15}
+.sticker-art>*{grid-area:1/1}
+.sticker-art small{white-space:normal;color:var(--hint);overflow-wrap:anywhere}
+.sticker-art>img.loaded+small{display:none}
+.sticker-tile .sticker-art small{display:none}
+.sticker-art img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.sticker-msg{width:min(126px,35vw)}
+.sticker-full{width:min(60vw,260px);margin:10px auto 18px}
+.reaction{display:flex;align-items:center;flex-direction:column;width:100%;text-align:center;transform:rotate(-4deg)}
+.reaction>span{font-size:62cqw;line-height:1.12;filter:drop-shadow(0 2px 1px #21355724)}
+.reaction b{margin-top:-5cqw;font-size:17cqw;color:white;letter-spacing:.03em;font-weight:900;
+ -webkit-text-stroke:4cqw #12365e;paint-order:stroke fill;filter:drop-shadow(0 2px 0 #3b76ba)}
+.sticker-draft{display:flex;align-items:center;gap:12px;background:var(--card);padding:7px 14px;border-top:1px solid var(--line)}
+.sticker-draft>button:first-child{width:55px}
+.sticker-draft small{display:block}
+.sticker-draft .round{margin-left:auto}
+@media(max-width:360px){.sendrow{gap:5px;padding:8px}.sendrow button{padding:8px}}
 .comments{padding:7px 9px;border-radius:10px;background:var(--wash);font-size:13px}
 /* 港区 */
 .facility>.ico,.facility>.fund-icon{width:46px;height:46px;padding:10px;background:var(--wash);border-radius:15px}

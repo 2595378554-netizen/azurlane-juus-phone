@@ -74,7 +74,7 @@ async function request(models,messages,cfg=connection) {
   return reply;
 }
 const testApi = cfg => request(false,[{role:'user',content:'连接测试，请回复 OK'}],cfg);
-async function generate(kind, candidates, input) {
+async function generate(kind, candidates, input,stickers) {
   const selected = candidates.filter(active);
   check(selected.length,'当前没有可发言的成员');
   const cast = selected.map(n => {
@@ -83,6 +83,7 @@ async function generate(kind, candidates, input) {
   });
   const sys = `你正在写${s.line}的 JUUS ${kind}，${s.time}，${s.weather}。${modern()?'现代城市日常，只有已到达现实的成员在本地活动。':contextFacts[s.line][0]}
 仅允许以下成员以自己的口吻写一两句短消息，不代指挥官发言。只返回 JSON 数组 [{"name":"标准舰名","text":"内容"}]，每人至多一条。
+${stickers?'群聊中偶尔可加一个 sticker 字段，也可只发表情，值仅限这些名称：'+JSON.stringify([...stickers.keys()]):''}
 ${cast.join('\n')}`;
   const current = s;
   const raw = await request(false,[{role:'system',content:sys},{role:'user',content:input}]);
@@ -91,8 +92,13 @@ ${cast.join('\n')}`;
   try { rows = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/gi,'')); }
   catch { rows = selected.length===1 ? [{name:selected[0],text:raw}] : []; }
   if (!Array.isArray(rows)) rows = [rows];
-  const valid = rows.filter((m,i) => selected.includes(m?.name) && active(m.name) &&
-    typeof m.text==='string' && m.text.trim() && rows.findIndex(r=>r?.name===m.name)===i);
+  const valid=[];
+  for(const row of rows) {
+    if(!selected.includes(row?.name) || !active(row.name) || valid.some(m=>m.name===row.name))continue;
+    const text=typeof row.text==='string'?row.text.trim():'';
+    const item=stickers?.get(row.sticker);
+    if(text || item)valid.push({name:row.name,text,sticker:item && stickerRef(item)});
+  }
   check(valid.length,'没有收到符合当前成员名单的回复');
   return valid;
 }
@@ -100,23 +106,26 @@ function speakers(pool, count) {
   const start = Math.floor(random()*pool.length);
   return [...pool.slice(start),...pool.slice(0,start)].slice(0,count);
 }
-async function message(id,text) {
+async function message(id,text,sticker) {
   const group = thread(id), history = s.chats[id] ??= [];
   const mentions = group.members.filter(n => text.includes('@'+n));
   const candidates = mentions.length ? mentions : speakers(group.members,3);
-  check(text.trim(),'请输入消息');
-  function append(author,body) {
-    history.push({author,text:body,time:s.time,turn:s.turn});
+  check(text.trim() || (!group.private && sticker),'请输入消息');
+  function append(author,body,image) {
+    const entry={author,text:body,time:s.time,turn:s.turn};
+    if(image)entry.sticker=stickerRef(image);
+    history.push(entry);
     if(author!=='我' && (ui.thread!==id || phone.hidden)) s.unread++;
     if (history.length>60) history.shift();
-    note((group.private?'私聊 '+group.title:group.title)+'·'+author,body);
+    note((group.private?'私聊 '+group.title:group.title)+'·'+author,messagePreview(entry));
   }
-  append('我',text.trim());
+  append('我',text.trim(),sticker);
   save();
   if (!configured()) return '已发送，设置副 API 后可收到回复';
+  const recent=history.slice(-8);
   const responses = await generate(group.private?'私聊':'群聊 · '+group.title,candidates,
-    history.slice(-8).map(m => m.author+'：'+m.text).join('\n'));
-  responses.forEach(m => append(m.name,m.text));
+    stickerHistory(recent),group.private?undefined:replyStickers(recent));
+  responses.forEach(m => append(m.name,m.text,m.sticker));
 }
 async function moments(autoTurn,autoMark) {
   const meta=autoTurn?{autoTurn,autoMark}:{};

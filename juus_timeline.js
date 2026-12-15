@@ -6,7 +6,7 @@ let historyLog,trial=false,stopped=false;
 function hash(text) {
   let x=2166136261,y=5381;
   for(let i=0;i<text.length;i++) {
-    const c=text.charCodeAt(i);
+    const c=typeof text==='string'?text.charCodeAt(i):text[i];
     x=Math.imul(x^c,16777619);y=Math.imul(y,33)^c;
   }
   return (x>>>0).toString(36)+'.'+(y>>>0).toString(36);

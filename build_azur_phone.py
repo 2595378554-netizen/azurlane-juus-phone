@@ -31,13 +31,14 @@ def main():
     for folder in ("dist", "regex", "avatars", "portraits", "icons"):
         (ROOT / folder).mkdir(exist_ok=True)
     data = load_data()
+    data["stickers"] = json.loads((ROOT / "sticker_packs.json").read_text(encoding="utf-8"))
     doc = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
            '<meta name="viewport" content="width=device-width, initial-scale=1">'
            '<style>' + CSS + '</style></head><body>' + SHELL + '</body></html>')
     js = ["/* AZ_JUUS_V2 */", "(function () {", "'use strict';",
           "const DATA = " + literal(data) + ";", "const HOST_CSS = " + literal(HOST_CSS) + ";",
           "const SHELL = " + literal(doc) + ";"]
-    for module in ("core", "farm_fleet", "atlas", "map", "social", "view", "management", "messages", "timeline", "host"):
+    for module in ("core", "farm_fleet", "atlas", "map", "social", "view", "management", "stickers", "messages", "timeline", "host"):
         js.append((ROOT / f"juus_{module}.js").read_text(encoding="utf-8"))
     js.extend(["})();", "/* AZ_END */", ""])
     bundle = "\n".join(js).replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")

@@ -5,7 +5,7 @@ function threads(group) {
     const id=t.id || t.title, last=s.chats[id]?.at(-1);
     const av=group?'<span class="mosaic">'+t.members.slice(0,4).map(n=>art(n)).join('')+'</span>':art(id);
     const line=group?' · '+t.members.length+' 人':s.people[id].oath?' 💍':'';
-    const preview=last?(group?last.author+'：':'')+last.text:group?t.members.join('、'):ships[id].faction+' · '+ships[id].hull;
+    const preview=last?(group?last.author+'：':'')+messagePreview(last):group?t.members.join('、'):ships[id].faction+' · '+ships[id].hull;
     return {time:last?.turn ?? -1,html:button(av+`<span class="subject"><b>${esc(t.title)}${line}</b><small>${esc(clip(preview,45))}</small></span><time>${esc(last?.time || '')}</time>`,'thread',id,'th')};
   }).sort((a,b)=>b.time-a.time);
   const waiting=filtered.filter(n=>!active(n));
@@ -19,31 +19,38 @@ function threadPage() {
     const me=m.author==='我', side=me?'me':'her';
     return `<div class="smrow ${side}">${me?'<span class="commander">'+icon('dock')+'</span>':art(m.author)}
       <div class="msg-col"><small>${esc(m.author)} · ${esc(m.time)}</small>
-      <div class="bb ${side}">${esc(m.text)}</div>
+      ${chatSticker(m,i)}${m.text?`<div class="bb ${side}">${esc(m.text)}</div>`:''}
       <div class="edits">${btn('编辑','edit',i)}${me?'':btn('重生成','regen',i)}${btn('删除','delete',i)}</div></div></div>`;
   }).join('');
   return `<div class="bubbles">${items || hint('还没有消息，打个招呼吧。')}${ui.pending===ui.thread?hint('对方正在输入…'):''}</div>
-    <div class="sendrow">${t.private?'':btn('@','pick','mention')}${input('msg','输入消息',ui.drafts[ui.thread])}${btn('发送','send','','primary',!!ui.pending)}</div>`;
+    ${t.private?'':stickerDraft()}
+    <div class="sendrow">${t.private?'':btn('@','pick','mention')}${input('msg','输入消息',ui.drafts[ui.thread])}
+    ${t.private?'':button(icon('smile')+'<span>表情</span>','stickers','','smile-button')}${btn('发送','send','','primary',!!ui.pending)}</div>`;
 }
-function changeMessage(id,index,text) {
+function changeMessage(id,index,text,regen) {
   const list=s.chats[id], m=list[index];
   check(m,'消息已更新');
-  if(text!==null)check(text.trim(),'消息不能为空');
-  const item=s.notes.find(note=>note.text===m.text && note.label.includes(m.author));
+  if(text!==null)check(text.trim() || m.sticker || regen?.sticker,'消息不能为空');
+  const item=s.notes.find(note=>note.text===messagePreview(m) && note.label.includes(m.author));
   if(item) s.notes.splice(s.notes.indexOf(item),1);
   if(text===null) list.splice(index,1);
   else {
     m.text=text.trim();
-    if(s.turn-(m.turn ?? 0)<4) note(thread(id).title+'·'+m.author,m.text);
+    if(regen){
+      if(regen.sticker)m.sticker=regen.sticker;
+      else delete m.sticker;
+    }
+    if(s.turn-(m.turn ?? 0)<4) note(thread(id).title+'·'+m.author,messagePreview(m));
   }
 }
 async function regenerate(id,index) {
   const list=s.chats[id], m=list[index], group=thread(id);
   check(configured(),'请先配置副 API');
   check(m && group.members.includes(m.author),'只可重生成舰娘消息');
-  const previous=list.slice(Math.max(0,index-8),index).map(x=>x.author+'：'+x.text).join('\n');
-  const rows=await generate(group.private?'私聊':'群聊 · '+group.title,[m.author],previous);
-  if(rows.length && list[index]===m)changeMessage(id,index,rows[0].text);
+  const previous=list.slice(Math.max(0,index-8),index);
+  const rows=await generate(group.private?'私聊':'群聊 · '+group.title,[m.author],stickerHistory(previous),
+    group.private?undefined:replyStickers(previous));
+  if(rows.length && list[index]===m)changeMessage(id,index,rows[0].text,rows[0]);
 }
 function timeline() {
   return box(input('draft','分享此刻…',ui.post)+row(btn('发布动态','post','','primary'),btn('刷新动态','moments')))+
@@ -70,8 +77,12 @@ function socialPage() {
 }
 function sheetBody() {
   const titles={funds:'资源图标',picker:pickModes[ui.mode],region:'地标详情',shop:'明石商会',guide:'世界线与说明',edit:'编辑消息',delete:'删除消息',release:'调离确认'};
+  Object.assign(titles,{stickers:'群聊表情',viewSticker:'查看表情',removeSticker:'移除本机表情'});
   let body;
   switch(ui.sheet) {
+    case 'stickers':body=stickerPanel();break;
+    case 'viewSticker':body=showSticker();break;
+    case 'removeSticker':body=hint('仅从本机移除，已有消息会保留表情名。')+btn('确认移除','forgetSticker','','wide danger');break;
     case 'funds':body=fundSettings();break;
     case 'picker':body=picker();break;
     case 'region':body=regionInfo();break;

@@ -62,7 +62,7 @@ function open() {
 }
 function close() {host.hidden=true;orb.hidden=false;}
 function tab(name) {
-  ui={...initUI(),tab:name,fold:ui.fold,drafts:ui.drafts,pending:ui.pending};
+  ui={...initUI(),tab:name,fold:ui.fold,drafts:ui.drafts,sticks:ui.sticks,pending:ui.pending};
   if(name==='social')s.unread=0;
 }
 function quick(id) {
@@ -99,7 +99,7 @@ const actions={
   tab,quick,choose,confirm:confirmPick,pick:pickSheet,
   funds(){ui.sheet='funds';},
   clearIcon(id){storeFundIcon(id,'');},
-  dismiss(){ui.sheet=ui.sheet==='release'?'picker':'';},
+  dismiss(){ui.sheet=ui.sheet==='release'?'picker':ui.sheet==='removeSticker'?'stickers':'';},
   duration(i){ui.duration=+i;},
   release(n){ui.release=n;ui.sheet='release';},
   free(){perform('release',ui.release);ui.sheet='picker';},
@@ -150,12 +150,22 @@ const actions={
   sortie(){perform('sortie');},duel(){perform('sortie',true);},
   won(){perform('confirmDuel',true);},lost(){perform('confirmDuel',false);},
   thread(id){thread(id);ui.fromDock=ui.tab==='dock';ui.tab='social';ui.thread=id;ui.sub=active(id)?0:1;s.unread=0;},
+  stickers(){check(!thread(ui.thread).private,'仅限群聊');ui.manage=false;ui.stickerQuery='';ui.sheet='stickers';},
+  pack(name){ui.pack=name;ui.manage=false;ui.stickerQuery='';},
+  chooseSticker,
+  clearSticker(){delete ui.sticks[ui.thread];},
+  viewSticker(i){ui.index=+i;ui.sheet='viewSticker';},
+  manageStickers(){ui.manage=!ui.manage;},
+  removeSticker(id){ui.removeSticker=id;ui.sheet='removeSticker';},
+  forgetSticker:removeSticker,
   async send(){
     const id=ui.thread,text=val('msg');
-    check(!ui.pending && text,'请输入消息，等上一条回复完成后发送');
+    const sticker=stickerLibrary.get(ui.sticks[id]);
+    check(!ui.pending && (text || sticker),'请输入消息，等上一条回复完成后发送');
+    delete ui.sticks[id];
     ui.pending=id;ui.drafts[id]='';$('#msg').value='';
     const current=s;
-    try {const waiting=message(id,text);draw();return await waiting;}
+    try {const waiting=message(id,text,sticker);draw();return await waiting;}
     finally {if(current===s){ui.pending='';draw();}}
   },
   edit(i){ui.sheet='edit';ui.index=+i;},
@@ -177,6 +187,7 @@ const fresh=['tab','sub','farm','ship','thread','back','quick','line','overview'
 const writes=['free','confirm','unlock','wear','gift','awaken','oath','visit','welcome','target','pulse','upgrade','buy',
   'rest','feed','collect','harvest','best','clear','leave','sortie','duel','won','lost','send','applyEdit','removeMsg','regen','post','moments','like','comment','tab','thread','quick'];
 async function run(action,value='') {
+  if(action==='importStickers'){$('#sticker-files').click();return;}
   if(action==='chooseIcon'){$('#fund-'+value).click();return;}
   if(action==='close'){close();return;}
   if(action==='light'){changeLight(value);return;}
@@ -216,6 +227,14 @@ root.addEventListener('click',async e=>{
   finally {if(lock)target.disabled=false;}
 });
 root.addEventListener('change',async e=>{
+  if(e.target.id==='sticker-files' && e.target.files.length && !importingStickers){
+    const files=Array.from(e.target.files);
+    importingStickers=true;draw();
+    try{const msg=await importStickers(files);if(msg)notice(msg);}
+    catch(err){notice('表情导入失败：'+err.message);}
+    finally{importingStickers=false;draw();}
+    return;
+  }
   const id=e.target.dataset.fund;
   if(!id || !e.target.files.length)return;
   try{await importFundIcon(id,e.target.files[0]);draw();notice(MONEY[id]+'图标已更新');}
@@ -226,6 +245,11 @@ root.addEventListener('input',e=>{
   if(id==='group')ui.group=el.value;
   if(id==='msg')ui.drafts[ui.thread]=el.value;
   if(id==='draft')ui.post=el.value;
+  if(id==='stickerQuery'){
+    ui.stickerQuery=el.value;
+    $('#sticker-results').innerHTML=stickerResults();
+    return;
+  }
   if(['model','url','key','every','auto'].includes(id))ui.config={
     url:val('url'),model:val('model'),key:val('key'),every:val('every'),auto:$('#auto').checked
   };
@@ -252,7 +276,10 @@ root.addEventListener('error',e=>{
 root.addEventListener('load',e=>{
   const img=e.target;
   if(img.tagName!=='IMG' || !img.dataset.files)return;
-  if(!local)goodMirror.set(img.dataset.files.split('|')[img.dataset.index],routes.findIndex(base=>img.src.startsWith(base)));
+  if(!local){
+    const path=img.dataset.files.split('|')[img.dataset.index];
+    goodMirror.set(path,mirrorsFor(path).findIndex(base=>img.src.startsWith(base)));
+  }
   img.classList.add('loaded');
 },true);
 host.addEventListener('click',e=>{if(e.target===host)close();});
@@ -273,6 +300,7 @@ const subscriptions=[];
 function listen(event,fn){if(event)subscriptions.push(eventOn(event,fn));}
 function stop() {
   stopped=true;clearTimeout(noticeTimer);
+  releaseStickers();
   subscriptions.forEach(sub=>sub?.stop?.());
   host.remove();orb.remove();style.remove();
   if(P.__AZ_JUUS?.stop===stop)delete P.__AZ_JUUS;
@@ -284,3 +312,4 @@ for(const e of ['MESSAGE_SENT','MESSAGE_RECEIVED','MESSAGE_SWIPED','MESSAGE_EDIT
 listen(tavern_events.CHAT_CHANGED,()=>{reset();close();sync();});
 if(typeof getButtonEvent==='function')listen(getButtonEvent('⚓ JUUS'),open);
 sync();
+loadStickers();

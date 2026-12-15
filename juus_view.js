@@ -1,5 +1,6 @@
 // 原生双色矢量图标，统一 24 单位画布。
 const icons = {
+  smile:['M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0','M8.5 9v1m7-1v1M8 14q4 5 8 0'],
   home:['M3 10 12 3l9 7v10H3Z','M9 20v-7h6v7'],
   social:['M3 4h18v13H9l-5 4v-4H3Z','M7 9h10M7 13h6'],
   dock:['M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0','M12 8v13M7 11h10M2 14q1 6 10 7 9-1 10-7M2 18v-4h4m12 0h4v4'],
@@ -42,17 +43,19 @@ const search = (id,value)=>`<label class="search">${icon('search')}${input(id,'�
 const chips = (items,act,current)=>`<div class="chips" data-scroll="${act}">${items.map(x=>btn(x,act,x,x===current?'on':'')).join('')}</div>`;
 const segments = (items,act,current)=>`<div class="segments">${items.map((x,i)=>btn(x,act,i,i===current?'on':'')).join('')}</div>`;
 const initUI = ()=>({tab:'home',sub:0,farm:0,ship:'',skin:0,thread:'',q:'',fac:'全部阵营',hull:'全部舰种',
-  vow:'全部关系',arrived:'全部信号',sheet:'',chosen:[],filter:'全部阵营',query:'',drafts:{},fold:{},backScroll:0});
+  vow:'全部关系',arrived:'全部信号',sheet:'',chosen:[],filter:'全部阵营',query:'',drafts:{},sticks:{},pack:'精选',stickerQuery:'',fold:{},backScroll:0});
 let ui=initUI(), modelList=[];
 const tabs={home:'首页',social:'通讯',dock:'船坞',map:'地图',port:'港区'};
 const factionList = ['全部阵营',...Object.keys(factions)];
 const local = window.__JUUS_PREVIEW__ === true;
-const routes=['cdn','fastly','testingcf','gcore'].map(h=>`https://${h}.jsdelivr.net/gh/${DATA.repo}@main/`)
-  .concat('https://raw.githubusercontent.com/'+DATA.repo+'/main/');
+const assetRoutes=version=>['cdn','fastly','testingcf','gcore'].map(h=>`https://${h}.jsdelivr.net/gh/${DATA.repo}@${version}/`)
+  .concat(`https://raw.githubusercontent.com/${DATA.repo}/${version}/`);
+const routes=assetRoutes('main'), stickerRoutes=assetRoutes(DATA.stickers.tag);
+const mirrorsFor=path=>path.startsWith('stickers/')?stickerRoutes:routes;
 const goodMirror=new Map();
 function urlFor(path,step=0) {
   if (local) return encodeURI(path);
-  return routes[((goodMirror.get(path) || 0)+step)%routes.length]+encodeURI(path);
+  return mirrorsFor(path)[((goodMirror.get(path) || 0)+step)%routes.length]+encodeURI(path);
 }
 function picture(paths,cls='',lazy=true) {
   return `<img class="${cls}" data-files="${esc(paths.join('|'))}" data-step="0" data-index="0" src="${esc(urlFor(paths[0]))}" alt="" draggable="false" loading="${lazy?'lazy':'eager'}" decoding="async">`;
