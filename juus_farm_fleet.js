@@ -20,7 +20,10 @@ function upgrade(i) {
   check(lv < 5,'已满级');
   pay({gold:lv*800,mind:lv*10});
   s.buildings[i]++;
-  if (modern() && s.place === oldHome) s.place = home();
+  if (modern() && home()!==oldHome && (s.place===oldHome || s.place.startsWith(oldHome+' · '))) {
+    s.place=home();
+    if(s.event.startsWith('前往'+oldHome))s.event='';
+  }
   if (lv >= 3) celebrate('', facilities()[i] + ' Lv.' + (lv+1) + ' 落成');
 }
 function buy(id, faction) {

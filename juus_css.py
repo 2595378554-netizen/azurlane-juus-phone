@@ -195,7 +195,11 @@ details[open] summary:after{transform:rotate(180deg)}
 @keyframes shine{0%,45%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
 /* 地图 */
 .map-head .chips{margin:0}.map-head button{padding:5px 8px}
-.zmp-wrap{position:relative;margin-top:6px;overflow:hidden;aspect-ratio:1000/1333;border-radius:19px;box-shadow:var(--shadow);
+.map-head{gap:5px}.map-head b{flex:1;font-size:13px;line-height:1.3}
+.map-head .chips,.map-head .sm{flex:none}.map-head .chips{gap:3px}
+.map-head .chips button{padding:5px 6px}
+.zmp-wrap{position:relative;margin:6px auto 0;width:min(100%,max(280px,calc(75dvh - 204px)));
+ overflow:hidden;aspect-ratio:1000/1333;border-radius:19px;box-shadow:var(--shadow);
  background:radial-gradient(ellipse,#3f9aae,#104677);user-select:none;touch-action:none;cursor:grab;isolation:isolate}
 .canvas,.basemap,.previous,#chart{position:absolute;inset:0;width:100%;height:100%}
 .canvas{transform-origin:0 0;transition:transform .18s ease-out}
@@ -205,12 +209,31 @@ details[open] summary:after{transform:rotate(180deg)}
 .pin{position:relative;width:100%;height:100%;transform:scale(var(--pinScale,1));transform-origin:center}
 .pin button{pointer-events:auto;background:none;padding:0;border:0}
 .pin .target{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin .target:active{transform:none!important}
 .target:before{content:'';position:absolute;top:33%;left:33%;width:34%;height:34%;pointer-events:auto}
 .zmp-plaque,.faces,.pinpoint,.pulse{position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto}
 .zmp-plaque{top:56%;background:#f7fcffdf;backdrop-filter:blur(10px);color:#14345c;font-size:31px;letter-spacing:.02em;
  border:2px solid #fff;padding:4px 17px;border-radius:40px;box-shadow:0 5px 16px #002e5f5e;white-space:nowrap}
 .dk .zmp-plaque{background:#0b1b36d9;color:#fff;border-color:#d5eaffcc}
 .zmp-plaque.here{color:#ffe1a1;background:#084a96e0;border-color:#ffde94}
+.pin.current .pinpoint{background:#ffbf46;box-shadow:0 0 0 10px #f6cc6d88,0 4px 14px #012c58}
+.pin.selected .zmp-plaque{color:#162d4c;background:#ffe5a6;border-color:#fff7d8}
+.pin.selected .pinpoint{outline:6px solid #ffcc62;outline-offset:5px}
+.pin.selected .zmp-plaque,.pin.current .zmp-plaque{font-weight:800}
+.detailed .zmp-plaque{font-size:33px;padding:6px 16px;letter-spacing:0}
+@media(max-width:380px){.pin .zmp-plaque{font-size:37px}}
+.detailed .pin .faces .avatar{width:82px;height:82px}
+.locate-btn{position:absolute;bottom:8px;left:8px;display:flex;align-items:center;gap:3px;padding:5px 9px;
+ border-radius:20px;color:white;background:#082951d9;backdrop-filter:blur(8px);border:1px solid #ffffff96;font-size:11px}
+.locate-btn .ico{width:15px;height:15px;color:#ffe3a4}
+.map-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.map-index button{display:flex;align-items:center;text-align:left;gap:6px;padding:9px 6px;background:var(--bg);font-size:12px}
+.map-index small{font-size:10px;border-right:1px solid var(--line);padding-right:5px;color:var(--blue);letter-spacing:.06em}
+.map-index button.on{background:var(--wash);color:var(--blue2);border-color:var(--blue)}
+.map-guide .hint{margin:4px 0 9px}
+.detailed .canvas{animation:map-focus .28s ease-out}
+@keyframes map-focus{from{opacity:.4;scale:.93}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){.detailed .canvas,.basemap.loaded{animation:none}}
 .pinpoint{top:50%;transform:translate(-50%,-50%);background:#0877d9;width:26px;height:26px;border:5px solid #fff;border-radius:50%;box-shadow:0 3px 15px #031e46}
 .faces{bottom:58%;display:flex;justify-content:center}
 .faces button{margin:0 -5px}.faces .avatar{width:75px;height:75px;border:4px solid #fff;box-shadow:0 4px 13px #03152e77}

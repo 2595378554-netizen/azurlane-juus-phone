@@ -73,7 +73,7 @@ function sheetBody() {
   let body;
   switch(ui.sheet) {
     case 'picker':body=picker();break;
-    case 'region':body=regionInfo()+(s.beacon?.region===ui.region?signalCard():'');break;
+    case 'region':body=regionInfo();break;
     case 'shop':body=shopDrawer();break;
     case 'guide':body=lineGuide()+hint('每次正文回复推进一轮。可在通讯设置中配置副 API，或使用本地动态。手动决战结束后回到出击页确认战果。');break;
     case 'edit':body=`<textarea id="edit" rows="5">${esc(s.chats[ui.thread][ui.index].text)}</textarea>`+btn('保存修改','applyEdit','','primary wide');break;

@@ -148,10 +148,11 @@ function sync() {
   }
   recentBody=logs.slice(-8).map(m=>m.message.replace(/<状态更新>[\s\S]*?<\/状态更新>/g,'')).join('\n');
   const changed=s.turn>marks.length || historyLog.marks.some((m,i)=>m!==marks[i]);
-  const from=s.turn;
+  const from=s.turn,oldPlace=s.place;
   historyLog.marks=marks;
   if(changed)rebuild(replies,scene);
   else for(let i=from;i<replies.length;i++)advance(replies[i].message);
+  if(ui.tab==='map' && oldPlace!==s.place && !ui.sheet)showCurrent();
   if(loading || changed || from!==s.turn || v.az_status_text!==status())save();
   if(loading || changed || from!==s.turn)draw();
   if(!changed && connection.auto && Math.floor(from/connection.every)<Math.floor(s.turn/connection.every)) {

@@ -136,13 +136,14 @@ const actions={
   gift(){perform('gift',ui.ship);},
   awaken(){perform('awaken',ui.ship);},
   oath(){perform('swear',ui.ship);},
-  locate(){tab('map');ui.region=s.beacon.region;ui.sheet='region';},
-  region(i){ui.region=+i;ui.sheet='region';ui.focus='';},
-  resident(data){const [i,n]=data.split(':');ui.region=+i;ui.sheet='region';ui.focus=n;},
-  visit(n){perform('visit',ui.region,n);ui.sheet='';},
+  locate(){tab('map');showSignal();},
+  current(){tab('map');showCurrent();},
+  overview(){overview();},
+  region(i){showArea(regions()[i]);},
+  resident:focusResident,spot:selectSpot,visit:visitSelection,
   welcome(){perform('welcome',s.beacon?.name);ui.sheet='';},
   target(n){perform('refreshBeacon',n);actions.locate();},
-  pulse(){perform('refreshBeacon','',true);ui.region=s.beacon.region;},
+  pulse(){perform('refreshBeacon','',true);showSignal();},
   layer(key){chart[key]=!chart[key];saveChart();},
   upgrade(i){perform('upgrade',+i);},
   product(id){ui.item=id;ui.sheet='shop';ui.giftFac=factionList[1];},
@@ -181,19 +182,14 @@ const actions={
   settings(){persist(formSettings());return '设置已保存';},
   forget(){persist({url:'',key:'',model:'',auto:true,every:5});modelList=[];return '已清除本地配置';}
 };
-const fresh=['tab','sub','farm','ship','thread','back','quick','line'];
+const fresh=['tab','sub','farm','ship','thread','back','quick','line','overview','region','resident','current','locate','pulse'];
 const writes=['free','confirm','unlock','wear','gift','awaken','oath','visit','welcome','target','pulse','upgrade','buy',
   'rest','feed','collect','harvest','best','clear','leave','sortie','duel','won','lost','send','applyEdit','removeMsg','regen','post','moments','like','comment','tab','thread','quick'];
 async function run(action,value='') {
   if(action==='close'){close();return;}
   if(action==='light'){changeLight(value);return;}
   if(fresh.includes(action))$('aside').hidden=true;
-  if(action==='zoom'){
-    if(value==='reset'){Object.assign(chart,{x:0,y:0,k:1});mapTransform();}
-    else zoom(value==='in'?1.35:1/1.35);
-    saveChart();
-    return;
-  }
+  if(action==='zoom'){mapZoom(value);return;}
   if(!s || stopped)return;
   const current=s;
   if(['fac','hull','vow','arrived','filter','giftFac'].includes(action))ui[action]=value;
@@ -204,7 +200,7 @@ async function run(action,value='') {
     if(writes.includes(action))save();
     if(info)notice(info);
   }
-  draw(fresh.includes(action) || action==='skin');
+  draw(fresh.includes(action) || action==='skin' || (action==='confirm' && ui.tab==='map'));
   if(action==='back' && !ui.ship)main.scrollTop=ui.backScroll;
   if(action==='quick' && value==='jobs')$('#jobs')?.scrollIntoView({block:'start'});
   if(action==='confirm' && ui.thread)$('#msg').focus();
@@ -243,7 +239,11 @@ root.addEventListener('input',e=>{
 });
 root.addEventListener('toggle',e=>{if(e.target.dataset?.fold)ui.fold[e.target.dataset.fold]=e.target.open;},true);
 root.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(ui.sheet){ui.sheet='';draw();}else close();}
+  if(e.key==='Escape'){
+    if(ui.sheet){ui.sheet='';draw();}
+    else if(ui.tab==='map' && chart.area){overview();draw(true);}
+    else close();
+  }
   if(e.key==='Enter' && e.target.id==='msg' && !e.isComposing)$('[data-act="send"]').click();
 });
 root.addEventListener('error',e=>{if(e.target.tagName==='IMG')imageError(e.target);},true);

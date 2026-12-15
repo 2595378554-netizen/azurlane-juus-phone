@@ -41,7 +41,7 @@ const input = (id,label,value='',type='text') =>
 const search = (id,value)=>`<label class="search">${icon('search')}${input(id,'搜索舰名',value,'search')}</label>`;
 const chips = (items,act,current)=>`<div class="chips" data-scroll="${act}">${items.map(x=>btn(x,act,x,x===current?'on':'')).join('')}</div>`;
 const segments = (items,act,current)=>`<div class="segments">${items.map((x,i)=>btn(x,act,i,i===current?'on':'')).join('')}</div>`;
-const initUI = ()=>({tab:'home',sub:0,farm:0,region:0,ship:'',skin:0,thread:'',q:'',fac:'全部阵营',hull:'全部舰种',
+const initUI = ()=>({tab:'home',sub:0,farm:0,ship:'',skin:0,thread:'',q:'',fac:'全部阵营',hull:'全部舰种',
   vow:'全部关系',arrived:'全部信号',sheet:'',chosen:[],filter:'全部阵营',query:'',drafts:{},fold:{},backScroll:0});
 let ui=initUI(), modelList=[];
 const tabs={home:'首页',social:'通讯',dock:'船坞',map:'地图',port:'港区'};
@@ -103,7 +103,7 @@ function homePage() {
       ${button(icon('settings'),'quick','settings','round')}</div>
       <div class="when">${esc(date || (s.turn?'第 '+s.turn+' 回合':'启程日'))} · ${period}　${esc(s.weather)}</div>
       <strong>${esc(clockText())}</strong>
-      ${button(icon('pin')+esc(s.place)+' ›','tab','map','place')}
+      ${button(icon('pin')+esc(s.place)+' ›','current','','place')}
       ${wallet(true)}
     </section>
     <section class="home-todo"><div class="line"><b>港区待办</b>${ready()?btn('一键收菜','harvest','','sm'):'<small>'+(todo.length?todo.length+' 项':'暂无待办')+'</small>'}</div>${todo.join('')}</section>
