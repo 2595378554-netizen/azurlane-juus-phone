@@ -24,7 +24,9 @@ const icons = {
   ticket:['M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z','M15 6v2m0 3v2m0 3v2'],
   pin:['M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z','M12 7a3 3 0 1 0 .1 0Z'],
   search:['M10 3a7 7 0 1 0 .1 0Z','M15 15l6 6'],
-  news:['M3 4h18v16H3Z','M7 9h10M7 13h10M7 16h4']
+  news:['M3 4h18v16H3Z','M7 9h10M7 13h10M7 16h4'],
+  update:['M12 3a9 9 0 1 1-8.5 6','M4 3v6h6m2-1v8m-3-3 3 3 3-3'],
+  connect:['M5 8h14v3a7 7 0 0 1-14 0Z','M8 3v5m8-5v5m-4 10v4']
 };
 function glyph(id) {
   const [body,detail]=icons[id];
@@ -44,7 +46,7 @@ const chips = (items,act,current)=>`<div class="chips" data-scroll="${act}">${it
 const segments = (items,act,current)=>`<div class="segments">${items.map((x,i)=>btn(x,act,i,i===current?'on':'')).join('')}</div>`;
 const initUI = ()=>({tab:'home',sub:0,farm:0,ship:'',skin:0,thread:'',q:'',fac:'全部阵营',hull:'全部舰种',
   vow:'全部关系',arrived:'全部信号',sheet:'',chosen:[],filter:'全部阵营',query:'',drafts:{},sticks:{},pack:'精选',stickerQuery:'',fold:{},backScroll:0});
-let ui=initUI(), modelList=[];
+let ui=initUI();
 const tabs={home:'首页',social:'通讯',dock:'船坞',map:'地图',port:'港区'};
 const factionList = ['全部阵营',...Object.keys(factions)];
 const local = window.__JUUS_PREVIEW__ === true;
@@ -93,6 +95,25 @@ function wallet(big=false) {
     `<span title="${MONEY[id]}">${icon(id)}${big?'<small>'+MONEY[id]+'</small>':''}<b>${v.toLocaleString('en-US')}</b></span>`).join('');
   return button(items,'funds','',big?'funds large':'funds');
 }
+function settingsPage() {
+  const sections=[
+    ['api','connect','副 API 与社交',apiForm],
+    ['appearance','sun','外观',appearancePanel],
+    ['update','update','系统更新',updatePanel]
+  ];
+  const nav=sections.map(([id,svg,label])=>button(icon(svg)+label,'panel',id,ui.panel===id?'on':'')).join('');
+  const render=sections.find(([id])=>id===ui.panel)[3];
+  return `<div class="settings-page"><div class="segments settings-nav">${nav}</div>${render()}</div>`;
+}
+function appearancePanel() {
+  const cards=['light','dark'].map((mode,i)=>{
+    const on=dark===!!i;
+    return button(`<span class="theme-sky">${icon(i?'moon':'sun')}</span><span class="line">${i?'深海星辉':'海天蔚蓝'}<i>${on?'✓':''}</i></span>`,
+      'theme',mode,'theme-card '+mode+(on?' on':''));
+  });
+  return box('<h3>主题</h3>'+row(...cards)+hint('主题在此浏览器保存，也可以点顶部的日月图标切换。'))+
+    box('<h3>资源图标</h3>'+button('<span>'+Object.keys(MONEY).map(icon).join('')+'</span>更换图标 ›','funds','','line wide appearance-icons'));
+}
 function fundSettings() {
   return hint('点选图标更换 PNG 或 WebP。自选图片仅保存在当前浏览器，三条世界线共用。')+
     Object.entries(MONEY).map(([id,label])=>
@@ -135,7 +156,7 @@ function todolist() {
   return todo;
 }
 function homePage() {
-  const todo=todolist(), links={dock:'船坞衣橱',beds:'后宅宿舍',jobs:'远征委托',store:'明石商会',fleet:'舰队出击',settings:'副 API',swap:'世界线',news:'啾啾动态'};
+  const todo=todolist(), links={dock:'船坞衣橱',beds:'后宅宿舍',jobs:'远征委托',store:'明石商会',fleet:'舰队出击',settings:'设置',swap:'世界线',news:'啾啾动态'};
   const hour=hourOfDay(), period=hour<6?'凌晨':hour<12?'上午':hour<18?'午后':'晚间';
   const date=s.time.replace(/\d{1,2}[:：]\d{2}/,'').trim();
   const quick=Object.entries(links).map(([id,label])=>button('<i>'+icon(id)+'</i>'+label,'quick',id)).join('');
@@ -146,7 +167,7 @@ function homePage() {
     `<section class="hero">
       <div class="scenery">${picture([backgroundFile()],'',false)}</div>
       <div class="line"><span class="badge">${icon('dock')}${s.line}</span>
-      ${button(icon('settings'),'quick','settings','round')}</div>
+      <button class="round" data-act="quick" data-v="settings" aria-label="设置" title="设置">${icon('settings')}</button></div>
       <div class="when">${esc(date || (s.turn?'第 '+s.turn+' 回合':'启程日'))} · ${period}　${esc(s.weather)}</div>
       <strong>${esc(clockText())}</strong>
       ${button(icon('pin')+esc(s.place)+' ›','current','','place')}

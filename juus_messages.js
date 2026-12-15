@@ -58,28 +58,17 @@ function timeline() {
     <p>${esc(p.text)}</p>`+p.comments.map(c=>`<div class="comments">${esc(c.author)} · ${esc(c.text)}</div>`).join('')+
       input('reply'+p.id,'写评论')+row(btn(p.liked?'♥ 已点赞':'♡ 点赞','like',p.id),btn('评论','comment',p.id)))).join('');
 }
-function apiForm() {
-  const cfg=ui.config || connection;
-  return box('<h3>独立副 API</h3>'+hint('使用 OpenAI 兼容地址。保存后密钥明文保存在此浏览器的本地存储中，聊天存档与角色卡均不包含密钥。')+
-    '<label>服务地址</label>'+input('url','https://example.org/v1',cfg.url)+
-    '<label>API Key</label>'+input('key','密钥',cfg.key,'password')+
-    '<label>模型</label>'+input('model','模型 ID',cfg.model)+
-    (modelList.length?chips(modelList,'model',cfg.model):'')+
-    row(btn('拉取模型','models'),btn('测试连接','test'))+
-    `<label class="line">自动活跃 <input id="auto" type="checkbox" ${cfg.auto?'checked':''}></label>`+
-    '<label>间隔楼数</label>'+input('every','楼层间隔',cfg.every,'number')+
-    row(btn('清除设置','forget'),btn('保存设置','settings','','primary')));
-}
 function socialPage() {
   if(ui.thread)return threadPage();
-  return segments(['私聊','群聊','啾啾动态','API 设置'],'sub',ui.sub)+
-    [()=>threads(false),()=>threads(true),timeline,apiForm][ui.sub]();
+  return segments(['私聊','群聊','啾啾动态'],'sub',ui.sub)+
+    [()=>threads(false),()=>threads(true),timeline][ui.sub]();
 }
 function sheetBody() {
   const titles={funds:'资源图标',picker:pickModes[ui.mode],region:'地标详情',shop:'明石商会',guide:'世界线与说明',edit:'编辑消息',delete:'删除消息',release:'调离确认'};
-  Object.assign(titles,{stickers:'群聊表情',viewSticker:'查看表情',removeSticker:'移除本机表情'});
+  Object.assign(titles,{models:'选择模型',stickers:'群聊表情',viewSticker:'查看表情',removeSticker:'移除本机表情'});
   let body;
   switch(ui.sheet) {
+    case 'models':body=modelPicker();break;
     case 'stickers':body=stickerPanel();break;
     case 'viewSticker':body=showSticker();break;
     case 'removeSticker':body=hint('仅从本机移除，已有消息会保留表情名。')+btn('确认移除','forgetSticker','','wide danger');break;
@@ -87,7 +76,7 @@ function sheetBody() {
     case 'picker':body=picker();break;
     case 'region':body=regionInfo();break;
     case 'shop':body=shopDrawer();break;
-    case 'guide':body=lineGuide()+hint('每次正文回复推进一轮。可在通讯设置中配置副 API，或使用本地动态。手动决战结束后回到出击页确认战果。');break;
+    case 'guide':body=lineGuide()+hint('每次正文回复推进一轮。可在首页「设置」中配置副 API，或使用本地动态。手动决战结束后回到出击页确认战果。');break;
     case 'edit':body=`<textarea id="edit" rows="5">${esc(s.chats[ui.thread][ui.index].text)}</textarea>`+btn('保存修改','applyEdit','','primary wide');break;
     case 'delete':body=hint('要删除这条消息吗？')+btn('确认删除','removeMsg','','wide danger');break;
     case 'release':{

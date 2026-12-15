@@ -68,7 +68,10 @@ async function request(models,messages,cfg=connection) {
   const res = await fetch(base+(models?'/models':'/chat/completions'),options);
   check(res.ok,'副 API 请求失败 · HTTP '+res.status);
   const data = await res.json();
-  if (models) return data.data.map(m => m.id);
+  if (models) {
+    check(Array.isArray(data?.data),'模型列表格式不正确，请检查服务地址或手动输入模型 ID');
+    return data.data.map(m => m?.id);
+  }
   const reply = data.choices?.[0]?.message?.content?.trim();
   check(reply,'副 API 返回了空消息');
   return reply;
@@ -121,7 +124,7 @@ async function message(id,text,sticker) {
   }
   append('我',text.trim(),sticker);
   save();
-  if (!configured()) return '已发送，设置副 API 后可收到回复';
+  if (!configured()) return '已发送，前往首页「设置」配置副 API 后可收到回复';
   const recent=history.slice(-8);
   const responses = await generate(group.private?'私聊':'群聊 · '+group.title,candidates,
     stickerHistory(recent),group.private?undefined:replyStickers(recent));

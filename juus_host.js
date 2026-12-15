@@ -34,15 +34,16 @@ function draw(resetScroll=false) {
   orb.classList.toggle('alert',!!alert);
   if(host.hidden)return;
   const positions=resetScroll?[]:scrollPositions(), y=resetScroll?0:main.scrollTop;
-  const title=ui.thread?thread(ui.thread).title:ui.ship || ({home:'港区总控',social:'通讯',dock:'船坞',map:'地图',port:modern()?'居所与产业':'港区'})[ui.tab];
-  const subtitle=ui.tab==='home'?'JUUS  /  COMMAND':ui.thread?(active(ui.thread)?ships[ui.thread].faction+' · '+ships[ui.thread].hull:thread(ui.thread).members.length+' 人'):s.line;
+  const inSettings=ui.tab==='settings';
+  const title=ui.thread?thread(ui.thread).title:ui.ship || ({home:'港区总控',settings:'设置',social:'通讯',dock:'船坞',map:'地图',port:modern()?'居所与产业':'港区'})[ui.tab];
+  const subtitle=inSettings?'JUUS  /  SETTINGS':ui.tab==='home'?'JUUS  /  COMMAND':ui.thread?(active(ui.thread)?ships[ui.thread].faction+' · '+ships[ui.thread].hull:thread(ui.thread).members.length+' 人'):s.line;
   $('#clock').textContent=clockText()+' · '+clip(s.weather,4);
   $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>{
     const red={home:ready(),social:s.unread,map:s.beacon,port:s.duel || ready()}[k];
-    return button(icon(k)+v+(red?'<i></i>':''),'tab',k,k===ui.tab?'active':'');
+    return button(icon(k)+v+(red?'<i></i>':''),'tab',k,k===(inSettings?'home':ui.tab)?'active':'');
   }).join('');
-  const view={home:homePage,social:socialPage,dock:ui.ship?wardrobe:dockPage,map:mapPage,port:portPage};
-  const back=ui.thread || ui.ship;
+  const view={home:homePage,settings:settingsPage,social:socialPage,dock:ui.ship?wardrobe:dockPage,map:mapPage,port:portPage};
+  const back=ui.thread || ui.ship || inSettings;
   main.innerHTML=`<header class="bar">${back?btn('‹','back','','round'):''}<h1>${esc(title)}<small>${esc(subtitle)}</small></h1>
     ${ui.tab==='home'?button(icon('swap')+(trial?'预览中':'世界线'),'quick','swap','sm'):wallet()}</header>
     <div class="body ${ui.thread?'sms-body':''} ${resetScroll?'enter':''}">${view[ui.tab]()}</div>`;
@@ -55,6 +56,7 @@ function draw(resetScroll=false) {
     const item=$('[data-scroll="'+id+'"]');
     if(item){item.scrollLeft=x;item.scrollTop=top;}
   }
+  if(ui.sheet==='models')syncModelRail();
 }
 function open() {
   if(stopped)return;
@@ -68,17 +70,9 @@ function tab(name) {
 function quick(id) {
   if(id==='swap'){ui.sheet='guide';return;}
   if(id==='dock'){tab('dock');return;}
-  if(id==='news' || id==='settings'){tab('social');ui.sub=id==='news'?2:3;return;}
+  if(id==='news'){tab('social');ui.sub=2;return;}
+  if(id==='settings'){tab('settings');ui.panel='api';ui.backScroll=main.scrollTop;return;}
   tab('port');ui.farm={beds:1,jobs:1,store:2,fleet:3}[id];
-}
-function formSettings() {
-  const every=Number(val('every'));
-  check(Number.isSafeInteger(every) && every>0,'N 必须为正整数');
-  return {url:val('url'),key:val('key'),model:val('model'),auto:$('#auto').checked,every};
-}
-function persist(cfg) {
-  P.localStorage.setItem(configKey,JSON.stringify(cfg));
-  Object.assign(connection,cfg);ui.config=null;
 }
 function confirmPick() {
   const [n]=ui.chosen;
@@ -97,6 +91,8 @@ function confirmPick() {
 }
 const actions={
   tab,quick,choose,confirm:confirmPick,pick:pickSheet,
+  ...apiActions,checkUpdate,installUpdate,
+  panel(name){if(ui.panel!==name){ui.apiPending=null;ui.panel=name;}},
   funds(){ui.sheet='funds';},
   clearIcon(id){storeFundIcon(id,'');},
   dismiss(){ui.sheet=ui.sheet==='release'?'picker':ui.sheet==='removeSticker'?'stickers':'';},
@@ -105,7 +101,7 @@ const actions={
   free(){perform('release',ui.release);ui.sheet='picker';},
   sub(i){ui.sub=+i;ui.q='';ui.fac='全部阵营';},
   farm(i){ui.farm=+i;},
-  theme(){theme(!dark);},
+  theme(mode){theme(mode?mode==='dark':!dark);},
   line(line){
     check(trial || local,'当前聊天已锚定');
     if(local)P.previewWorld(line);
@@ -116,6 +112,7 @@ const actions={
     pendingPrompt=`【世界线：${s.line}】\n首发登场舰娘为：${s.scene.join('、')}（请从此刻的见面写起，她们会如何回应？）`;
   },
   back(){
+    if(ui.tab==='settings'){const scroll=ui.backScroll;tab('home');ui.backScroll=scroll;return;}
     if(ui.thread && ui.fromDock){ui.thread='';ui.tab='dock';ui.fromDock=false;return;}
     if(ui.ship && ui.fromHome){ui.tab='home';ui.fromHome=false;}
     ui.ship=ui.thread='';
@@ -176,14 +173,9 @@ const actions={
   post(){post('我',val('draft'));ui.post='';},
   moments(){return moments();},
   like(id){like(+id);},
-  comment(id){return discuss(+id,val('reply'+id));},
-  async models(){ui.config=formSettings();modelList=await request(true,null,ui.config);return '已拉取 '+modelList.length+' 个模型';},
-  model(id){ui.config={...formSettings(),model:id};},
-  async test(){ui.config=formSettings();await testApi(ui.config);return '连接成功';},
-  settings(){persist(formSettings());return '设置已保存';},
-  forget(){persist({url:'',key:'',model:'',auto:true,every:5});modelList=[];return '已清除本地配置';}
+  comment(id){return discuss(+id,val('reply'+id));}
 };
-const fresh=['tab','sub','farm','ship','thread','back','quick','line','overview','region','resident','current','locate','pulse'];
+const fresh=['tab','sub','panel','farm','ship','thread','back','quick','line','overview','region','resident','current','locate','pulse'];
 const writes=['free','confirm','unlock','wear','gift','awaken','oath','visit','welcome','target','pulse','upgrade','buy',
   'rest','feed','collect','harvest','best','clear','leave','sortie','duel','won','lost','send','applyEdit','removeMsg','regen','post','moments','like','comment','tab','thread','quick'];
 async function run(action,value='') {
@@ -200,7 +192,7 @@ async function run(action,value='') {
     const result=actions[action](value);
     const info=result instanceof Promise?await result:result;
     if(stopped || current!==s)return;
-    if(writes.includes(action))save();
+    if(writes.includes(action) && ui.tab!=='settings')save();
     if(info)notice(info);
   }
   draw(fresh.includes(action) || action==='skin' || (action==='confirm' && ui.tab==='map'));
@@ -220,7 +212,7 @@ root.addEventListener('click',async e=>{
   const target=e.target.closest('[data-act]');
   if(!target || target.disabled)return;
   const {act,v}=target.dataset;
-  const lock=['send','test','models','moments','comment','regen'].includes(act);
+  const lock=['send','test','models','checkUpdate','installUpdate','moments','comment','regen'].includes(act);
   if(lock)target.disabled=true;
   try {await run(act,v);}
   catch(err){notice(err.message);}
@@ -250,9 +242,7 @@ root.addEventListener('input',e=>{
     $('#sticker-results').innerHTML=stickerResults();
     return;
   }
-  if(['model','url','key','every','auto'].includes(id))ui.config={
-    url:val('url'),model:val('model'),key:val('key'),every:val('every'),auto:$('#auto').checked
-  };
+  if(ui.tab==='settings')settingsInput(el);
   if(!['search','query'].includes(id) || e.isComposing)return;
   ui[id==='search'?'q':'query']=el.value;
   const pos=el.selectionStart;
@@ -260,9 +250,14 @@ root.addEventListener('input',e=>{
   $('#'+id).focus();$('#'+id).setSelectionRange(pos,pos);
 });
 root.addEventListener('toggle',e=>{if(e.target.dataset?.fold)ui.fold[e.target.dataset.fold]=e.target.open;},true);
+root.addEventListener('scroll',e=>{
+  if(e.target.id==='model-list' && ui.sheet==='models')$('#model-rail').value=e.target.scrollTop;
+},true);
+frame.contentWindow?.addEventListener('resize',()=>{if(ui.sheet==='models')syncModelRail();});
 root.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(ui.sheet){ui.sheet='';draw();}
+    else if(ui.tab==='settings')run('back');
     else if(ui.tab==='map' && chart.area){overview();draw(true);}
     else close();
   }
@@ -305,7 +300,7 @@ function stop() {
   host.remove();orb.remove();style.remove();
   if(P.__AZ_JUUS?.stop===stop)delete P.__AZ_JUUS;
 }
-P.__AZ_JUUS={open,close,stop,theme};
+P.__AZ_JUUS={open,close,stop,theme(value){theme(value);if(ui.tab==='settings')draw();}};
 window.addEventListener('pagehide',stop,{once:true});
 for(const e of ['MESSAGE_SENT','MESSAGE_RECEIVED','MESSAGE_SWIPED','MESSAGE_EDITED','MESSAGE_DELETED',
   'GENERATION_STARTED','GENERATION_AFTER_COMMANDS','GENERATION_ENDED'])listen(tavern_events[e],sync);
