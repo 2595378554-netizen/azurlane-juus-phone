@@ -199,7 +199,7 @@ function signalCard(zones) {
     (b?button(art(b.name)+`<span>${ships[b.name].faction} · ${b.name}<br>${destination(zone,zone.signal)} ›</span>`,'locate','','th')+
       btn('出门接引','welcome','','wide gold'):hint('暂无信号'))+
     hint('下次刷新 · '+Math.max(0,s.calledAt+beaconPeriod()-s.turn)+' 楼后')+
-    row(btn('定向呼唤 💠30','pick','call'),btn('共鸣刷新 ×'+s.charge,'pulse','','',!s.charge)));
+    row(button('定向呼唤 '+amounts({mind:30}),'pick','call'),btn('共鸣刷新 ×'+s.charge,'pulse','','',!s.charge)));
 }
 function mapPin(zone,p) {
   const {x,y,residents,here}=p,detail=p!==zone;

@@ -107,6 +107,8 @@ function confirmPick() {
 }
 const actions={
   tab,quick,choose,confirm:confirmPick,pick:pickSheet,
+  funds(){ui.sheet='funds';},
+  clearIcon(id){storeFundIcon(id,'');},
   dismiss(){ui.sheet=ui.sheet==='release'?'picker':'';},
   duration(i){ui.duration=+i;},
   release(n){ui.release=n;ui.sheet='release';},
@@ -186,6 +188,7 @@ const fresh=['tab','sub','farm','ship','thread','back','quick','line','overview'
 const writes=['free','confirm','unlock','wear','gift','awaken','oath','visit','welcome','target','pulse','upgrade','buy',
   'rest','feed','collect','harvest','best','clear','leave','sortie','duel','won','lost','send','applyEdit','removeMsg','regen','post','moments','like','comment','tab','thread','quick'];
 async function run(action,value='') {
+  if(action==='chooseIcon'){$('#fund-'+value).click();return;}
   if(action==='close'){close();return;}
   if(action==='light'){changeLight(value);return;}
   if(fresh.includes(action))$('aside').hidden=true;
@@ -223,6 +226,12 @@ root.addEventListener('click',async e=>{
   catch(err){notice(err.message);}
   finally {if(lock)target.disabled=false;}
 });
+root.addEventListener('change',async e=>{
+  const id=e.target.dataset.fund;
+  if(!id || !e.target.files.length)return;
+  try{await importFundIcon(id,e.target.files[0]);draw();notice(MONEY[id]+'图标已更新');}
+  catch(err){e.target.value='';notice(err.message);}
+});
 root.addEventListener('input',e=>{
   const el=e.target,id=el.id;
   if(id==='group')ui.group=el.value;
@@ -246,7 +255,11 @@ root.addEventListener('keydown',e=>{
   }
   if(e.key==='Enter' && e.target.id==='msg' && !e.isComposing)$('[data-act="send"]').click();
 });
-root.addEventListener('error',e=>{if(e.target.tagName==='IMG')imageError(e.target);},true);
+root.addEventListener('error',e=>{
+  if(e.target.tagName!=='IMG')return;
+  if(e.target.classList.contains('custom-fund'))e.target.remove();
+  else imageError(e.target);
+},true);
 root.addEventListener('load',e=>{
   const img=e.target;
   if(img.tagName!=='IMG' || !img.dataset.files)return;

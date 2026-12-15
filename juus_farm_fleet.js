@@ -1,7 +1,7 @@
-const MONEY = {gold:'🪙物资',oil:'⛽石油',mind:'💠心智',gems:'💎红尖尖'};
+const MONEY = {gold:'物资',oil:'石油',mind:'心智魔方',gems:'红尖尖'};
 const FOOD = [['海军咖喱',30,3,2],['皇家茶点',45,4,2.5],['重樱羊羹',60,5,3],['东煌满汉全席',100,8,4]];
 const GOODS = {ring:['💍 誓约之戒',{gems:100}],ticket:['👗 换装解锁券',{gems:25}],
-  mind:['💠 心智单元 ×50',{gold:900}],gift:['🎁 阵营礼物',{gold:260}]};
+  mind:['心智魔方 ×50',{gold:900}],gift:['🎁 阵营礼物',{gold:260}]};
 const home = () => ['温馨单身公寓','温馨单身公寓','江景复式大平层','江景复式大平层','私家海滨庄园'][s.buildings[0]-1];
 const facilities = () => modern() ? [home(),'跨维专利公司','家庭料理厨房','心智科研院'] :
   ['指挥中枢','商业中心','储油与后勤中心','心智科研院'];
@@ -60,7 +60,7 @@ function collect(i) {
   if (!bonus) s.bag.gifts[f] = (s.bag.gifts[f] || 0)+1;
   job.team.forEach(n => xp(n,25*job.duration));
   s.jobs.splice(i,1);
-  return `物资 +${200*job.duration} · 心智 +${6*job.duration} · ${bonus?'红尖尖 +10':f+'礼物 +1'}`;
+  return `物资 +${200*job.duration} · 心智魔方 +${6*job.duration} · ${bonus?'红尖尖 +10':f+'礼物 +1'}`;
 }
 function tick() {
   s.turn++;
@@ -129,7 +129,7 @@ function finish(team,where,won) {
   if (!won) return;
   const drops = {gold:180*s.chapter,mind:boss ? 26 : 10,gems:random()<.2 ? 8 : 0};
   gain(drops);
-  s.report += `｜物资 +${drops.gold} · 心智 +${drops.mind} · 红尖尖 +${drops.gems}`;
+  s.report += `｜物资 +${drops.gold} · 心智魔方 +${drops.mind} · 红尖尖 +${drops.gems}`;
   if (!boss) s.node++;
   else {
     if (s.chapter < SEAS.length) s.chapter++;

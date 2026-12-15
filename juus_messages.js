@@ -69,9 +69,10 @@ function socialPage() {
     [()=>threads(false),()=>threads(true),timeline,apiForm][ui.sub]();
 }
 function sheetBody() {
-  const titles={picker:pickModes[ui.mode],region:'地标详情',shop:'明石商会',guide:'世界线与说明',edit:'编辑消息',delete:'删除消息',release:'调离确认'};
+  const titles={funds:'资源图标',picker:pickModes[ui.mode],region:'地标详情',shop:'明石商会',guide:'世界线与说明',edit:'编辑消息',delete:'删除消息',release:'调离确认'};
   let body;
   switch(ui.sheet) {
+    case 'funds':body=fundSettings();break;
     case 'picker':body=picker();break;
     case 'region':body=regionInfo();break;
     case 'shop':body=shopDrawer();break;

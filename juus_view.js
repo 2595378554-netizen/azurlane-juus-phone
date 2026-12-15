@@ -25,7 +25,7 @@ const icons = {
   search:['M10 3a7 7 0 1 0 .1 0Z','M15 15l6 6'],
   news:['M3 4h18v16H3Z','M7 9h10M7 13h10M7 16h4']
 };
-function icon(id) {
+function glyph(id) {
   const [body,detail]=icons[id];
   return `<svg class="ico i-${id}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${body}" fill="currentColor" fill-opacity=".16"/><path d="${detail}" stroke="var(--tone,currentColor)"/></svg>`;
 }
@@ -74,10 +74,53 @@ function art(n,i=s.people[n].skin,kind='avatar') {
     <span class="crest">${kind==='avatar'?n[0]:icon('dock')+'<b>'+n+'</b><small>'+m.faction+'</small>'}</span>
     ${picture(files,'',kind!=='full')}</span>`;
 }
-const labels={gold:'物资',oil:'石油',mind:'心智单元',gems:'红尖尖'};
+const fundIconKey='az_juus_fund_icons';
+let fundIcons=stored(fundIconKey,{});
+function icon(id) {
+  if(!Object.hasOwn(MONEY,id))return glyph(id);
+  const src=fundIcons[id], path=DATA.art.funds[id];
+  const localPic=typeof src==='string' && src.startsWith('data:image/png;base64,');
+  const img=localPic?`<img class="custom-fund" src="${esc(src)}" alt="">`:path?picture([path],'',false):'';
+  return `<span class="fund-icon fund-${id}" role="img" aria-label="${MONEY[id]}">${glyph(id)}${img}</span>`;
+}
+const amounts=(cost,withName=false)=>Object.entries(cost).map(([id,n])=>
+  `<span class="fund-amount">${icon(id)}${withName?MONEY[id]:''}${n}</span>`).join(' ');
 function wallet(big=false) {
-  return `<div class="funds ${big?'large':''}">${Object.entries(s.funds).map(([id,v])=>
-    `<div title="${labels[id]}">${icon(id)}${big?'<small>'+labels[id]+'</small>':''}<b>${v.toLocaleString('en-US')}</b></div>`).join('')}</div>`;
+  const items=Object.entries(s.funds).map(([id,v])=>
+    `<span title="${MONEY[id]}">${icon(id)}${big?'<small>'+MONEY[id]+'</small>':''}<b>${v.toLocaleString('en-US')}</b></span>`).join('');
+  return button(items,'funds','',big?'funds large':'funds');
+}
+function fundSettings() {
+  return hint('点选图标更换 PNG 或 WebP。自选图片仅保存在当前浏览器，三条世界线共用。')+
+    Object.entries(MONEY).map(([id,label])=>
+      `<div class="line icon-row">${button(icon(id)+'<b>'+label+'</b>','chooseIcon',id,'icon-pick')}
+      <input hidden type="file" id="fund-${id}" data-fund="${id}" accept="image/png,image/webp">
+      ${fundIcons[id]?btn('恢复默认','clearIcon',id,'sm'):''}${btn('选择图片','chooseIcon',id,'sm')}</div>`).join('');
+}
+function storeFundIcon(id,src) {
+  const next={...fundIcons};
+  if(src)next[id]=src;
+  else delete next[id];
+  try{P.localStorage.setItem(fundIconKey,JSON.stringify(next));}
+  catch {throw Error('浏览器未能保存图标，请检查本地存储空间');}
+  fundIcons=next;
+}
+async function importFundIcon(id,file) {
+  check(['image/png','image/webp'].includes(file.type),'请选择 PNG 或 WebP 图片');
+  check(file.size<=4*1024*1024,'请选择 4 MB 以内的图标');
+  const src=P.URL.createObjectURL(file),img=new P.Image();
+  img.src=src;
+  try{await img.decode();}
+  catch {throw Error('图片无法读取，请换一张图片');}
+  finally{P.URL.revokeObjectURL(src);}
+  const canvas=root.createElement('canvas');
+  const scale=Math.min(1,128/Math.max(img.naturalWidth,img.naturalHeight));
+  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+  canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  storeFundIcon(id,canvas.toDataURL('image/png'));
 }
 function todolist() {
   const todo=[];
@@ -133,7 +176,7 @@ const gauge=(title,v,max,cls='')=>`<div class="line"><small>${title}</small><div
 function wardrobe() {
   const n=ui.ship, i=ui.skin, g=s.people[n], m=ships[n], skin=m.skins[i], open=owned(n,i);
   const forms=m.skins.map((k,j)=>button(art(n,j,'thumb')+`<span>${!owned(n,j)?'🔒 ':g.skin===j?'✓ ':''}${esc(k.title)}</span>`,'skin',j,i===j?'on':'')).join('');
-  const unlocker=!g.arrived?btn('⚡ 定向呼唤 · 💠30','target',n,'wide'):
+  const unlocker=!g.arrived?button('⚡ 定向呼唤 · '+amounts({mind:30}),'target',n,'wide'):
     open?'':skin.oath?hint('缔结誓约后即可穿戴婚纱'):g.unlocked.includes(i)?'':
       s.bag.ticket?btn('解锁换装 · 券 ×'+s.bag.ticket,'unlock',i,'wide'):btn('前往明石商会购买换装券','quick','store','wide');
   const giftCount=s.bag.gifts[m.faction] || 0;
@@ -143,6 +186,6 @@ function wardrobe() {
     unlocker+hint(skin.look)+(!g.arrived?'':box(`<h3>Lv.${g.lv} / ${ceiling(g)}　${levelStage(g)} · ${g.oath?'💍 已誓约':'未誓约'}</h3>`+
     gauge('经验',g.xp,100)+gauge('好感 · '+affection(g),g.fav,100,'love')+gauge('心情',g.mood,100,'spirit')+
     row(btn(m.faction+'礼物 ×'+giftCount,'gift','','',!giftCount || g.fav===100),btn('💬 私聊','thread',n))+
-    (g.cap<125?btn('心智突破 · 🪙800 💠30','awaken','','wide',g.lv!==g.cap):'')+
+    (g.cap<125?button('心智突破 · '+amounts({gold:800,mind:30}),'awaken','','wide',g.lv!==g.cap):'')+
     (g.oath?hint('誓约等级上限 Lv.130 · 婚纱已开放'):btn('💍 缔结神圣誓约 · 戒指 ×'+s.bag.ring,'oath','','gold wide',g.fav!==100 || !s.bag.ring)+hint('好感 100 且持戒可宣誓，解锁 Lv.130'))));
 }

@@ -1,13 +1,12 @@
 const ready=()=>s.jobs.some(j=>j.end<=s.turn);
-const costText=cost=>Object.entries(cost).map(([k,v])=>MONEY[k]+v).join(' · ');
 function buildingPage() {
   const effects=['产出 ×'+(1+(s.buildings[0]-1)*.25)+(modern()?' · '+bedCount()+' 床 · 每 '+beaconPeriod()+' 楼刷新信标':''),
-    '每楼物资 +'+output().gold,'每楼石油 +'+output().oil+' · 储备上限 '+oilCap(),'每楼心智 +'+output().mind+' · 四级起有机会产出红尖尖'];
+    '每楼物资 +'+output().gold,'每楼石油 +'+output().oil+' · 储备上限 '+oilCap(),'每楼心智魔方 +'+output().mind+' · 四级起有机会产出红尖尖'];
   return facilities().map((name,i)=>{
     const lv=s.buildings[i];
     const addr=modern() && !i?hint(['Lv.3 迁至江景复式大平层','Lv.5 迁至私家海滨庄园','已入住私家海滨庄园'][Math.floor((lv-1)/2)]+' · 地图同步迁址'):'';
     return box(`<div class="facility">${icon(['home','gold','oil','mind'][i])}<div><h3>${name} · Lv.${lv}</h3>${hint(effects[i])}</div></div>`+
-      gauge('建设进度',lv,5)+addr+btn(lv===5?'已满级':'升级 · 🪙'+800*lv+' 💠'+10*lv,'upgrade',i,'wide primary',lv===5));
+      gauge('建设进度',lv,5)+addr+button(lv===5?'已满级':'升级 · '+amounts({gold:800*lv,mind:10*lv}),'upgrade',i,'wide primary',lv===5));
   }).join('');
 }
 function slots(list,total,role) {
@@ -21,7 +20,7 @@ function dormPage() {
   return box(`<h3>后宅宿舍 · ${s.beds.length} / ${bedCount()}</h3>`+slots(s.beds,6,'bed')+
     hint('每楼心情 +10，经验 +20。点击已入住的舰娘可调离。'))+
     box('<h3>后宅餐桌</h3>'+hint(s.buff?s.buff.title+' ×'+s.buff.rate+' · 剩余 '+s.buff.left+' 楼，投喂将替换当前加成':'入住后可投喂美食')+
-      '<div class="foods">'+FOOD.map(([name,cost,time,rate],i)=>button(`<i>${['🍛','🫖','🍡','🍱'][i]}</i><b>${name}</b><small>⛽${cost} · ${time} 楼 ×${rate}</small>`,'feed',i,'',!s.beds.length)).join('')+'</div>')+
+      '<div class="foods">'+FOOD.map(([name,cost,time,rate],i)=>button(`<i>${['🍛','🫖','🍡','🍱'][i]}</i><b>${name}</b><small>${amounts({oil:cost})} · ${time} 楼 ×${rate}</small>`,'feed',i,'',!s.beds.length)).join('')+'</div>')+
     box('<div class="line" id="jobs"><h3>远征委托</h3>'+btn('一键收菜','harvest','','sm',!ready())+'</div>'+
     Array.from({length:3},(_,i)=>{
       const j=s.jobs[i];
@@ -31,7 +30,7 @@ function dormPage() {
 }
 const shopItems={
   gift:['阵营礼物','gift','N','对应阵营的舰娘好感 +8。'],
-  mind:['心智单元包','mind','R','获得 50 心智单元，可用于心智突破或呼唤。'],
+  mind:['心智魔方包','mind','R','获得 50 心智魔方，可用于心智突破或呼唤。'],
   ticket:['换装解锁券','ticket','SR','解锁一套普通衣装，誓约造型除外。'],
   ring:['誓约之戒','ring','SSR','与好感满 100 的舰娘缔结誓约。'],
   cruise:['海上双人游','fleet','SR','邀请一位舰娘乘游艇出海，心情恢复至 100。',{gold:1200}],
@@ -59,18 +58,18 @@ function shopPage() {
   const holiday=s.line===PEACE;
   return `<div class="shop-hero">${art('明石',0,'mini')}<div><small>AKASHI ／ BOUTIQUE</small>
     <h2>${holiday?'度假纪念商店':'明石精品商会'}</h2><p>${holiday?'五周年 · 双人度假与纪念礼盒':'戒指 ×'+s.bag.ring+'　换装券 ×'+s.bag.ticket}</p></div></div>
-    <div class="shop-grid">${shelves().map(id=>button(stage(id)+`<b>${shopItems[id][0]}</b><span>${costText(price(id))} ›</span>`,'product',id,'shop-card')).join('')}</div>`+
+    <div class="shop-grid">${shelves().map(id=>button(stage(id)+`<b>${shopItems[id][0]}</b><span>${amounts(price(id),true)} ›</span>`,'product',id,'shop-card')).join('')}</div>`+
     (holiday?'':box('<h3>我的礼物</h3>'+Object.entries(s.bag.gifts).filter(([,v])=>v).map(([f,v])=>btn(f+' ×'+v+' · 送礼','present',f)).join('')+hint('购买阵营礼物后可在这里挑选收礼人。')));
 }
 function shopDrawer() {
   const id=ui.item;
   return stage(id)+'<h2>'+shopItems[id][0]+'</h2>'+hint(shopItems[id][3])+
     (id==='gift'?chips(Object.keys(factions),'giftFac',ui.giftFac):'')+
-    btn((s.line===PEACE?'选择同行舰娘':'确认购买')+' · '+costText(price(id)),s.line===PEACE?'pick':'buy',s.line===PEACE?'holiday':id,'wide gold');
+    button((s.line===PEACE?'选择同行舰娘':'确认购买')+' · '+amounts(price(id),true),s.line===PEACE?'pick':'buy',s.line===PEACE?'holiday':id,'wide gold');
 }
 function fleetPage() {
   const {power,need,boss,cost}=stats();
-  return box(`<small>${mission()}</small><h3>${boss?'旗舰 BOSS':'道中节点'} · ⛽ ${cost}</h3>`+
+  return box(`<small>${mission()}</small><h3>${boss?'旗舰 BOSS':'道中节点'} · ${amounts({oil:cost})}</h3>`+
     gauge('章节进度',s.node-1,3)+`<b>战力 ${power} ／ 威胁 ${need}</b>`+hint(s.report)+
     (s.duel?row(btn('决战胜利','won','','gold'),btn('撤退','lost')):
       btn(boss?'高练度扫荡':'出击','sortie','','wide primary',boss && power<need)+

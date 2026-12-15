@@ -110,5 +110,13 @@ def load_data():
                 "portraits": {skin["stem"] for ship in ships.values() for skin in ship["skins"]}}
     art = {folder: sorted(f.stem for f in (ROOT / folder).glob("*.webp") if f.stem in allowed)
            for folder, allowed in expected.items()}
+    # 仅记录实际提供的图标路径，缺图时沿用矢量图标，避免空请求。
+    art["funds"] = {}
+    for key, stem in (("gold", "gold"), ("oil", "oil"), ("mind", "cube"), ("gems", "gems")):
+        for ext in ("webp", "png"):
+            path = f"icons/{stem}.{ext}"
+            if (ROOT / path).is_file():
+                art["funds"][key] = path
+                break
     print(f"159 艘 / 12 阵营 / 675 套造型 · 外部 Tag {count} 套 · 基础回退 {675-count} 套")
     return dict(ships=ships, factions=roster["factions"], art=art, repo=REPO)

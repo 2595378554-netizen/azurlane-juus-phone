@@ -28,7 +28,7 @@ def script(label, code, info):
 
 
 def main():
-    for folder in ("dist", "regex", "avatars", "portraits"):
+    for folder in ("dist", "regex", "avatars", "portraits", "icons"):
         (ROOT / folder).mkdir(exist_ok=True)
     data = load_data()
     doc = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
