@@ -1,0 +1,22 @@
+{
+  "type": "script",
+  "enabled": true,
+  "name": "碧蓝大世界·JUUS终端-在线版",
+  "id": "5409948e-fe08-525d-8cb0-2449c952a108",
+  "content": "/* 碧蓝大世界 · JUUS 在线启动器 */\n(async function () {\n  const repo = '2595378554-netizen/azurlane-juus-phone', file = 'dist/azur_juus.bundle.js', key = 'az_juus_bundle_v2';\n  const paths = ['cdn', 'fastly', 'gcore', 'testingcf'].map(host =>\n    `https://${host}.jsdelivr.net/gh/${repo}@main/${file}`);\n  const raw = `https://raw.githubusercontent.com/${repo}/main/${file}`;\n  const valid = code => typeof code === 'string' && code.startsWith('/* AZ_JUUS_V2 */') &&\n    code.includes('__AZ_JUUS') && code.trimEnd().endsWith('/* AZ_END */');\n  function start(code) {\n    const script = document.createElement('script');\n    script.textContent = code;\n    document.head.appendChild(script);\n    script.remove();\n  }\n  let cached;\n  try { cached = window.parent.localStorage.getItem(key); } catch (e) { console.warn('JUUS 缓存不可用', e); }\n  const warm = valid(cached);\n  if (warm) start(cached);\n  async function pull(url) {\n    const ctrl = new AbortController();\n    const id = setTimeout(() => ctrl.abort(), 8000);\n    try {\n      const res = await fetch(url + '?t=' + Date.now(), {cache:'no-store', signal:ctrl.signal});\n      const code = res.ok && await res.text();\n      if (!valid(code)) throw Error('JUUS 文件不完整');\n      return code;\n    } finally { clearTimeout(id); }\n  }\n  try {\n    const latest = warm ? await pull(raw).catch(() => Promise.any(paths.map(pull)))\n                        : await Promise.any([...paths, raw].map(pull));\n    if (latest !== cached) {\n      try { window.parent.localStorage.setItem(key, latest); } catch (e) { console.warn('JUUS 缓存写入失败', e); }\n    }\n    if (!warm) start(latest);\n  } catch (e) {\n    if (!warm) (window.parent.toastr || console).error('JUUS 加载失败，请检查网络或导入离线版。');\n  }\n})();\n",
+  "info": "2595378554-netizen/azurlane-juus-phone@main · 本地秒开，后台五路更新，下次启动生效。",
+  "data": {},
+  "button": {
+    "enabled": true,
+    "buttons": [
+      {
+        "name": "⚓ JUUS",
+        "visible": true
+      }
+    ]
+  },
+  "export_with": {
+    "data": true,
+    "button": true
+  }
+}

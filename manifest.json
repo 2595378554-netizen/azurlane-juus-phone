@@ -1,0 +1,3682 @@
+{
+  "version": "2.0.0",
+  "dry_run": false,
+  "processed_ships": 159,
+  "avatars": {
+    "新泽西": {
+      "status": "skipped_existing",
+      "path": "avatars/新泽西.webp"
+    },
+    "约克城": {
+      "status": "skipped_existing",
+      "path": "avatars/约克城.webp"
+    },
+    "拉菲": {
+      "status": "skipped_existing",
+      "path": "avatars/拉菲.webp"
+    },
+    "关岛": {
+      "status": "skipped_existing",
+      "path": "avatars/关岛.webp"
+    },
+    "列克星敦": {
+      "status": "skipped_existing",
+      "path": "avatars/列克星敦.webp"
+    },
+    "奇尔沙治": {
+      "status": "skipped_existing",
+      "path": "avatars/奇尔沙治.webp"
+    },
+    "埃尔德里奇": {
+      "status": "skipped_existing",
+      "path": "avatars/埃尔德里奇.webp"
+    },
+    "圣地亚哥": {
+      "status": "skipped_existing",
+      "path": "avatars/圣地亚哥.webp"
+    },
+    "巴尔的摩": {
+      "status": "skipped_existing",
+      "path": "avatars/巴尔的摩.webp"
+    },
+    "企业": {
+      "status": "skipped_existing",
+      "path": "avatars/企业.webp"
+    },
+    "埃塞克斯": {
+      "status": "skipped_existing",
+      "path": "avatars/埃塞克斯.webp"
+    },
+    "阿拉巴马": {
+      "status": "skipped_existing",
+      "path": "avatars/阿拉巴马.webp"
+    },
+    "布莱默顿": {
+      "status": "skipped_existing",
+      "path": "avatars/布莱默顿.webp"
+    },
+    "大黄蜂": {
+      "status": "skipped_existing",
+      "path": "avatars/大黄蜂.webp"
+    },
+    "里诺": {
+      "status": "skipped_existing",
+      "path": "avatars/里诺.webp"
+    },
+    "富兰克林": {
+      "status": "skipped_existing",
+      "path": "avatars/富兰克林.webp"
+    },
+    "科本斯": {
+      "status": "skipped_existing",
+      "path": "avatars/科本斯.webp"
+    },
+    "维克斯堡": {
+      "status": "skipped_existing",
+      "path": "avatars/维克斯堡.webp"
+    },
+    "安克雷奇": {
+      "status": "skipped_existing",
+      "path": "avatars/安克雷奇.webp"
+    },
+    "海伦娜": {
+      "status": "skipped_existing",
+      "path": "avatars/海伦娜.webp"
+    },
+    "萨拉托加": {
+      "status": "skipped_existing",
+      "path": "avatars/萨拉托加.webp"
+    },
+    "圣路易斯": {
+      "status": "skipped_existing",
+      "path": "avatars/圣路易斯.webp"
+    },
+    "博伊西": {
+      "status": "skipped_existing",
+      "path": "avatars/博伊西.webp"
+    },
+    "独立": {
+      "status": "skipped_existing",
+      "path": "avatars/独立.webp"
+    },
+    "女灶神": {
+      "status": "skipped_existing",
+      "path": "avatars/女灶神.webp"
+    },
+    "前卫": {
+      "status": "skipped_existing",
+      "path": "avatars/前卫.webp"
+    },
+    "狮": {
+      "status": "skipped_existing",
+      "path": "avatars/狮.webp"
+    },
+    "怨仇": {
+      "status": "skipped_existing",
+      "path": "avatars/怨仇.webp"
+    },
+    "虎": {
+      "status": "skipped_existing",
+      "path": "avatars/虎.webp"
+    },
+    "德雷克": {
+      "status": "skipped_existing",
+      "path": "avatars/德雷克.webp"
+    },
+    "普利茅斯": {
+      "status": "skipped_existing",
+      "path": "avatars/普利茅斯.webp"
+    },
+    "贝尔法斯特": {
+      "status": "skipped_existing",
+      "path": "avatars/贝尔法斯特.webp"
+    },
+    "胡德": {
+      "status": "skipped_existing",
+      "path": "avatars/胡德.webp"
+    },
+    "天狼星": {
+      "status": "skipped_existing",
+      "path": "avatars/天狼星.webp"
+    },
+    "黛朵": {
+      "status": "skipped_existing",
+      "path": "avatars/黛朵.webp"
+    },
+    "光辉": {
+      "status": "skipped_existing",
+      "path": "avatars/光辉.webp"
+    },
+    "约克公爵": {
+      "status": "skipped_existing",
+      "path": "avatars/约克公爵.webp"
+    },
+    "胜利": {
+      "status": "skipped_existing",
+      "path": "avatars/胜利.webp"
+    },
+    "可畏": {
+      "status": "skipped_existing",
+      "path": "avatars/可畏.webp"
+    },
+    "半人马": {
+      "status": "skipped_existing",
+      "path": "avatars/半人马.webp"
+    },
+    "阿尔比恩": {
+      "status": "skipped_existing",
+      "path": "avatars/阿尔比恩.webp"
+    },
+    "豪": {
+      "status": "skipped_existing",
+      "path": "avatars/豪.webp"
+    },
+    "英仙座": {
+      "status": "skipped_existing",
+      "path": "avatars/英仙座.webp"
+    },
+    "卡律布狄斯": {
+      "status": "skipped_existing",
+      "path": "avatars/卡律布狄斯.webp"
+    },
+    "贾维斯": {
+      "status": "skipped_existing",
+      "path": "avatars/贾维斯.webp"
+    },
+    "雅努斯": {
+      "status": "skipped_existing",
+      "path": "avatars/雅努斯.webp"
+    },
+    "不挠": {
+      "status": "skipped_existing",
+      "path": "avatars/不挠.webp"
+    },
+    "克利奥佩特拉": {
+      "status": "skipped_existing",
+      "path": "avatars/克利奥佩特拉.webp"
+    },
+    "君主": {
+      "status": "skipped_existing",
+      "path": "avatars/君主.webp"
+    },
+    "柴郡": {
+      "status": "skipped_existing",
+      "path": "avatars/柴郡.webp"
+    },
+    "标枪": {
+      "status": "skipped_existing",
+      "path": "avatars/标枪.webp"
+    },
+    "谢菲尔德": {
+      "status": "skipped_existing",
+      "path": "avatars/谢菲尔德.webp"
+    },
+    "欧若拉": {
+      "status": "skipped_existing",
+      "path": "avatars/欧若拉.webp"
+    },
+    "伊丽莎白女王": {
+      "status": "skipped_existing",
+      "path": "avatars/伊丽莎白女王.webp"
+    },
+    "独角兽": {
+      "status": "skipped_existing",
+      "path": "avatars/独角兽.webp"
+    },
+    "光荣": {
+      "status": "skipped_existing",
+      "path": "avatars/光荣.webp"
+    },
+    "德文郡": {
+      "status": "skipped_existing",
+      "path": "avatars/德文郡.webp"
+    },
+    "武藏": {
+      "status": "skipped_existing",
+      "path": "avatars/武藏.webp"
+    },
+    "信浓": {
+      "status": "skipped_existing",
+      "path": "avatars/信浓.webp"
+    },
+    "云仙": {
+      "status": "skipped_existing",
+      "path": "avatars/云仙.webp"
+    },
+    "岛风": {
+      "status": "skipped_existing",
+      "path": "avatars/岛风.webp"
+    },
+    "天城": {
+      "status": "skipped_existing",
+      "path": "avatars/天城.webp"
+    },
+    "白凤": {
+      "status": "skipped_existing",
+      "path": "avatars/白凤.webp"
+    },
+    "伊404": {
+      "status": "skipped_existing",
+      "path": "avatars/伊404.webp"
+    },
+    "吾妻": {
+      "status": "skipped_existing",
+      "path": "avatars/吾妻.webp"
+    },
+    "白龙": {
+      "status": "skipped_existing",
+      "path": "avatars/白龙.webp"
+    },
+    "雪风": {
+      "status": "skipped_existing",
+      "path": "avatars/雪风.webp"
+    },
+    "高雄": {
+      "status": "skipped_existing",
+      "path": "avatars/高雄.webp"
+    },
+    "爱宕": {
+      "status": "skipped_existing",
+      "path": "avatars/爱宕.webp"
+    },
+    "长门": {
+      "status": "skipped_existing",
+      "path": "avatars/长门.webp"
+    },
+    "赤城": {
+      "status": "skipped_existing",
+      "path": "avatars/赤城.webp"
+    },
+    "加贺": {
+      "status": "skipped_existing",
+      "path": "avatars/加贺.webp"
+    },
+    "翔鹤": {
+      "status": "skipped_existing",
+      "path": "avatars/翔鹤.webp"
+    },
+    "瑞鹤": {
+      "status": "skipped_existing",
+      "path": "avatars/瑞鹤.webp"
+    },
+    "大凤": {
+      "status": "skipped_existing",
+      "path": "avatars/大凤.webp"
+    },
+    "明石": {
+      "status": "skipped_existing",
+      "path": "avatars/明石.webp"
+    },
+    "能代": {
+      "status": "skipped_existing",
+      "path": "avatars/能代.webp"
+    },
+    "近江": {
+      "status": "skipped_existing",
+      "path": "avatars/近江.webp"
+    },
+    "伊吹": {
+      "status": "skipped_existing",
+      "path": "avatars/伊吹.webp"
+    },
+    "绫波": {
+      "status": "skipped_existing",
+      "path": "avatars/绫波.webp"
+    },
+    "樫野": {
+      "status": "skipped_existing",
+      "path": "avatars/樫野.webp"
+    },
+    "乌尔里希·冯·胡滕": {
+      "status": "skipped_existing",
+      "path": "avatars/乌尔里希·冯·胡滕.webp"
+    },
+    "尾张": {
+      "status": "ok",
+      "bytes": 31298,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/0f/lsjdg0td6zu2ks7tk8sv0sg8fs1ykyr.jpg"
+    },
+    "浅间": {
+      "status": "ok",
+      "bytes": 24260,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/14/e19wvuuxfbj0zrpfhjuz7md0algn60v.jpg"
+    },
+    "四万十": {
+      "status": "ok",
+      "bytes": 26768,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/50/lpndo8kp2lwv4qnxgzaxxhfxu5m3ndg.jpg"
+    },
+    "大山": {
+      "status": "ok",
+      "bytes": 27622,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4f/kg8gnzvw1zhsmphzn5z3229ot4bwp6n.jpg"
+    },
+    "名寄": {
+      "status": "ok",
+      "bytes": 21122,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e4/dtr6aza508z2smkpqsrwrfzermd2479.jpg"
+    },
+    "俾斯麦": {
+      "status": "ok",
+      "bytes": 29392,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/a1/4uq6fijni27fyxsto9miivqof8zibjh.jpg"
+    },
+    "腓特烈大帝": {
+      "status": "ok",
+      "bytes": 27268,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/68/k4pqnw6qa0wwu1xgdpqvxs7ydpctv77.jpg"
+    },
+    "腓特烈·卡尔": {
+      "status": "ok",
+      "bytes": 21956,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/52/cqz4n0qfrmelrgwa1pmcnymb9hm5i4l.jpg"
+    },
+    "埃吉尔": {
+      "status": "ok",
+      "bytes": 31510,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/04/0nb8so7ilhejn7npcv1mwq2l4j4g4ac.jpg"
+    },
+    "兴登堡": {
+      "status": "ok",
+      "bytes": 24702,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/83/ahkkz9oq6l8gcbpk940dbynfldzq4fs.jpg"
+    },
+    "欧根亲王": {
+      "status": "ok",
+      "bytes": 29836,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/26/fkc3hq6d7xup5vbqlk92i00itth6c8i.jpg"
+    },
+    "齐柏林伯爵": {
+      "status": "ok",
+      "bytes": 18974,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bf/tli62xziez1jyzzubaty47lxh2ub322.jpg"
+    },
+    "罗恩": {
+      "status": "ok",
+      "bytes": 27552,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c9/6ohm3t8i9jbr5t46lxtiznhs0hdncwr.jpg"
+    },
+    "彼得·史特拉塞": {
+      "status": "ok",
+      "bytes": 26056,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/20/qt1l3yzbrlm8io0z94hwslu3bvijbfb.jpg"
+    },
+    "海因里希亲王": {
+      "status": "ok",
+      "bytes": 28654,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/57/e1z3ubs3jkqm6nzvsn7gnaz64bfpz0d.jpg"
+    },
+    "雷根斯堡": {
+      "status": "ok",
+      "bytes": 24206,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/42/27sst4j4hvk6ihua2zhhw73g2c19xf2.jpg"
+    },
+    "亚尔薇特": {
+      "status": "ok",
+      "bytes": 23214,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e0/1uh9hx8queefcpof6vu7blq6pyx96uy.jpg"
+    },
+    "奥古斯特·冯·帕塞瓦尔": {
+      "status": "ok",
+      "bytes": 28558,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/8d/n9fg7x5tl0223ffhmqg9wnr4pqecx5f.jpg"
+    },
+    "纽伦堡": {
+      "status": "ok",
+      "bytes": 25930,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e0/9pos4nuiemwvupnz3dc1kujk3qtx3bj.jpg"
+    },
+    "易北": {
+      "status": "ok",
+      "bytes": 28008,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/20/be13n2v8vgycg00uz4s4n082slln6pu.jpg"
+    },
+    "埃尔宾": {
+      "status": "ok",
+      "bytes": 31854,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c6/8pydt1klldxjv9efmfap0gqsknzazdx.jpg"
+    },
+    "Z23": {
+      "status": "ok",
+      "bytes": 26616,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/01/jc4ruqq7fnqatfiuj1ti8abea0pvjdi.jpg"
+    },
+    "建武": {
+      "status": "ok",
+      "bytes": 23154,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/72/3jqi0phcnuyb6q3yvq2epruty2riede.jpg"
+    },
+    "彰武": {
+      "status": "ok",
+      "bytes": 25128,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5b/gd7zzv31h7yr80qm0knrnthre2s52xn.jpg"
+    },
+    "哈尔滨": {
+      "status": "ok",
+      "bytes": 29316,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/82/8tn3r50youo6ypvyxwyo6f0vcnx8k9o.jpg"
+    },
+    "逸仙": {
+      "status": "ok",
+      "bytes": 21502,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d2/ifygrfz251d2hbd0ei832k7rzsvpiar.jpg"
+    },
+    "镇海": {
+      "status": "ok",
+      "bytes": 25724,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/86/rj2lhdjiq0xkdup7ktwez4qdd8jl55t.jpg"
+    },
+    "应瑞": {
+      "status": "ok",
+      "bytes": 25328,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/26/7lslkwcavujcrap87dqgedbovwrg7zx.jpg"
+    },
+    "肇和": {
+      "status": "ok",
+      "bytes": 27190,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/47/hts2494lrz9c9watbjtm31p7xk7qe1g.jpg"
+    },
+    "海天": {
+      "status": "ok",
+      "bytes": 24724,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/30/hg13ddtmgoq9qosk1eby7u05cs03560.jpg"
+    },
+    "华甲": {
+      "status": "ok",
+      "bytes": 24168,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f1/qlrtlf9314prsim4n6h58dfwyrbox6d.jpg"
+    },
+    "定安": {
+      "status": "ok",
+      "bytes": 25966,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6f/jbc9whvo2u0iptnkry0qgv2d2dd32mk.jpg"
+    },
+    "长风": {
+      "status": "ok",
+      "bytes": 19764,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/27/nb3xo5dxs37z1da1hzqav48w50nydfo.jpg"
+    },
+    "海筹": {
+      "status": "ok",
+      "bytes": 25646,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e9/medq6se1u3078hpnwjw4a5k2z2ui8mm.jpg"
+    },
+    "苏维埃同盟": {
+      "status": "ok",
+      "bytes": 33122,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c8/2vb2wm52zkfpvugabpv855covuqnuwd.jpg"
+    },
+    "喀琅施塔得": {
+      "status": "ok",
+      "bytes": 34156,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/60/jq6k0ei3zyzulazi8cs7nfgmutnj6rd.jpg"
+    },
+    "莫斯科": {
+      "status": "ok",
+      "bytes": 23366,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/29/2bdk4hskzglb8eu8yrxpo0pnmrbawtf.jpg"
+    },
+    "纳希莫夫海军上将": {
+      "status": "ok",
+      "bytes": 24688,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5e/knbg52bc82bcn6h6jhvga6qozb248t6.jpg"
+    },
+    "阿芙乐尔": {
+      "status": "ok",
+      "bytes": 25154,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bc/1cuan2l1wd6k7zxy2ihnzelv3ad084h.jpg"
+    },
+    "塔什干": {
+      "status": "ok",
+      "bytes": 25590,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/83/9k2iccre1u93cehtbl4p85l7osf5qgr.jpg"
+    },
+    "恰巴耶夫": {
+      "status": "ok",
+      "bytes": 24370,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5e/1rlrdw1ouko1ihohedzh2wiyk5dww1m.jpg"
+    },
+    "苏维埃贝拉罗斯": {
+      "status": "ok",
+      "bytes": 30030,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/a9/5kptu5x4ygcoylrqmnxk7ymmkn5xhvk.jpg"
+    },
+    "塔林": {
+      "status": "ok",
+      "bytes": 31902,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e5/7p07i81g2fm2tqlhooutr8gga1ukhmy.jpg"
+    },
+    "基辅": {
+      "status": "ok",
+      "bytes": 27842,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d0/1qe8u4txs6yjf4wznewm6b3lok54291.jpg"
+    },
+    "伏尔加": {
+      "status": "ok",
+      "bytes": 30358,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/1c/n1kasanvfs264xsrez2mv894d6ya1ho.jpg"
+    },
+    "伏罗希洛夫": {
+      "status": "ok",
+      "bytes": 25020,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4e/fe1php2mq6zi1vzp2asg7wgsscn3u2i.jpg"
+    },
+    "水星纪念": {
+      "status": "ok",
+      "bytes": 20938,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b1/6s66qjw79y5ydezldp8qy60sj1eru75.jpg"
+    },
+    "红色山脉": {
+      "status": "ok",
+      "bytes": 19962,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/1b/nkrjrjics85vxtna3vmv0m8p0a7dmkn.jpg"
+    },
+    "摩尔曼斯克": {
+      "status": "ok",
+      "bytes": 25220,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/13/2to7e9t5ynf9fe89yrdkkpjyhreuyid.jpg"
+    },
+    "拉斐尔": {
+      "status": "ok",
+      "bytes": 27118,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/1e/rq0ugqnfkg512ak7rdlcobh1zj8q479.jpg"
+    },
+    "那不勒斯": {
+      "status": "ok",
+      "bytes": 27484,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b4/joz3ahzlavryrlmn0s5rtl3pmtikbsg.jpg"
+    },
+    "维托里奥·维内托": {
+      "status": "ok",
+      "bytes": 29816,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/8c/jthfad0xjbirtkef0l2teq4mlykw2ic.jpg"
+    },
+    "利托里奥": {
+      "status": "ok",
+      "bytes": 25532,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b8/7ymycbrnhn3jjsdllx2fcqxgqawtntq.jpg"
+    },
+    "扎拉": {
+      "status": "ok",
+      "bytes": 30276,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/9e/rc4sd2kwp7slfr7sjruesbyrlr0wo33.jpg"
+    },
+    "波拉": {
+      "status": "ok",
+      "bytes": 23688,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/76/3xx1snyl1grkmvmc6xjlrsuyuvb887b.jpg"
+    },
+    "弗朗西斯科·卡拉乔洛": {
+      "status": "ok",
+      "bytes": 24634,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/93/5qmnjagps23uk65wyc3gqmbf1q1nzum.jpg"
+    },
+    "马可·波罗": {
+      "status": "ok",
+      "bytes": 28420,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/10/5dmxhqh7nuvvrc67zc9itm0rfjuahfn.jpg"
+    },
+    "阿尔萨斯": {
+      "status": "ok",
+      "bytes": 24922,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c3/9pr2325f49fit6qe3z1mcagiy1ylfbx.jpg"
+    },
+    "布雷斯特": {
+      "status": "ok",
+      "bytes": 21728,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c1/jd2m3dac2ymefnvy1k9rstkc1oup368.jpg"
+    },
+    "黎塞留": {
+      "status": "ok",
+      "bytes": 22716,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5a/31304oa0bfve046pp7y2kw0hewncfjw.jpg"
+    },
+    "圣女贞德": {
+      "status": "ok",
+      "bytes": 24410,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/fa/o2jhq9h9403hkyndpgg4jfq2s6xduj3.jpg"
+    },
+    "吉尚": {
+      "status": "ok",
+      "bytes": 25012,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/3b/09wtygwrrh1d1086ooq561ugewbmu7y.jpg"
+    },
+    "马塞纳": {
+      "status": "ok",
+      "bytes": 23826,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c0/184ousk5reve1d8ehuweozji4pjpkrz.jpg"
+    },
+    "路易九世": {
+      "status": "ok",
+      "bytes": 30048,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bd/dujjy22tgg9dyrp3idpntune8g1n5fq.jpg"
+    },
+    "莫加多尔": {
+      "status": "ok",
+      "bytes": 32484,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/48/fgr1rdjw1akjva4dcr1g04xfoto4nbc.jpg"
+    },
+    "让·巴尔": {
+      "status": "ok",
+      "bytes": 21544,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d6/llfj4vsiuj232mzhw3t80b769o4k3ls.jpg"
+    },
+    "恶毒": {
+      "status": "ok",
+      "bytes": 26166,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/95/nmxdbhq1p5xex2fm42oljkg159c0j15.jpg"
+    },
+    "加斯科涅": {
+      "status": "ok",
+      "bytes": 31190,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/ca/fw2l1a9gldmh73cyzyjee0gwwdqa67o.jpg"
+    },
+    "阿尔及利亚": {
+      "status": "ok",
+      "bytes": 25978,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c5/2hfwdqc1bez46fzj4z3fsuasn21luwc.jpg"
+    },
+    "马赛曲": {
+      "status": "ok",
+      "bytes": 24598,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/79/fc6xuvb1ydf2berx0rxugfgwtu5mwnk.jpg"
+    },
+    "金狮": {
+      "status": "ok",
+      "bytes": 26614,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/71/5jxjxkg61uqs3lv2fe3iw2wv3zqp4sy.jpg"
+    },
+    "七省": {
+      "status": "ok",
+      "bytes": 22382,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/64/2tpdeatb5snh4crn3ibkitb6e9hqm7m.jpg"
+    },
+    "皇家财富号": {
+      "status": "ok",
+      "bytes": 23280,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d0/2k56rlikaoayb6kwvc8a6pyg653tmjk.jpg"
+    },
+    "金鹿号": {
+      "status": "ok",
+      "bytes": 28334,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/aa/2lgyf38a4qairlsr7fzgnaodbwtdz7t.jpg"
+    },
+    "安妮女王复仇号": {
+      "status": "ok",
+      "bytes": 25444,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e9/6ra3jz15i9tdymsphauw4h9dalsef3a.jpg"
+    },
+    "珍珠号": {
+      "status": "ok",
+      "bytes": 22638,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/33/n7xfyd5j0yytnrrdc27jc4cu3uxl8r7.jpg"
+    },
+    "瓦尔帕莱索": {
+      "status": "ok",
+      "bytes": 24784,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f4/cbdhcmw58zkagghr08oz9mfbvqw9nll.jpg"
+    }
+  },
+  "portraits": {
+    "新泽西": {
+      "status": "skipped_existing",
+      "path": "portraits/新泽西.webp"
+    },
+    "新泽西__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/新泽西__s1.webp"
+    },
+    "新泽西__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/新泽西__s2.webp"
+    },
+    "新泽西__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/新泽西__s3.webp"
+    },
+    "新泽西__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/新泽西__s4.webp"
+    },
+    "新泽西__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/新泽西__s5.webp"
+    },
+    "约克城": {
+      "status": "skipped_existing",
+      "path": "portraits/约克城.webp"
+    },
+    "约克城__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/约克城__s1.webp"
+    },
+    "约克城__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/约克城__s2.webp"
+    },
+    "约克城__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/约克城__s3.webp"
+    },
+    "约克城__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/约克城__s4.webp"
+    },
+    "拉菲": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲.webp"
+    },
+    "拉菲__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s1.webp"
+    },
+    "拉菲__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s2.webp"
+    },
+    "拉菲__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s3.webp"
+    },
+    "拉菲__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s4.webp"
+    },
+    "拉菲__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s5.webp"
+    },
+    "拉菲__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s6.webp"
+    },
+    "拉菲__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s7.webp"
+    },
+    "拉菲__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s8.webp"
+    },
+    "拉菲__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s9.webp"
+    },
+    "拉菲__s10": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s10.webp"
+    },
+    "拉菲__s11": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s11.webp"
+    },
+    "拉菲__s12": {
+      "status": "skipped_existing",
+      "path": "portraits/拉菲__s12.webp"
+    },
+    "关岛": {
+      "status": "skipped_existing",
+      "path": "portraits/关岛.webp"
+    },
+    "关岛__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/关岛__s1.webp"
+    },
+    "关岛__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/关岛__s2.webp"
+    },
+    "列克星敦": {
+      "status": "skipped_existing",
+      "path": "portraits/列克星敦.webp"
+    },
+    "列克星敦__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/列克星敦__s1.webp"
+    },
+    "列克星敦__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/列克星敦__s2.webp"
+    },
+    "奇尔沙治": {
+      "status": "skipped_existing",
+      "path": "portraits/奇尔沙治.webp"
+    },
+    "奇尔沙治__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/奇尔沙治__s1.webp"
+    },
+    "奇尔沙治__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/奇尔沙治__s2.webp"
+    },
+    "奇尔沙治__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/奇尔沙治__s3.webp"
+    },
+    "埃尔德里奇": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇.webp"
+    },
+    "埃尔德里奇__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s1.webp"
+    },
+    "埃尔德里奇__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s2.webp"
+    },
+    "埃尔德里奇__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s3.webp"
+    },
+    "埃尔德里奇__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s4.webp"
+    },
+    "埃尔德里奇__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s5.webp"
+    },
+    "埃尔德里奇__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s6.webp"
+    },
+    "埃尔德里奇__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s7.webp"
+    },
+    "埃尔德里奇__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/埃尔德里奇__s8.webp"
+    },
+    "圣地亚哥": {
+      "status": "skipped_existing",
+      "path": "portraits/圣地亚哥.webp"
+    },
+    "圣地亚哥__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/圣地亚哥__s1.webp"
+    },
+    "圣地亚哥__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/圣地亚哥__s2.webp"
+    },
+    "巴尔的摩": {
+      "status": "skipped_existing",
+      "path": "portraits/巴尔的摩.webp"
+    },
+    "巴尔的摩__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/巴尔的摩__s1.webp"
+    },
+    "巴尔的摩__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/巴尔的摩__s2.webp"
+    },
+    "巴尔的摩__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/巴尔的摩__s3.webp"
+    },
+    "巴尔的摩__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/巴尔的摩__s4.webp"
+    },
+    "巴尔的摩__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/巴尔的摩__s5.webp"
+    },
+    "巴尔的摩__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/巴尔的摩__s6.webp"
+    },
+    "企业": {
+      "status": "skipped_existing",
+      "path": "portraits/企业.webp"
+    },
+    "企业__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s1.webp"
+    },
+    "企业__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s2.webp"
+    },
+    "企业__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s3.webp"
+    },
+    "企业__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s4.webp"
+    },
+    "企业__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s5.webp"
+    },
+    "企业__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s6.webp"
+    },
+    "企业__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s7.webp"
+    },
+    "企业__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s8.webp"
+    },
+    "企业__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s9.webp"
+    },
+    "企业__s10": {
+      "status": "skipped_existing",
+      "path": "portraits/企业__s10.webp"
+    },
+    "埃塞克斯": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯.webp"
+    },
+    "埃塞克斯__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s1.webp"
+    },
+    "埃塞克斯__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s2.webp"
+    },
+    "埃塞克斯__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s3.webp"
+    },
+    "埃塞克斯__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s4.webp"
+    },
+    "埃塞克斯__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s5.webp"
+    },
+    "埃塞克斯__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s6.webp"
+    },
+    "埃塞克斯__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s7.webp"
+    },
+    "埃塞克斯__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/埃塞克斯__s8.webp"
+    },
+    "阿拉巴马": {
+      "status": "skipped_existing",
+      "path": "portraits/阿拉巴马.webp"
+    },
+    "阿拉巴马__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/阿拉巴马__s1.webp"
+    },
+    "阿拉巴马__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/阿拉巴马__s2.webp"
+    },
+    "布莱默顿": {
+      "status": "skipped_existing",
+      "path": "portraits/布莱默顿.webp"
+    },
+    "布莱默顿__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/布莱默顿__s1.webp"
+    },
+    "布莱默顿__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/布莱默顿__s2.webp"
+    },
+    "布莱默顿__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/布莱默顿__s3.webp"
+    },
+    "布莱默顿__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/布莱默顿__s4.webp"
+    },
+    "布莱默顿__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/布莱默顿__s5.webp"
+    },
+    "布莱默顿__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/布莱默顿__s6.webp"
+    },
+    "大黄蜂": {
+      "status": "skipped_existing",
+      "path": "portraits/大黄蜂.webp"
+    },
+    "大黄蜂__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/大黄蜂__s1.webp"
+    },
+    "大黄蜂__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/大黄蜂__s2.webp"
+    },
+    "大黄蜂__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/大黄蜂__s3.webp"
+    },
+    "大黄蜂__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/大黄蜂__s4.webp"
+    },
+    "里诺": {
+      "status": "skipped_existing",
+      "path": "portraits/里诺.webp"
+    },
+    "里诺__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/里诺__s1.webp"
+    },
+    "里诺__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/里诺__s2.webp"
+    },
+    "里诺__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/里诺__s3.webp"
+    },
+    "里诺__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/里诺__s4.webp"
+    },
+    "富兰克林": {
+      "status": "skipped_existing",
+      "path": "portraits/富兰克林.webp"
+    },
+    "富兰克林__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/富兰克林__s1.webp"
+    },
+    "科本斯": {
+      "status": "skipped_existing",
+      "path": "portraits/科本斯.webp"
+    },
+    "科本斯__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/科本斯__s1.webp"
+    },
+    "维克斯堡": {
+      "status": "skipped_existing",
+      "path": "portraits/维克斯堡.webp"
+    },
+    "维克斯堡__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/维克斯堡__s1.webp"
+    },
+    "安克雷奇": {
+      "status": "skipped_existing",
+      "path": "portraits/安克雷奇.webp"
+    },
+    "安克雷奇__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/安克雷奇__s1.webp"
+    },
+    "安克雷奇__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/安克雷奇__s2.webp"
+    },
+    "安克雷奇__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/安克雷奇__s3.webp"
+    },
+    "安克雷奇__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/安克雷奇__s4.webp"
+    },
+    "海伦娜": {
+      "status": "skipped_existing",
+      "path": "portraits/海伦娜.webp"
+    },
+    "海伦娜__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/海伦娜__s1.webp"
+    },
+    "海伦娜__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/海伦娜__s2.webp"
+    },
+    "海伦娜__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/海伦娜__s3.webp"
+    },
+    "海伦娜__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/海伦娜__s4.webp"
+    },
+    "海伦娜__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/海伦娜__s5.webp"
+    },
+    "萨拉托加": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加.webp"
+    },
+    "萨拉托加__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s1.webp"
+    },
+    "萨拉托加__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s2.webp"
+    },
+    "萨拉托加__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s3.webp"
+    },
+    "萨拉托加__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s4.webp"
+    },
+    "萨拉托加__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s5.webp"
+    },
+    "萨拉托加__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s6.webp"
+    },
+    "萨拉托加__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s7.webp"
+    },
+    "萨拉托加__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s8.webp"
+    },
+    "萨拉托加__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/萨拉托加__s9.webp"
+    },
+    "圣路易斯": {
+      "status": "skipped_existing",
+      "path": "portraits/圣路易斯.webp"
+    },
+    "圣路易斯__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/圣路易斯__s1.webp"
+    },
+    "圣路易斯__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/圣路易斯__s2.webp"
+    },
+    "圣路易斯__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/圣路易斯__s3.webp"
+    },
+    "圣路易斯__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/圣路易斯__s4.webp"
+    },
+    "博伊西": {
+      "status": "skipped_existing",
+      "path": "portraits/博伊西.webp"
+    },
+    "博伊西__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/博伊西__s1.webp"
+    },
+    "博伊西__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/博伊西__s2.webp"
+    },
+    "博伊西__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/博伊西__s3.webp"
+    },
+    "博伊西__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/博伊西__s4.webp"
+    },
+    "独立": {
+      "status": "skipped_existing",
+      "path": "portraits/独立.webp"
+    },
+    "独立__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/独立__s1.webp"
+    },
+    "独立__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/独立__s2.webp"
+    },
+    "独立__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/独立__s3.webp"
+    },
+    "独立__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/独立__s4.webp"
+    },
+    "独立__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/独立__s5.webp"
+    },
+    "女灶神": {
+      "status": "skipped_existing",
+      "path": "portraits/女灶神.webp"
+    },
+    "女灶神__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/女灶神__s1.webp"
+    },
+    "前卫": {
+      "status": "skipped_existing",
+      "path": "portraits/前卫.webp"
+    },
+    "前卫__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/前卫__s1.webp"
+    },
+    "狮": {
+      "status": "skipped_existing",
+      "path": "portraits/狮.webp"
+    },
+    "狮__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/狮__s1.webp"
+    },
+    "狮__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/狮__s2.webp"
+    },
+    "怨仇": {
+      "status": "skipped_existing",
+      "path": "portraits/怨仇.webp"
+    },
+    "怨仇__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/怨仇__s1.webp"
+    },
+    "虎": {
+      "status": "skipped_existing",
+      "path": "portraits/虎.webp"
+    },
+    "虎__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/虎__s1.webp"
+    },
+    "德雷克": {
+      "status": "skipped_existing",
+      "path": "portraits/德雷克.webp"
+    },
+    "德雷克__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/德雷克__s1.webp"
+    },
+    "普利茅斯": {
+      "status": "skipped_existing",
+      "path": "portraits/普利茅斯.webp"
+    },
+    "普利茅斯__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/普利茅斯__s1.webp"
+    },
+    "贝尔法斯特": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特.webp"
+    },
+    "贝尔法斯特__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s1.webp"
+    },
+    "贝尔法斯特__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s2.webp"
+    },
+    "贝尔法斯特__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s3.webp"
+    },
+    "贝尔法斯特__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s4.webp"
+    },
+    "贝尔法斯特__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s5.webp"
+    },
+    "贝尔法斯特__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s6.webp"
+    },
+    "贝尔法斯特__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s7.webp"
+    },
+    "贝尔法斯特__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/贝尔法斯特__s8.webp"
+    },
+    "胡德": {
+      "status": "skipped_existing",
+      "path": "portraits/胡德.webp"
+    },
+    "胡德__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/胡德__s1.webp"
+    },
+    "胡德__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/胡德__s2.webp"
+    },
+    "胡德__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/胡德__s3.webp"
+    },
+    "胡德__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/胡德__s4.webp"
+    },
+    "胡德__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/胡德__s5.webp"
+    },
+    "胡德__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/胡德__s6.webp"
+    },
+    "天狼星": {
+      "status": "skipped_existing",
+      "path": "portraits/天狼星.webp"
+    },
+    "天狼星__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/天狼星__s1.webp"
+    },
+    "天狼星__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/天狼星__s2.webp"
+    },
+    "天狼星__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/天狼星__s3.webp"
+    },
+    "天狼星__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/天狼星__s4.webp"
+    },
+    "黛朵": {
+      "status": "skipped_existing",
+      "path": "portraits/黛朵.webp"
+    },
+    "黛朵__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/黛朵__s1.webp"
+    },
+    "光辉": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉.webp"
+    },
+    "光辉__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s1.webp"
+    },
+    "光辉__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s2.webp"
+    },
+    "光辉__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s3.webp"
+    },
+    "光辉__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s4.webp"
+    },
+    "光辉__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s5.webp"
+    },
+    "光辉__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s6.webp"
+    },
+    "光辉__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s7.webp"
+    },
+    "光辉__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s8.webp"
+    },
+    "光辉__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/光辉__s9.webp"
+    },
+    "约克公爵": {
+      "status": "skipped_existing",
+      "path": "portraits/约克公爵.webp"
+    },
+    "约克公爵__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/约克公爵__s1.webp"
+    },
+    "约克公爵__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/约克公爵__s2.webp"
+    },
+    "约克公爵__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/约克公爵__s3.webp"
+    },
+    "胜利": {
+      "status": "skipped_existing",
+      "path": "portraits/胜利.webp"
+    },
+    "胜利__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/胜利__s1.webp"
+    },
+    "胜利__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/胜利__s2.webp"
+    },
+    "胜利__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/胜利__s3.webp"
+    },
+    "可畏": {
+      "status": "skipped_existing",
+      "path": "portraits/可畏.webp"
+    },
+    "可畏__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/可畏__s1.webp"
+    },
+    "可畏__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/可畏__s2.webp"
+    },
+    "可畏__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/可畏__s3.webp"
+    },
+    "可畏__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/可畏__s4.webp"
+    },
+    "可畏__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/可畏__s5.webp"
+    },
+    "半人马": {
+      "status": "skipped_existing",
+      "path": "portraits/半人马.webp"
+    },
+    "半人马__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/半人马__s1.webp"
+    },
+    "阿尔比恩": {
+      "status": "skipped_existing",
+      "path": "portraits/阿尔比恩.webp"
+    },
+    "阿尔比恩__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/阿尔比恩__s1.webp"
+    },
+    "豪": {
+      "status": "skipped_existing",
+      "path": "portraits/豪.webp"
+    },
+    "豪__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/豪__s1.webp"
+    },
+    "英仙座": {
+      "status": "skipped_existing",
+      "path": "portraits/英仙座.webp"
+    },
+    "英仙座__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/英仙座__s1.webp"
+    },
+    "卡律布狄斯": {
+      "status": "skipped_existing",
+      "path": "portraits/卡律布狄斯.webp"
+    },
+    "贾维斯": {
+      "status": "skipped_existing",
+      "path": "portraits/贾维斯.webp"
+    },
+    "贾维斯__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/贾维斯__s1.webp"
+    },
+    "雅努斯": {
+      "status": "skipped_existing",
+      "path": "portraits/雅努斯.webp"
+    },
+    "雅努斯__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/雅努斯__s1.webp"
+    },
+    "雅努斯__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/雅努斯__s2.webp"
+    },
+    "雅努斯__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/雅努斯__s3.webp"
+    },
+    "雅努斯__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/雅努斯__s4.webp"
+    },
+    "雅努斯__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/雅努斯__s5.webp"
+    },
+    "雅努斯__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/雅努斯__s6.webp"
+    },
+    "不挠": {
+      "status": "skipped_existing",
+      "path": "portraits/不挠.webp"
+    },
+    "不挠__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/不挠__s1.webp"
+    },
+    "不挠__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/不挠__s2.webp"
+    },
+    "克利奥佩特拉": {
+      "status": "skipped_existing",
+      "path": "portraits/克利奥佩特拉.webp"
+    },
+    "克利奥佩特拉__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/克利奥佩特拉__s1.webp"
+    },
+    "君主": {
+      "status": "skipped_existing",
+      "path": "portraits/君主.webp"
+    },
+    "君主__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/君主__s1.webp"
+    },
+    "君主__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/君主__s2.webp"
+    },
+    "君主__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/君主__s3.webp"
+    },
+    "君主__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/君主__s4.webp"
+    },
+    "柴郡": {
+      "status": "skipped_existing",
+      "path": "portraits/柴郡.webp"
+    },
+    "柴郡__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/柴郡__s1.webp"
+    },
+    "柴郡__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/柴郡__s2.webp"
+    },
+    "柴郡__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/柴郡__s3.webp"
+    },
+    "柴郡__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/柴郡__s4.webp"
+    },
+    "柴郡__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/柴郡__s5.webp"
+    },
+    "柴郡__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/柴郡__s6.webp"
+    },
+    "标枪": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪.webp"
+    },
+    "标枪__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s1.webp"
+    },
+    "标枪__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s2.webp"
+    },
+    "标枪__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s3.webp"
+    },
+    "标枪__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s4.webp"
+    },
+    "标枪__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s5.webp"
+    },
+    "标枪__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s6.webp"
+    },
+    "标枪__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s7.webp"
+    },
+    "标枪__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s8.webp"
+    },
+    "标枪__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s9.webp"
+    },
+    "标枪__s10": {
+      "status": "skipped_existing",
+      "path": "portraits/标枪__s10.webp"
+    },
+    "谢菲尔德": {
+      "status": "skipped_existing",
+      "path": "portraits/谢菲尔德.webp"
+    },
+    "谢菲尔德__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/谢菲尔德__s1.webp"
+    },
+    "谢菲尔德__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/谢菲尔德__s2.webp"
+    },
+    "谢菲尔德__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/谢菲尔德__s3.webp"
+    },
+    "谢菲尔德__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/谢菲尔德__s4.webp"
+    },
+    "谢菲尔德__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/谢菲尔德__s5.webp"
+    },
+    "欧若拉": {
+      "status": "skipped_existing",
+      "path": "portraits/欧若拉.webp"
+    },
+    "欧若拉__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/欧若拉__s1.webp"
+    },
+    "欧若拉__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/欧若拉__s2.webp"
+    },
+    "欧若拉__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/欧若拉__s3.webp"
+    },
+    "欧若拉__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/欧若拉__s4.webp"
+    },
+    "伊丽莎白女王": {
+      "status": "skipped_existing",
+      "path": "portraits/伊丽莎白女王.webp"
+    },
+    "伊丽莎白女王__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/伊丽莎白女王__s1.webp"
+    },
+    "伊丽莎白女王__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/伊丽莎白女王__s2.webp"
+    },
+    "伊丽莎白女王__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/伊丽莎白女王__s3.webp"
+    },
+    "伊丽莎白女王__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/伊丽莎白女王__s4.webp"
+    },
+    "伊丽莎白女王__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/伊丽莎白女王__s5.webp"
+    },
+    "伊丽莎白女王__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/伊丽莎白女王__s6.webp"
+    },
+    "独角兽": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽.webp"
+    },
+    "独角兽__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s1.webp"
+    },
+    "独角兽__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s2.webp"
+    },
+    "独角兽__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s3.webp"
+    },
+    "独角兽__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s4.webp"
+    },
+    "独角兽__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s5.webp"
+    },
+    "独角兽__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s6.webp"
+    },
+    "独角兽__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s7.webp"
+    },
+    "独角兽__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s8.webp"
+    },
+    "独角兽__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s9.webp"
+    },
+    "独角兽__s10": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s10.webp"
+    },
+    "独角兽__s11": {
+      "status": "skipped_existing",
+      "path": "portraits/独角兽__s11.webp"
+    },
+    "光荣": {
+      "status": "skipped_existing",
+      "path": "portraits/光荣.webp"
+    },
+    "光荣__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/光荣__s1.webp"
+    },
+    "光荣__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/光荣__s2.webp"
+    },
+    "德文郡": {
+      "status": "skipped_existing",
+      "path": "portraits/德文郡.webp"
+    },
+    "德文郡__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/德文郡__s1.webp"
+    },
+    "武藏": {
+      "status": "skipped_existing",
+      "path": "portraits/武藏.webp"
+    },
+    "武藏__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/武藏__s1.webp"
+    },
+    "武藏__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/武藏__s2.webp"
+    },
+    "武藏__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/武藏__s3.webp"
+    },
+    "武藏__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/武藏__s4.webp"
+    },
+    "信浓": {
+      "status": "skipped_existing",
+      "path": "portraits/信浓.webp"
+    },
+    "信浓__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/信浓__s1.webp"
+    },
+    "信浓__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/信浓__s2.webp"
+    },
+    "信浓__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/信浓__s3.webp"
+    },
+    "信浓__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/信浓__s4.webp"
+    },
+    "信浓__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/信浓__s5.webp"
+    },
+    "信浓__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/信浓__s6.webp"
+    },
+    "云仙": {
+      "status": "skipped_existing",
+      "path": "portraits/云仙.webp"
+    },
+    "云仙__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/云仙__s1.webp"
+    },
+    "云仙__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/云仙__s2.webp"
+    },
+    "岛风": {
+      "status": "skipped_existing",
+      "path": "portraits/岛风.webp"
+    },
+    "岛风__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/岛风__s1.webp"
+    },
+    "岛风__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/岛风__s2.webp"
+    },
+    "岛风__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/岛风__s3.webp"
+    },
+    "岛风__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/岛风__s4.webp"
+    },
+    "岛风__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/岛风__s5.webp"
+    },
+    "天城": {
+      "status": "skipped_existing",
+      "path": "portraits/天城.webp"
+    },
+    "天城__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/天城__s1.webp"
+    },
+    "天城__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/天城__s2.webp"
+    },
+    "白凤": {
+      "status": "skipped_existing",
+      "path": "portraits/白凤.webp"
+    },
+    "白凤__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/白凤__s1.webp"
+    },
+    "白凤__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/白凤__s2.webp"
+    },
+    "伊404": {
+      "status": "skipped_existing",
+      "path": "portraits/伊404.webp"
+    },
+    "伊404__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/伊404__s1.webp"
+    },
+    "吾妻": {
+      "status": "skipped_existing",
+      "path": "portraits/吾妻.webp"
+    },
+    "吾妻__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/吾妻__s1.webp"
+    },
+    "吾妻__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/吾妻__s2.webp"
+    },
+    "吾妻__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/吾妻__s3.webp"
+    },
+    "白龙": {
+      "status": "skipped_existing",
+      "path": "portraits/白龙.webp"
+    },
+    "白龙__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/白龙__s1.webp"
+    },
+    "白龙__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/白龙__s2.webp"
+    },
+    "白龙__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/白龙__s3.webp"
+    },
+    "白龙__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/白龙__s4.webp"
+    },
+    "雪风": {
+      "status": "skipped_existing",
+      "path": "portraits/雪风.webp"
+    },
+    "雪风__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/雪风__s1.webp"
+    },
+    "雪风__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/雪风__s2.webp"
+    },
+    "雪风__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/雪风__s3.webp"
+    },
+    "高雄": {
+      "status": "skipped_existing",
+      "path": "portraits/高雄.webp"
+    },
+    "高雄__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/高雄__s1.webp"
+    },
+    "高雄__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/高雄__s2.webp"
+    },
+    "高雄__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/高雄__s3.webp"
+    },
+    "高雄__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/高雄__s4.webp"
+    },
+    "高雄__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/高雄__s5.webp"
+    },
+    "爱宕": {
+      "status": "skipped_existing",
+      "path": "portraits/爱宕.webp"
+    },
+    "爱宕__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/爱宕__s1.webp"
+    },
+    "爱宕__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/爱宕__s2.webp"
+    },
+    "爱宕__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/爱宕__s3.webp"
+    },
+    "爱宕__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/爱宕__s4.webp"
+    },
+    "爱宕__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/爱宕__s5.webp"
+    },
+    "爱宕__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/爱宕__s6.webp"
+    },
+    "长门": {
+      "status": "skipped_existing",
+      "path": "portraits/长门.webp"
+    },
+    "长门__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/长门__s1.webp"
+    },
+    "长门__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/长门__s2.webp"
+    },
+    "赤城": {
+      "status": "skipped_existing",
+      "path": "portraits/赤城.webp"
+    },
+    "赤城__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/赤城__s1.webp"
+    },
+    "赤城__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/赤城__s2.webp"
+    },
+    "赤城__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/赤城__s3.webp"
+    },
+    "赤城__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/赤城__s4.webp"
+    },
+    "赤城__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/赤城__s5.webp"
+    },
+    "赤城__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/赤城__s6.webp"
+    },
+    "加贺": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺.webp"
+    },
+    "加贺__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺__s1.webp"
+    },
+    "加贺__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺__s2.webp"
+    },
+    "加贺__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺__s3.webp"
+    },
+    "加贺__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺__s4.webp"
+    },
+    "加贺__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺__s5.webp"
+    },
+    "加贺__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺__s6.webp"
+    },
+    "加贺__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/加贺__s7.webp"
+    },
+    "翔鹤": {
+      "status": "skipped_existing",
+      "path": "portraits/翔鹤.webp"
+    },
+    "翔鹤__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/翔鹤__s1.webp"
+    },
+    "翔鹤__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/翔鹤__s2.webp"
+    },
+    "翔鹤__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/翔鹤__s3.webp"
+    },
+    "翔鹤__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/翔鹤__s4.webp"
+    },
+    "瑞鹤": {
+      "status": "skipped_existing",
+      "path": "portraits/瑞鹤.webp"
+    },
+    "瑞鹤__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/瑞鹤__s1.webp"
+    },
+    "瑞鹤__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/瑞鹤__s2.webp"
+    },
+    "瑞鹤__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/瑞鹤__s3.webp"
+    },
+    "大凤": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤.webp"
+    },
+    "大凤__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤__s1.webp"
+    },
+    "大凤__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤__s2.webp"
+    },
+    "大凤__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤__s3.webp"
+    },
+    "大凤__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤__s4.webp"
+    },
+    "大凤__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤__s5.webp"
+    },
+    "大凤__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤__s6.webp"
+    },
+    "大凤__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/大凤__s7.webp"
+    },
+    "明石": {
+      "status": "skipped_existing",
+      "path": "portraits/明石.webp"
+    },
+    "明石__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/明石__s1.webp"
+    },
+    "明石__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/明石__s2.webp"
+    },
+    "明石__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/明石__s3.webp"
+    },
+    "明石__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/明石__s4.webp"
+    },
+    "明石__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/明石__s5.webp"
+    },
+    "能代": {
+      "status": "skipped_existing",
+      "path": "portraits/能代.webp"
+    },
+    "能代__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s1.webp"
+    },
+    "能代__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s2.webp"
+    },
+    "能代__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s3.webp"
+    },
+    "能代__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s4.webp"
+    },
+    "能代__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s5.webp"
+    },
+    "能代__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s6.webp"
+    },
+    "能代__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s7.webp"
+    },
+    "能代__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s8.webp"
+    },
+    "能代__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/能代__s9.webp"
+    },
+    "近江": {
+      "status": "skipped_existing",
+      "path": "portraits/近江.webp"
+    },
+    "近江__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/近江__s1.webp"
+    },
+    "伊吹": {
+      "status": "skipped_existing",
+      "path": "portraits/伊吹.webp"
+    },
+    "伊吹__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/伊吹__s1.webp"
+    },
+    "伊吹__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/伊吹__s2.webp"
+    },
+    "伊吹__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/伊吹__s3.webp"
+    },
+    "绫波": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波.webp"
+    },
+    "绫波__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s1.webp"
+    },
+    "绫波__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s2.webp"
+    },
+    "绫波__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s3.webp"
+    },
+    "绫波__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s4.webp"
+    },
+    "绫波__s5": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s5.webp"
+    },
+    "绫波__s6": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s6.webp"
+    },
+    "绫波__s7": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s7.webp"
+    },
+    "绫波__s8": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s8.webp"
+    },
+    "绫波__s9": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s9.webp"
+    },
+    "绫波__s10": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s10.webp"
+    },
+    "绫波__s11": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s11.webp"
+    },
+    "绫波__s12": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s12.webp"
+    },
+    "绫波__s13": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s13.webp"
+    },
+    "绫波__s14": {
+      "status": "skipped_existing",
+      "path": "portraits/绫波__s14.webp"
+    },
+    "樫野": {
+      "status": "skipped_existing",
+      "path": "portraits/樫野.webp"
+    },
+    "樫野__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/樫野__s1.webp"
+    },
+    "樫野__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/樫野__s2.webp"
+    },
+    "樫野__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/樫野__s3.webp"
+    },
+    "樫野__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/樫野__s4.webp"
+    },
+    "乌尔里希·冯·胡滕": {
+      "status": "skipped_existing",
+      "path": "portraits/乌尔里希·冯·胡滕.webp"
+    },
+    "乌尔里希·冯·胡滕__s1": {
+      "status": "skipped_existing",
+      "path": "portraits/乌尔里希·冯·胡滕__s1.webp"
+    },
+    "乌尔里希·冯·胡滕__s2": {
+      "status": "skipped_existing",
+      "path": "portraits/乌尔里希·冯·胡滕__s2.webp"
+    },
+    "乌尔里希·冯·胡滕__s3": {
+      "status": "skipped_existing",
+      "path": "portraits/乌尔里希·冯·胡滕__s3.webp"
+    },
+    "乌尔里希·冯·胡滕__s4": {
+      "status": "skipped_existing",
+      "path": "portraits/乌尔里希·冯·胡滕__s4.webp"
+    },
+    "尾张": {
+      "status": "ok",
+      "bytes": 81984,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/0f/lsjdg0td6zu2ks7tk8sv0sg8fs1ykyr.jpg"
+    },
+    "尾张__s1": {
+      "status": "ok",
+      "bytes": 67888,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/80/49k9bkxiq6w08tcr9pi2lng4tyfwdfq.jpg"
+    },
+    "尾张__s2": {
+      "status": "ok",
+      "bytes": 67948,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/79/j3yei8y9xu9oyvfgd6pd3rxsvxypks9.jpg"
+    },
+    "浅间": {
+      "status": "ok",
+      "bytes": 81370,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/14/e19wvuuxfbj0zrpfhjuz7md0algn60v.jpg"
+    },
+    "浅间__s1": {
+      "status": "ok",
+      "bytes": 55272,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f7/h3bqco5vklvkuy61nyaqitv9n09t5gw.jpg"
+    },
+    "四万十": {
+      "status": "ok",
+      "bytes": 83924,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/50/lpndo8kp2lwv4qnxgzaxxhfxu5m3ndg.jpg"
+    },
+    "四万十__s1": {
+      "status": "ok",
+      "bytes": 118688,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/ae/5lvltlvzzy2dvlx34xb45s181m2520t.jpg"
+    },
+    "四万十__s2": {
+      "status": "ok",
+      "bytes": 89214,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5d/kpd0c0t9lsdhn6e2ygt4yp0l4beuxpf.jpg"
+    },
+    "大山": {
+      "status": "ok",
+      "bytes": 90390,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4f/kg8gnzvw1zhsmphzn5z3229ot4bwp6n.jpg"
+    },
+    "大山__s1": {
+      "status": "ok",
+      "bytes": 68800,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/be/f88g8jau1qeueiyqqi9uzbyu11pvm7z.jpg"
+    },
+    "大山__s2": {
+      "status": "ok",
+      "bytes": 69686,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/27/3afynaroh6r1j2nf62jmt94lzjkk5r4.jpg"
+    },
+    "名寄": {
+      "status": "ok",
+      "bytes": 56964,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e4/dtr6aza508z2smkpqsrwrfzermd2479.jpg"
+    },
+    "名寄__s1": {
+      "status": "ok",
+      "bytes": 56936,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/3f/g4kt1fq7wgujkcwt0brkpclhpwm00zw.jpg"
+    },
+    "俾斯麦": {
+      "status": "ok",
+      "bytes": 74974,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/a1/4uq6fijni27fyxsto9miivqof8zibjh.jpg"
+    },
+    "俾斯麦__s1": {
+      "status": "ok",
+      "bytes": 67990,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c5/ep56t9h76v5f2iiw3zlm5j5s5irtsdt.jpg"
+    },
+    "俾斯麦__s2": {
+      "status": "ok",
+      "bytes": 81514,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c4/c928ol1e8weiiewihq1hjtx5s2e8rlm.jpg"
+    },
+    "俾斯麦__s3": {
+      "status": "ok",
+      "bytes": 64490,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/ba/esdrnq30wu1wbz8tbj4yq3mxl8axl3a.jpg"
+    },
+    "俾斯麦__s4": {
+      "status": "ok",
+      "bytes": 97252,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d6/aa4ypri3zp0cyb770y5ep23irjw9f5l.jpg"
+    },
+    "腓特烈大帝": {
+      "status": "ok",
+      "bytes": 82490,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/68/k4pqnw6qa0wwu1xgdpqvxs7ydpctv77.jpg"
+    },
+    "腓特烈大帝__s1": {
+      "status": "ok",
+      "bytes": 71330,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b0/i0jsqeo6ko1kz3ea75w2n1ao25782pk.jpg"
+    },
+    "腓特烈大帝__s2": {
+      "status": "ok",
+      "bytes": 61450,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/cf/c69t7db5wl8ur1cxwwdcymb467le6hl.jpg"
+    },
+    "腓特烈大帝__s3": {
+      "status": "ok",
+      "bytes": 57878,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f6/b3cfpnwh2cfbtknis7hlb7of02zlg33.jpg"
+    },
+    "腓特烈大帝__s4": {
+      "status": "ok",
+      "bytes": 82396,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/07/k1vi97lr50cwt1o3lyjwpb5iif4ye7x.jpg"
+    },
+    "腓特烈·卡尔": {
+      "status": "ok",
+      "bytes": 68562,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/52/cqz4n0qfrmelrgwa1pmcnymb9hm5i4l.jpg"
+    },
+    "腓特烈·卡尔__s1": {
+      "status": "ok",
+      "bytes": 63332,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6a/j8rj3fstyo8k1bn55x8uocccwuydsxl.jpg"
+    },
+    "埃吉尔": {
+      "status": "ok",
+      "bytes": 110354,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/04/0nb8so7ilhejn7npcv1mwq2l4j4g4ac.jpg"
+    },
+    "埃吉尔__s1": {
+      "status": "ok",
+      "bytes": 86942,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/db/fmko3jnklvdcea9ncuqqwftigzfbgu5.jpg"
+    },
+    "埃吉尔__s2": {
+      "status": "ok",
+      "bytes": 98742,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/9e/m9eyse3gaygpcgmfii5ofss0803xywr.jpg"
+    },
+    "埃吉尔__s3": {
+      "status": "ok",
+      "bytes": 98062,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/aa/0snc8j01h5l503664lsrn0mumkncpay.jpg"
+    },
+    "兴登堡": {
+      "status": "ok",
+      "bytes": 76056,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/83/ahkkz9oq6l8gcbpk940dbynfldzq4fs.jpg"
+    },
+    "兴登堡__s1": {
+      "status": "ok",
+      "bytes": 64340,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5b/nza97q2umxr7r6fes1gfo3zpmiy9psg.jpg"
+    },
+    "兴登堡__s2": {
+      "status": "ok",
+      "bytes": 82566,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/92/scb797paabbq9rzequo33oz67xxkx7j.jpg"
+    },
+    "欧根亲王": {
+      "status": "ok",
+      "bytes": 80280,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/26/fkc3hq6d7xup5vbqlk92i00itth6c8i.jpg"
+    },
+    "欧根亲王__s1": {
+      "status": "ok",
+      "bytes": 76940,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/7d/9mdpu3yhna9pfq73hxadkxwgxjvuilx.jpg"
+    },
+    "欧根亲王__s2": {
+      "status": "ok",
+      "bytes": 76782,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f7/cgt8bibtcniuhvbh5qtfn0hjjm7nmsz.jpg"
+    },
+    "欧根亲王__s3": {
+      "status": "ok",
+      "bytes": 69600,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/16/2d6ousdehc8fupd79brhp2qr3htvhlw.jpg"
+    },
+    "欧根亲王__s4": {
+      "status": "ok",
+      "bytes": 72218,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/67/qlwpg76in3eueejwx0i4qqpwzuv5q8x.jpg"
+    },
+    "欧根亲王__s5": {
+      "status": "ok",
+      "bytes": 76808,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/01/6nxcgyjz6crn5hh7fa5rel0mnz6s5lj.jpg"
+    },
+    "欧根亲王__s6": {
+      "status": "ok",
+      "bytes": 64176,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/42/snfbnmj4ais66de82d3j845ka41at4q.jpg"
+    },
+    "欧根亲王__s7": {
+      "status": "ok",
+      "bytes": 61550,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b9/hiha3o95yu3a22xl7vymjex5dfbcppz.jpg"
+    },
+    "齐柏林伯爵": {
+      "status": "ok",
+      "bytes": 65750,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bf/tli62xziez1jyzzubaty47lxh2ub322.jpg"
+    },
+    "齐柏林伯爵__s1": {
+      "status": "ok",
+      "bytes": 77554,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c0/gzbecqzg78lilxxnhr8ldqn1b41p0xl.jpg"
+    },
+    "齐柏林伯爵__s2": {
+      "status": "ok",
+      "bytes": 57908,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/95/t0370bdmbq9ajksx89319zgvqtoc3gk.jpg"
+    },
+    "罗恩": {
+      "status": "ok",
+      "bytes": 84788,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c9/6ohm3t8i9jbr5t46lxtiznhs0hdncwr.jpg"
+    },
+    "罗恩__s1": {
+      "status": "ok",
+      "bytes": 71362,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f8/th5tfq9ympf886lw6n9vo14nkpkv1ng.jpg"
+    },
+    "罗恩__s2": {
+      "status": "ok",
+      "bytes": 71822,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6c/7lpr6cj58so2v1mecy2iafaccvsrzyi.jpg"
+    },
+    "罗恩__s3": {
+      "status": "ok",
+      "bytes": 94572,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f6/6553efslodgea79ex6g1bvmmfpcue01.jpg"
+    },
+    "罗恩__s4": {
+      "status": "ok",
+      "bytes": 59362,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/99/jkjh5zkq7stn6s6wi9acfpt7kedazsk.jpg"
+    },
+    "彼得·史特拉塞": {
+      "status": "ok",
+      "bytes": 95570,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/20/qt1l3yzbrlm8io0z94hwslu3bvijbfb.jpg"
+    },
+    "彼得·史特拉塞__s1": {
+      "status": "ok",
+      "bytes": 130826,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b5/fesv5zoc1g45nb6r2crmo1xreo4703a.jpg"
+    },
+    "彼得·史特拉塞__s2": {
+      "status": "ok",
+      "bytes": 100324,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/56/j831ka6q9favxr9353rialroqc63zcq.jpg"
+    },
+    "彼得·史特拉塞__s3": {
+      "status": "ok",
+      "bytes": 69350,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/55/jz540o5ok2b0da5av7lesvqnf4xz0bf.jpg"
+    },
+    "海因里希亲王": {
+      "status": "ok",
+      "bytes": 89784,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/57/e1z3ubs3jkqm6nzvsn7gnaz64bfpz0d.jpg"
+    },
+    "海因里希亲王__s1": {
+      "status": "ok",
+      "bytes": 115546,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/be/lx153llut658pgo6lqdwwwyyi10cf8p.jpg"
+    },
+    "海因里希亲王__s2": {
+      "status": "ok",
+      "bytes": 99076,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/06/r32sgaztd7cq981d7vva6yr6fhf1ang.jpg"
+    },
+    "海因里希亲王__s3": {
+      "status": "ok",
+      "bytes": 67006,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4a/366e8fvz7b17wk6dukgytl6tjuhksnm.jpg"
+    },
+    "雷根斯堡": {
+      "status": "ok",
+      "bytes": 64158,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/42/27sst4j4hvk6ihua2zhhw73g2c19xf2.jpg"
+    },
+    "雷根斯堡__s1": {
+      "status": "ok",
+      "bytes": 62042,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/2d/8hd5f1j7x15zutbrzdh7x941nnhf2t8.jpg"
+    },
+    "雷根斯堡__s2": {
+      "status": "ok",
+      "bytes": 52920,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b9/h87eghcyrksy2si0i52e227k8bdm5kp.jpg"
+    },
+    "亚尔薇特": {
+      "status": "ok",
+      "bytes": 73196,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e0/1uh9hx8queefcpof6vu7blq6pyx96uy.jpg"
+    },
+    "亚尔薇特__s1": {
+      "status": "ok",
+      "bytes": 58170,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/04/6pmgb1y2bas57r7t63sqnz0mhgxljyy.jpg"
+    },
+    "奥古斯特·冯·帕塞瓦尔": {
+      "status": "ok",
+      "bytes": 84882,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/8d/n9fg7x5tl0223ffhmqg9wnr4pqecx5f.jpg"
+    },
+    "奥古斯特·冯·帕塞瓦尔__s1": {
+      "status": "ok",
+      "bytes": 86672,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/78/4xy9p0ape7ghni78c4jvsf9yr4bx68u.jpg"
+    },
+    "纽伦堡": {
+      "status": "ok",
+      "bytes": 70616,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e0/9pos4nuiemwvupnz3dc1kujk3qtx3bj.jpg"
+    },
+    "纽伦堡__s1": {
+      "status": "ok",
+      "bytes": 84550,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e6/hoehfzk38j24ft2g2dsw24acfty83wv.jpg"
+    },
+    "易北": {
+      "status": "ok",
+      "bytes": 87722,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/20/be13n2v8vgycg00uz4s4n082slln6pu.jpg"
+    },
+    "埃尔宾": {
+      "status": "ok",
+      "bytes": 105110,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c6/8pydt1klldxjv9efmfap0gqsknzazdx.jpg"
+    },
+    "Z23": {
+      "status": "ok",
+      "bytes": 70424,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/01/jc4ruqq7fnqatfiuj1ti8abea0pvjdi.jpg"
+    },
+    "Z23__s1": {
+      "status": "ok",
+      "bytes": 72530,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b9/j1yvdyyji1ocxqf0ds049do88g33zho.jpg"
+    },
+    "Z23__s2": {
+      "status": "ok",
+      "bytes": 79476,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/aa/019lok6qasmoky885smrk1fpt6vk119.jpg"
+    },
+    "Z23__s3": {
+      "status": "ok",
+      "bytes": 76594,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b9/nrs174blxwz37aj5ptgfqz8kogqyhem.jpg"
+    },
+    "Z23__s4": {
+      "status": "ok",
+      "bytes": 62358,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/7e/qgo2emj3fyesv1r3uinkf3elqa37tdb.jpg"
+    },
+    "Z23__s5": {
+      "status": "ok",
+      "bytes": 80890,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/06/7f6ri8fllb5l2tuc09qh449yjq498xv.jpg"
+    },
+    "Z23__s6": {
+      "status": "ok",
+      "bytes": 98294,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/9c/rhma4i90r8uj97cg8sa6k4wiv2jfi81.jpg"
+    },
+    "Z23__s7": {
+      "status": "ok",
+      "bytes": 58984,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/0e/gl74wjwx3bbirk71j6as7493gqcwbly.jpg"
+    },
+    "Z23__s8": {
+      "status": "ok",
+      "bytes": 49026,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e4/r3i2ubbml93zymz7ajsxiirl9lxz8uu.jpg"
+    },
+    "Z23__s9": {
+      "status": "ok",
+      "bytes": 78828,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bc/a4uq3gs4ijq2ciqer8yupfiml8uyfk3.jpg"
+    },
+    "Z23__s10": {
+      "status": "ok",
+      "bytes": 80640,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/ad/ir0vvwxijpx15p81a1bw6e5elw5fvvr.jpg"
+    },
+    "Z23__s11": {
+      "status": "ok",
+      "bytes": 51178,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/56/lp6ywxiobaezxkg7p87g7u11nnmmkny.jpg"
+    },
+    "Z23__s12": {
+      "status": "ok",
+      "bytes": 52650,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/ee/5uqqn4y9j772r8tbl41v2qj9xc94hpi.jpg"
+    },
+    "Z23__s13": {
+      "status": "ok",
+      "bytes": 45804,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b2/9nlwjz8sdrepxqclnfnpry7iigvzsyw.jpg"
+    },
+    "建武": {
+      "status": "ok",
+      "bytes": 74372,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/72/3jqi0phcnuyb6q3yvq2epruty2riede.jpg"
+    },
+    "建武__s1": {
+      "status": "ok",
+      "bytes": 54650,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/58/soke7lh4aqch941d2el2dfncqd6c8zg.jpg"
+    },
+    "建武__s2": {
+      "status": "ok",
+      "bytes": 35770,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/54/lri5vovq8dqg1mk25zhxdwogczlwdgp.jpg"
+    },
+    "建武__s3": {
+      "status": "ok",
+      "bytes": 59472,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f9/0gwuvt51wg8nivcgk5gvrldfexhsxyn.jpg"
+    },
+    "彰武": {
+      "status": "ok",
+      "bytes": 67568,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5b/gd7zzv31h7yr80qm0knrnthre2s52xn.jpg"
+    },
+    "彰武__s1": {
+      "status": "ok",
+      "bytes": 48088,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/89/njmcz63xjmafz561636ny3ys7aahdhi.jpg"
+    },
+    "哈尔滨": {
+      "status": "ok",
+      "bytes": 93838,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/82/8tn3r50youo6ypvyxwyo6f0vcnx8k9o.jpg"
+    },
+    "哈尔滨__s1": {
+      "status": "ok",
+      "bytes": 73070,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b4/qeipk50f8msyo9we60qln5nlc479oz8.jpg"
+    },
+    "哈尔滨__s2": {
+      "status": "ok",
+      "bytes": 53228,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/7c/bikyeussvl6g9alyf979ef6ww1lqn90.jpg"
+    },
+    "哈尔滨__s3": {
+      "status": "ok",
+      "bytes": 72990,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/dc/6vc0wndks78e5cp7l41xivcc5j39a1a.jpg"
+    },
+    "逸仙": {
+      "status": "ok",
+      "bytes": 44626,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d2/ifygrfz251d2hbd0ei832k7rzsvpiar.jpg"
+    },
+    "逸仙__s1": {
+      "status": "ok",
+      "bytes": 71422,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bd/tqx2lutnws9sxkm4vxl6nenzto8u249.jpg"
+    },
+    "逸仙__s2": {
+      "status": "ok",
+      "bytes": 69726,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/35/cb26bco1u8zjbz10hnz6uvoua4fmsm5.jpg"
+    },
+    "逸仙__s3": {
+      "status": "ok",
+      "bytes": 59462,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/0d/g1betwy1avorj20e7mryc5zll87d372.jpg"
+    },
+    "逸仙__s4": {
+      "status": "ok",
+      "bytes": 81450,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/17/jiunq3eea2xzu9ne64pu2rpygbicgpa.jpg"
+    },
+    "逸仙__s5": {
+      "status": "ok",
+      "bytes": 59230,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/cd/01fyrc7p0jcgbc0hhazr9x4g3zvukr5.jpg"
+    },
+    "镇海": {
+      "status": "ok",
+      "bytes": 80812,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/86/rj2lhdjiq0xkdup7ktwez4qdd8jl55t.jpg"
+    },
+    "镇海__s1": {
+      "status": "ok",
+      "bytes": 49788,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d1/q86t53386di69h2x2x6ojl156pug53a.jpg"
+    },
+    "镇海__s2": {
+      "status": "ok",
+      "bytes": 71558,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b1/6hmldh1hr9lnd97lazqi2mvapdavhaw.jpg"
+    },
+    "镇海__s3": {
+      "status": "ok",
+      "bytes": 78796,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b5/4yshuzcjj83vmr7r7a6lnq1prnjdh1y.jpg"
+    },
+    "镇海__s4": {
+      "status": "ok",
+      "bytes": 71838,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/3f/eqaazn6kn7jaelr0hqbod3pwffu98m3.jpg"
+    },
+    "镇海__s5": {
+      "status": "ok",
+      "bytes": 61736,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b4/16cjgmxdrio5v6ss66w7o4tezymkssc.jpg"
+    },
+    "应瑞": {
+      "status": "ok",
+      "bytes": 79160,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/26/7lslkwcavujcrap87dqgedbovwrg7zx.jpg"
+    },
+    "应瑞__s1": {
+      "status": "ok",
+      "bytes": 81726,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d0/q61s1lb80h8azkk0h7elr87i7v17ali.jpg"
+    },
+    "应瑞__s2": {
+      "status": "ok",
+      "bytes": 70758,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/43/tlse1etn5guo3x08uj5ueqj4acyibsb.jpg"
+    },
+    "应瑞__s3": {
+      "status": "ok",
+      "bytes": 75086,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/9d/0m3dzvzce4dhk1zuyjldr3vzh4n850w.jpg"
+    },
+    "应瑞__s4": {
+      "status": "ok",
+      "bytes": 92978,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c9/b801fer0pc8ic29eu7cgc0hv00umwq6.jpg"
+    },
+    "肇和": {
+      "status": "ok",
+      "bytes": 74278,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/47/hts2494lrz9c9watbjtm31p7xk7qe1g.jpg"
+    },
+    "肇和__s1": {
+      "status": "ok",
+      "bytes": 81272,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d6/6a2omtjfyvil9i0dn7npewkbyf9ruzw.jpg"
+    },
+    "肇和__s2": {
+      "status": "ok",
+      "bytes": 77198,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/07/go7xu57zn5tqlyrzv6by921g0mmfyh8.jpg"
+    },
+    "肇和__s3": {
+      "status": "ok",
+      "bytes": 67178,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/ae/37efweecly0ywy3izsaz0lgba3sj7q7.jpg"
+    },
+    "肇和__s4": {
+      "status": "ok",
+      "bytes": 85886,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/ea/bk1ifu44grbzwr6o0lxtbcesnpz8hdl.jpg"
+    },
+    "海天": {
+      "status": "ok",
+      "bytes": 75998,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/30/hg13ddtmgoq9qosk1eby7u05cs03560.jpg"
+    },
+    "海天__s1": {
+      "status": "ok",
+      "bytes": 88692,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/14/7dwn1h2rtseo1g6s3bda5oewo4yn9oh.jpg"
+    },
+    "海天__s2": {
+      "status": "ok",
+      "bytes": 88682,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6e/p2tt19v3mrdfst1zs65ssxuvw8rehf5.jpg"
+    },
+    "海天__s3": {
+      "status": "ok",
+      "bytes": 65968,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/87/4gr8d1wcu9n21ylqlwk9fe0e2ivemjb.jpg"
+    },
+    "海天__s4": {
+      "status": "ok",
+      "bytes": 85706,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/03/lz04ry1z2nipkj8f97dt57d8tgkvfn2.jpg"
+    },
+    "海天__s5": {
+      "status": "ok",
+      "bytes": 93426,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/81/mtnlwljrg91sclgcbyabesig2hxfx2l.jpg"
+    },
+    "华甲": {
+      "status": "ok",
+      "bytes": 72958,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f1/qlrtlf9314prsim4n6h58dfwyrbox6d.jpg"
+    },
+    "华甲__s1": {
+      "status": "ok",
+      "bytes": 69996,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/be/imyy3rwy84hsuoio9n1cz1igdfj629r.jpg"
+    },
+    "华甲__s2": {
+      "status": "ok",
+      "bytes": 70584,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/ef/56iyy2uqe4ma8jqe85yr55axxx0rqav.jpg"
+    },
+    "华甲__s3": {
+      "status": "ok",
+      "bytes": 65178,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/19/d6y7cpdydn1cgh5rml50hzfczj6ccjo.jpg"
+    },
+    "定安": {
+      "status": "ok",
+      "bytes": 72312,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6f/jbc9whvo2u0iptnkry0qgv2d2dd32mk.jpg"
+    },
+    "定安__s1": {
+      "status": "ok",
+      "bytes": 82130,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/70/hu5tkbjutt1pwh491k0id8xb4yb2j04.jpg"
+    },
+    "定安__s2": {
+      "status": "ok",
+      "bytes": 44456,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/17/s13o390zymyvufvglgfdblnn218hn07.jpg"
+    },
+    "长风": {
+      "status": "ok",
+      "bytes": 67292,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/27/nb3xo5dxs37z1da1hzqav48w50nydfo.jpg"
+    },
+    "长风__s1": {
+      "status": "ok",
+      "bytes": 73968,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/3a/qsfl6ciamxzsneb6ixfu1xd8rqf1k58.jpg"
+    },
+    "长风__s2": {
+      "status": "ok",
+      "bytes": 77832,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/12/m8gwgpc1hyc1poczcjhmf4p8segizte.jpg"
+    },
+    "海筹": {
+      "status": "ok",
+      "bytes": 71200,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e9/medq6se1u3078hpnwjw4a5k2z2ui8mm.jpg"
+    },
+    "海筹__s1": {
+      "status": "ok",
+      "bytes": 56716,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/85/21u1pg8ss6d8wa4k83m911clyzbchmn.jpg"
+    },
+    "苏维埃同盟": {
+      "status": "ok",
+      "bytes": 104992,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c8/2vb2wm52zkfpvugabpv855covuqnuwd.jpg"
+    },
+    "苏维埃同盟__s1": {
+      "status": "ok",
+      "bytes": 79644,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/fb/kykqd36jaj7bdhzlf15df3goh2jbr49.jpg"
+    },
+    "苏维埃同盟__s2": {
+      "status": "ok",
+      "bytes": 53962,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/a0/tfwwb4xo21m85jobh3t9y4l7n9nnv0y.jpg"
+    },
+    "喀琅施塔得": {
+      "status": "ok",
+      "bytes": 98432,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/60/jq6k0ei3zyzulazi8cs7nfgmutnj6rd.jpg"
+    },
+    "喀琅施塔得__s1": {
+      "status": "ok",
+      "bytes": 64480,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b9/6bj1v5t0me4sldjidyicaopngvtrjds.jpg"
+    },
+    "喀琅施塔得__s2": {
+      "status": "ok",
+      "bytes": 67122,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6d/as2x1tqtimvng9n6xneqqzd3cjisw81.jpg"
+    },
+    "莫斯科": {
+      "status": "ok",
+      "bytes": 67910,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/29/2bdk4hskzglb8eu8yrxpo0pnmrbawtf.jpg"
+    },
+    "莫斯科__s1": {
+      "status": "ok",
+      "bytes": 79326,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/05/aji8rfiq9mnnkvzslwntqtzze3mcsgi.jpg"
+    },
+    "纳希莫夫海军上将": {
+      "status": "ok",
+      "bytes": 84854,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5e/knbg52bc82bcn6h6jhvga6qozb248t6.jpg"
+    },
+    "纳希莫夫海军上将__s1": {
+      "status": "ok",
+      "bytes": 34952,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/36/87def5lqogqm5zrlr4b35n9xypuyo75.jpg"
+    },
+    "纳希莫夫海军上将__s2": {
+      "status": "ok",
+      "bytes": 34952,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/36/87def5lqogqm5zrlr4b35n9xypuyo75.jpg"
+    },
+    "纳希莫夫海军上将__s3": {
+      "status": "ok",
+      "bytes": 67958,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/cf/ngwin998hw5dy13r4zs56f3fdrckcm7.jpg"
+    },
+    "阿芙乐尔": {
+      "status": "ok",
+      "bytes": 71364,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bc/1cuan2l1wd6k7zxy2ihnzelv3ad084h.jpg"
+    },
+    "阿芙乐尔__s1": {
+      "status": "ok",
+      "bytes": 47282,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b5/bzxk4kcowo6rcwp72cr6i2ou4hofn3f.jpg"
+    },
+    "阿芙乐尔__s2": {
+      "status": "ok",
+      "bytes": 52692,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b5/njsy0fwdoxuzkc0twru7820obf4148i.jpg"
+    },
+    "阿芙乐尔__s3": {
+      "status": "ok",
+      "bytes": 56326,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/cc/hvehxieunlhkh1trylsfwa6wxzrn2w1.jpg"
+    },
+    "塔什干": {
+      "status": "ok",
+      "bytes": 54714,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/83/9k2iccre1u93cehtbl4p85l7osf5qgr.jpg"
+    },
+    "塔什干__s1": {
+      "status": "ok",
+      "bytes": 64060,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5d/5stt76677gicfk3inqvfrdaffa5o3j0.jpg"
+    },
+    "塔什干__s2": {
+      "status": "ok",
+      "bytes": 67788,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/95/h418pxxy0do84yrfzjo220x4t14u2rq.jpg"
+    },
+    "塔什干__s3": {
+      "status": "ok",
+      "bytes": 62408,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/19/qwl13av8qa686iqajefqz9z357axguw.jpg"
+    },
+    "恰巴耶夫": {
+      "status": "ok",
+      "bytes": 73280,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5e/1rlrdw1ouko1ihohedzh2wiyk5dww1m.jpg"
+    },
+    "恰巴耶夫__s1": {
+      "status": "ok",
+      "bytes": 64902,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/53/pau1rqug6x9fpknnec8wk327k96ho1f.jpg"
+    },
+    "恰巴耶夫__s2": {
+      "status": "ok",
+      "bytes": 60330,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5e/rszl37ku68jz0wk9mpvgdmfa4n5snzm.jpg"
+    },
+    "恰巴耶夫__s3": {
+      "status": "ok",
+      "bytes": 52198,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/78/fpz3zxy1lxecnfiedhvi3zh6m66blr5.jpg"
+    },
+    "恰巴耶夫__s4": {
+      "status": "ok",
+      "bytes": 64992,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/0f/5zmtp4ut6poqec3q1f1iu7wzcpl67cy.jpg"
+    },
+    "苏维埃贝拉罗斯": {
+      "status": "ok",
+      "bytes": 97582,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/a9/5kptu5x4ygcoylrqmnxk7ymmkn5xhvk.jpg"
+    },
+    "苏维埃贝拉罗斯__s1": {
+      "status": "ok",
+      "bytes": 62896,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d8/4ld2ubk3ou17gxrxhw6yv1rhvid2lpi.jpg"
+    },
+    "苏维埃贝拉罗斯__s2": {
+      "status": "ok",
+      "bytes": 70848,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/7a/9zocl05h17f6yw6gpxjlgqvya8kdyo0.jpg"
+    },
+    "塔林": {
+      "status": "ok",
+      "bytes": 96500,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e5/7p07i81g2fm2tqlhooutr8gga1ukhmy.jpg"
+    },
+    "塔林__s1": {
+      "status": "ok",
+      "bytes": 65384,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/71/qkmek9r5zutetgk3xgs4nyq5ow7yznk.jpg"
+    },
+    "塔林__s2": {
+      "status": "ok",
+      "bytes": 74160,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/ad/g7ytlnfua4bx8hv9abp2nfh5p9610ts.jpg"
+    },
+    "塔林__s3": {
+      "status": "ok",
+      "bytes": 52214,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/38/o6jo2u6noec4jslhwp5f6hpm9c0qeow.jpg"
+    },
+    "基辅": {
+      "status": "ok",
+      "bytes": 94396,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d0/1qe8u4txs6yjf4wznewm6b3lok54291.jpg"
+    },
+    "基辅__s1": {
+      "status": "ok",
+      "bytes": 77554,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/23/kj46gupoqyhhnf5wpd9qdo1yynwyb47.jpg"
+    },
+    "基辅__s2": {
+      "status": "ok",
+      "bytes": 72414,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c6/22yyutonjsl5ube8ifvlm16yl2rhju5.jpg"
+    },
+    "伏尔加": {
+      "status": "ok",
+      "bytes": 86838,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/1c/n1kasanvfs264xsrez2mv894d6ya1ho.jpg"
+    },
+    "伏尔加__s1": {
+      "status": "ok",
+      "bytes": 55530,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/82/mbys8ut2cher602scqi95a5370b3rr3.jpg"
+    },
+    "伏罗希洛夫": {
+      "status": "ok",
+      "bytes": 77530,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4e/fe1php2mq6zi1vzp2asg7wgsscn3u2i.jpg"
+    },
+    "伏罗希洛夫__s1": {
+      "status": "ok",
+      "bytes": 72888,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f3/ohdzuwagwpzqadwe5u6qbae6z1cpkqb.jpg"
+    },
+    "伏罗希洛夫__s2": {
+      "status": "ok",
+      "bytes": 52744,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b6/rrwvjl50ino5zdqcam54aeh3zcf1msd.jpg"
+    },
+    "水星纪念": {
+      "status": "ok",
+      "bytes": 40018,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b1/6s66qjw79y5ydezldp8qy60sj1eru75.jpg"
+    },
+    "水星纪念__s1": {
+      "status": "ok",
+      "bytes": 70376,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/57/kxjf9ae3a4kaxohgd0tmo8cz4uq41d2.jpg"
+    },
+    "水星纪念__s2": {
+      "status": "ok",
+      "bytes": 64078,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/15/aganghvfyd1usn849ralvhc9zx4vnha.jpg"
+    },
+    "水星纪念__s3": {
+      "status": "ok",
+      "bytes": 90576,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f0/13b0dmu8qmctckkejq0rlkwfg38ufvl.jpg"
+    },
+    "水星纪念__s4": {
+      "status": "ok",
+      "bytes": 68586,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b7/78cl5tusg34envcfiv55dykn38fbjto.jpg"
+    },
+    "水星纪念__s5": {
+      "status": "ok",
+      "bytes": 57912,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/12/bu7kbwnquhx0swxqbijfudzslvoz5zw.jpg"
+    },
+    "红色山脉": {
+      "status": "ok",
+      "bytes": 63466,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/1b/nkrjrjics85vxtna3vmv0m8p0a7dmkn.jpg"
+    },
+    "红色山脉__s1": {
+      "status": "ok",
+      "bytes": 65660,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b1/l9gamjbprnqpww1106wzgsegdw1s9gb.jpg"
+    },
+    "摩尔曼斯克": {
+      "status": "ok",
+      "bytes": 78190,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/13/2to7e9t5ynf9fe89yrdkkpjyhreuyid.jpg"
+    },
+    "摩尔曼斯克__s1": {
+      "status": "ok",
+      "bytes": 49040,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c9/frav12o3c6ys21hr6sef6rquq5zjbk8.jpg"
+    },
+    "摩尔曼斯克__s2": {
+      "status": "ok",
+      "bytes": 49840,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/62/3k5k4v5y6fik1glwktq4mln2csh5hq1.jpg"
+    },
+    "拉斐尔": {
+      "status": "ok",
+      "bytes": 77884,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/1e/rq0ugqnfkg512ak7rdlcobh1zj8q479.jpg"
+    },
+    "拉斐尔__s1": {
+      "status": "ok",
+      "bytes": 59778,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/99/hk2rpkiyofefwhetehxsobt4svny5xj.jpg"
+    },
+    "拉斐尔__s2": {
+      "status": "ok",
+      "bytes": 93180,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f3/hmnczg14ntte21kap0pxa7qs4zdyih5.jpg"
+    },
+    "那不勒斯": {
+      "status": "ok",
+      "bytes": 84994,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b4/joz3ahzlavryrlmn0s5rtl3pmtikbsg.jpg"
+    },
+    "那不勒斯__s1": {
+      "status": "ok",
+      "bytes": 70162,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/43/7e82wwhot0nglqzvigq31olqwq0t4pz.jpg"
+    },
+    "维托里奥·维内托": {
+      "status": "ok",
+      "bytes": 104840,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/8c/jthfad0xjbirtkef0l2teq4mlykw2ic.jpg"
+    },
+    "维托里奥·维内托__s1": {
+      "status": "ok",
+      "bytes": 88664,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/60/4iii89qx2e2m7p6zv2au2udlgo7vxak.jpg"
+    },
+    "利托里奥": {
+      "status": "ok",
+      "bytes": 74024,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b8/7ymycbrnhn3jjsdllx2fcqxgqawtntq.jpg"
+    },
+    "利托里奥__s1": {
+      "status": "ok",
+      "bytes": 74100,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/49/j04p54tkzk1djaqg777jrbks4j1ks8m.jpg"
+    },
+    "利托里奥__s2": {
+      "status": "ok",
+      "bytes": 58514,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4a/rg7744yd9ie11nrfkriykd7wqcwgrh5.jpg"
+    },
+    "利托里奥__s3": {
+      "status": "ok",
+      "bytes": 71408,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5f/3gf1qkfot290j7q1dv9w247z3lr5nxa.jpg"
+    },
+    "利托里奥__s4": {
+      "status": "ok",
+      "bytes": 75728,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/16/40tkl8g9lll82e2nbyhp0q5g7qcqfd0.jpg"
+    },
+    "扎拉": {
+      "status": "ok",
+      "bytes": 84892,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/9e/rc4sd2kwp7slfr7sjruesbyrlr0wo33.jpg"
+    },
+    "波拉": {
+      "status": "ok",
+      "bytes": 68046,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/76/3xx1snyl1grkmvmc6xjlrsuyuvb887b.jpg"
+    },
+    "波拉__s1": {
+      "status": "ok",
+      "bytes": 89418,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/78/3cokenf4uzjo9ocgx8e6tinw7beo7cz.jpg"
+    },
+    "弗朗西斯科·卡拉乔洛": {
+      "status": "ok",
+      "bytes": 74966,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/93/5qmnjagps23uk65wyc3gqmbf1q1nzum.jpg"
+    },
+    "弗朗西斯科·卡拉乔洛__s1": {
+      "status": "ok",
+      "bytes": 53406,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4c/7yj3e0d1rxprfkie0wfk6hcn5tgqskz.jpg"
+    },
+    "马可·波罗": {
+      "status": "ok",
+      "bytes": 98222,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/10/5dmxhqh7nuvvrc67zc9itm0rfjuahfn.jpg"
+    },
+    "马可·波罗__s1": {
+      "status": "ok",
+      "bytes": 69176,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f5/oerhy18xn2ob8r8tozzai6r9vvlg0w1.jpg"
+    },
+    "马可·波罗__s2": {
+      "status": "ok",
+      "bytes": 68654,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/a2/4p9kith7ay11xs8oa0rzzpsywrnn82s.jpg"
+    },
+    "阿尔萨斯": {
+      "status": "ok",
+      "bytes": 74034,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c3/9pr2325f49fit6qe3z1mcagiy1ylfbx.jpg"
+    },
+    "阿尔萨斯__s1": {
+      "status": "ok",
+      "bytes": 74034,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c3/9pr2325f49fit6qe3z1mcagiy1ylfbx.jpg"
+    },
+    "阿尔萨斯__s2": {
+      "status": "ok",
+      "bytes": 78176,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/7f/8usj4ct58dnkg6xngs2x0b9f94m3d6e.jpg"
+    },
+    "阿尔萨斯__s3": {
+      "status": "ok",
+      "bytes": 72174,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/87/cviukr16mqz7k99ky395l357iobgmxe.jpg"
+    },
+    "布雷斯特": {
+      "status": "ok",
+      "bytes": 72244,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c1/jd2m3dac2ymefnvy1k9rstkc1oup368.jpg"
+    },
+    "布雷斯特__s1": {
+      "status": "ok",
+      "bytes": 83556,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e2/cova4i11kf401euk7u4d80lq21nm9d2.jpg"
+    },
+    "布雷斯特__s2": {
+      "status": "ok",
+      "bytes": 70268,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/99/1iwq6bocd2lq1tppmged3r6th9wyvjp.jpg"
+    },
+    "黎塞留": {
+      "status": "ok",
+      "bytes": 67698,
+      "url": "https://patchwiki.biligame.com/images/blhx/5/5a/31304oa0bfve046pp7y2kw0hewncfjw.jpg"
+    },
+    "黎塞留__s1": {
+      "status": "ok",
+      "bytes": 66212,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4e/rul5szd69sb9h89zeiq1t45xpxlq77x.jpg"
+    },
+    "黎塞留__s2": {
+      "status": "ok",
+      "bytes": 92594,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/37/4z1o3uwbbzzkewkpxb9lp96zdl0m2d4.jpg"
+    },
+    "圣女贞德": {
+      "status": "ok",
+      "bytes": 79632,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/fa/o2jhq9h9403hkyndpgg4jfq2s6xduj3.jpg"
+    },
+    "圣女贞德__s1": {
+      "status": "ok",
+      "bytes": 76902,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/36/5eksnqguwiagojnnbcg9lgta0o2t53l.jpg"
+    },
+    "圣女贞德__s2": {
+      "status": "ok",
+      "bytes": 85350,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4d/9u51qtaouom9bbqfa6dq6gc3vfota5y.jpg"
+    },
+    "吉尚": {
+      "status": "ok",
+      "bytes": 64304,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/3b/09wtygwrrh1d1086ooq561ugewbmu7y.jpg"
+    },
+    "吉尚__s1": {
+      "status": "ok",
+      "bytes": 53678,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/66/ohkkbl66rdsxn2hczvu1ex1ps9wjv4m.jpg"
+    },
+    "吉尚__s2": {
+      "status": "ok",
+      "bytes": 70654,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/13/3d3ejgifchngudatzy8s8qzgk88qn67.jpg"
+    },
+    "马塞纳": {
+      "status": "ok",
+      "bytes": 77074,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c0/184ousk5reve1d8ehuweozji4pjpkrz.jpg"
+    },
+    "路易九世": {
+      "status": "ok",
+      "bytes": 89164,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/bd/dujjy22tgg9dyrp3idpntune8g1n5fq.jpg"
+    },
+    "路易九世__s1": {
+      "status": "ok",
+      "bytes": 86980,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/39/tq06u1cm8nqrh7s7rx1d12k18d9k8ny.jpg"
+    },
+    "路易九世__s2": {
+      "status": "ok",
+      "bytes": 75042,
+      "url": "https://patchwiki.biligame.com/images/blhx/1/15/m6erptodx9eqlxtpca6l169xy1iee33.jpg"
+    },
+    "路易九世__s3": {
+      "status": "ok",
+      "bytes": 64924,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4f/dcgtnd3r13qw2szhipqi2chmh28basr.jpg"
+    },
+    "莫加多尔": {
+      "status": "ok",
+      "bytes": 104288,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/48/fgr1rdjw1akjva4dcr1g04xfoto4nbc.jpg"
+    },
+    "莫加多尔__s1": {
+      "status": "ok",
+      "bytes": 51458,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/b4/gqe9zx44bqcn8hbkjnb83895rflld3o.jpg"
+    },
+    "莫加多尔__s2": {
+      "status": "ok",
+      "bytes": 54130,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6c/cjeoac7hqtefb2lwttl1rvsh658772q.jpg"
+    },
+    "莫加多尔__s3": {
+      "status": "ok",
+      "bytes": 59876,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/a5/tgl2xj8urrerwhn1ar8idveve8p33j2.jpg"
+    },
+    "让·巴尔": {
+      "status": "ok",
+      "bytes": 72108,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d6/llfj4vsiuj232mzhw3t80b769o4k3ls.jpg"
+    },
+    "让·巴尔__s1": {
+      "status": "ok",
+      "bytes": 68012,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/61/rgpcxqeukf7xflu48zkqds6efzjgnje.jpg"
+    },
+    "让·巴尔__s2": {
+      "status": "ok",
+      "bytes": 76466,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/fb/ejz2gpw5ztafr8rset8sdx6pp7zwa0g.jpg"
+    },
+    "让·巴尔__s3": {
+      "status": "ok",
+      "bytes": 97360,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/00/ooo3csekjqi05x0olm9kd2opibixc8q.jpg"
+    },
+    "让·巴尔__s4": {
+      "status": "ok",
+      "bytes": 76096,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/29/5a61m4banzqfve27qci1eb4ut8bvlni.jpg"
+    },
+    "恶毒": {
+      "status": "ok",
+      "bytes": 58944,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/95/nmxdbhq1p5xex2fm42oljkg159c0j15.jpg"
+    },
+    "恶毒__s1": {
+      "status": "ok",
+      "bytes": 54764,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/2f/74gk3e1sh06c4r2ady0zjd7iclu3vzi.jpg"
+    },
+    "加斯科涅": {
+      "status": "ok",
+      "bytes": 98280,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/ca/fw2l1a9gldmh73cyzyjee0gwwdqa67o.jpg"
+    },
+    "加斯科涅__s1": {
+      "status": "ok",
+      "bytes": 54218,
+      "url": "https://patchwiki.biligame.com/images/blhx/4/4d/qyj71n7mb6nb8cwo6mx1ewgz5oja3pr.jpg"
+    },
+    "加斯科涅__s2": {
+      "status": "ok",
+      "bytes": 96372,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/6e/co8ffvxxnusf6nut3fzt1hjcy0sfh14.jpg"
+    },
+    "阿尔及利亚": {
+      "status": "ok",
+      "bytes": 90428,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c5/2hfwdqc1bez46fzj4z3fsuasn21luwc.jpg"
+    },
+    "阿尔及利亚__s1": {
+      "status": "ok",
+      "bytes": 72948,
+      "url": "https://patchwiki.biligame.com/images/blhx/0/04/b7vubtl9k0pu338k2tzsscxyuhnp8p5.jpg"
+    },
+    "阿尔及利亚__s2": {
+      "status": "ok",
+      "bytes": 91800,
+      "url": "https://patchwiki.biligame.com/images/blhx/8/8c/gy4ja9mosxgmukd1491ujkcyfvj8e3r.jpg"
+    },
+    "阿尔及利亚__s3": {
+      "status": "ok",
+      "bytes": 57356,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/63/g4yfwfcwbwjre30yyt6os59r717p0sw.jpg"
+    },
+    "马赛曲": {
+      "status": "ok",
+      "bytes": 73788,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/79/fc6xuvb1ydf2berx0rxugfgwtu5mwnk.jpg"
+    },
+    "金狮": {
+      "status": "ok",
+      "bytes": 94552,
+      "url": "https://patchwiki.biligame.com/images/blhx/7/71/5jxjxkg61uqs3lv2fe3iw2wv3zqp4sy.jpg"
+    },
+    "金狮__s1": {
+      "status": "ok",
+      "bytes": 92358,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d5/acbksjoshrqd0tt2o0851sl7m95cz9c.jpg"
+    },
+    "七省": {
+      "status": "ok",
+      "bytes": 76886,
+      "url": "https://patchwiki.biligame.com/images/blhx/6/64/2tpdeatb5snh4crn3ibkitb6e9hqm7m.jpg"
+    },
+    "七省__s1": {
+      "status": "ok",
+      "bytes": 49442,
+      "url": "https://patchwiki.biligame.com/images/blhx/9/99/jsv85nbrdvryzcd4w104qpsabxv2fui.jpg"
+    },
+    "七省__s2": {
+      "status": "ok",
+      "bytes": 76470,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/cc/m5mpoabnpaqqiud4awlbmhiud8gbfag.jpg"
+    },
+    "皇家财富号": {
+      "status": "ok",
+      "bytes": 60262,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d0/2k56rlikaoayb6kwvc8a6pyg653tmjk.jpg"
+    },
+    "皇家财富号__s1": {
+      "status": "ok",
+      "bytes": 77982,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/fa/gozo5nvldugdh81sjctwynqdi06y297.jpg"
+    },
+    "皇家财富号__s2": {
+      "status": "ok",
+      "bytes": 62540,
+      "url": "https://patchwiki.biligame.com/images/blhx/2/2f/p8tpph5r2gxrcr7d4whfp56f6srfhbl.jpg"
+    },
+    "金鹿号": {
+      "status": "ok",
+      "bytes": 77480,
+      "url": "https://patchwiki.biligame.com/images/blhx/a/aa/2lgyf38a4qairlsr7fzgnaodbwtdz7t.jpg"
+    },
+    "金鹿号__s1": {
+      "status": "ok",
+      "bytes": 58410,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/c9/he8kbwgtwt6zx10tdxgm5hgthjh79qg.jpg"
+    },
+    "金鹿号__s2": {
+      "status": "ok",
+      "bytes": 38722,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/db/atqibz8syjdgcn0xs5wja2m9ot2i5tf.jpg"
+    },
+    "安妮女王复仇号": {
+      "status": "ok",
+      "bytes": 77910,
+      "url": "https://patchwiki.biligame.com/images/blhx/e/e9/6ra3jz15i9tdymsphauw4h9dalsef3a.jpg"
+    },
+    "安妮女王复仇号__s1": {
+      "status": "ok",
+      "bytes": 71566,
+      "url": "https://patchwiki.biligame.com/images/blhx/c/ca/0xbo09nuh5916nln75wtshcwp593pho.jpg"
+    },
+    "安妮女王复仇号__s2": {
+      "status": "ok",
+      "bytes": 53352,
+      "url": "https://patchwiki.biligame.com/images/blhx/b/ba/ozzxa7k7vcm4grom6a5lhcmb9szajvq.jpg"
+    },
+    "珍珠号": {
+      "status": "ok",
+      "bytes": 73862,
+      "url": "https://patchwiki.biligame.com/images/blhx/3/33/n7xfyd5j0yytnrrdc27jc4cu3uxl8r7.jpg"
+    },
+    "珍珠号__s1": {
+      "status": "ok",
+      "bytes": 70296,
+      "url": "https://patchwiki.biligame.com/images/blhx/d/d0/ne4fh4tmqu96umfl01m9ieqfhrbyxcb.jpg"
+    },
+    "瓦尔帕莱索": {
+      "status": "ok",
+      "bytes": 77532,
+      "url": "https://patchwiki.biligame.com/images/blhx/f/f4/cbdhcmw58zkagghr08oz9mfbvqw9nll.jpg"
+    }
+  },
+  "missing": []
+}

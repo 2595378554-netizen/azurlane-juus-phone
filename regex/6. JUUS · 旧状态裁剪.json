@@ -1,0 +1,17 @@
+{
+  "findRegex": "/<状态更新>\\s*([^<>]*?)\\s*<\\/状态更新>/g",
+  "trimStrings": [],
+  "placement": [
+    2
+  ],
+  "disabled": false,
+  "substituteRegex": 0,
+  "maxDepth": null,
+  "id": "5f2541a0-8707-5028-8763-ef8c89593ec6",
+  "scriptName": "6. JUUS · 旧状态裁剪",
+  "replaceString": "",
+  "markdownOnly": false,
+  "promptOnly": true,
+  "runOnEdit": false,
+  "minDepth": 4
+}

@@ -1,0 +1,17 @@
+{
+  "findRegex": "/<状态更新>\\s*([^<>]*?)\\s*<\\/状态更新>/g",
+  "trimStrings": [],
+  "placement": [
+    2
+  ],
+  "disabled": false,
+  "substituteRegex": 0,
+  "maxDepth": null,
+  "id": "0d70a856-a6a8-541e-b7a0-bd7963de5f7a",
+  "scriptName": "5. JUUS · 本回合结算",
+  "replaceString": "<details open style=\"margin:10px 0;border:1px solid #ba9c60;border-radius:12px;background:#0c233c;color:#deefff;padding:10px 14px\"><summary style=\"color:#ffda8e;font-weight:bold;cursor:pointer\">⚓ JUUS · 本回合结算</summary><div style=\"white-space:pre-wrap;font-size:.9em;line-height:1.7\">$1</div></details>",
+  "markdownOnly": true,
+  "promptOnly": false,
+  "runOnEdit": true,
+  "minDepth": null
+}

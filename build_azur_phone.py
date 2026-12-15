@@ -1,0 +1,56 @@
+"""从此脚本所在目录构建在线版 JUUS 终端产物（绝不联网或自动推送）。"""
+import json
+import re
+from azur_data import ROOT, REPO, load_data
+from juus_css import CSS
+from juus_ui import SHELL
+from juus_regex import regex_pack, worldbook, script_id
+
+DIST = ROOT / "dist"
+SCRIPT_PREFIX = "酒馆助手脚本-碧蓝大世界·JUUS终端-"
+
+
+def literal(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
+def write(path, data):
+    if not isinstance(data, str):
+        data = json.dumps(data, ensure_ascii=False, indent=2)
+    path.write_text(data, encoding="utf-8", newline="\n")
+
+
+def script(label, code, info):
+    return dict(type="script", enabled=True, name="碧蓝大世界·JUUS终端-" + label,
+                id=script_id("phone"), content=code, info=info, data={},
+                button=dict(enabled=True, buttons=[dict(name="⚓ JUUS", visible=True)]),
+                export_with=dict(data=True, button=True))
+
+
+def main():
+    for folder in ("dist", "regex", "avatars", "portraits"):
+        (ROOT / folder).mkdir(exist_ok=True)
+    offline_legacy = DIST / (SCRIPT_PREFIX + "离线版.json")
+    if offline_legacy.exists():
+        offline_legacy.unlink()
+    data = load_data()
+    js = ["/* AZ_JUUS_V2 */", "(function () {", "'use strict';",
+          "const LOCAL_ART = null;", "const DATA = " + literal(data) + ";",
+          "const SHELL = " + literal("<style>" + CSS + "</style>" + SHELL) + ";"]
+    for module in ("core", "farm_fleet", "map", "social", "view", "management", "host"):
+        js.append((ROOT / f"juus_{module}.js").read_text(encoding="utf-8"))
+    js.extend(["})();", "/* AZ_END */", ""])
+    bundle = "\n".join(js).replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
+    loader = (ROOT / "juus_loader.js").read_text(encoding="utf-8").replace("__REPO__", REPO)
+    if re.search(r"</script|<!--|[\u2028\u2029]", bundle + loader, re.I):
+        raise ValueError("存在不可嵌入 HTML 的脚本片段")
+    write(DIST / "azur_juus.bundle.js", bundle)
+    write(DIST / (SCRIPT_PREFIX + "在线版.json"), script("在线版", loader, f"{REPO}@main · 本地秒开，后台五路更新，下次启动生效。"))
+    write(DIST / "世界书条目-碧蓝大世界·JUUS系统.json", worldbook())
+    for item in regex_pack():
+        write(ROOT / "regex" / (item["scriptName"] + ".json"), item)
+    print(f"JUUS 在线产物 · bundle {len(bundle.encode()):,} bytes · loader {len(loader.encode()):,} bytes · {DIST}")
+
+
+if __name__ == "__main__":
+    main()

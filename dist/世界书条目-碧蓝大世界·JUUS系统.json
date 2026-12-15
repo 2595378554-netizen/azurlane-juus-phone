@@ -1,0 +1,42 @@
+{
+  "entries": {
+    "0": {
+      "uid": 0,
+      "displayIndex": 0,
+      "comment": "[系统] JUUS · 当前状态",
+      "disable": false,
+      "constant": true,
+      "selective": false,
+      "key": [],
+      "keysecondary": [],
+      "position": 4,
+      "role": 0,
+      "depth": 0,
+      "order": 900,
+      "content": "{{getvar::az_status_text}}",
+      "excludeRecursion": true,
+      "preventRecursion": true,
+      "probability": 100,
+      "useProbability": true
+    },
+    "1": {
+      "uid": 1,
+      "displayIndex": 1,
+      "comment": "[系统] JUUS · 增量结算",
+      "disable": false,
+      "constant": true,
+      "selective": false,
+      "key": [],
+      "keysecondary": [],
+      "position": 4,
+      "role": 0,
+      "depth": 0,
+      "order": 901,
+      "content": "<JUUS>\n当前衣着以同场记录为准。手机里的发言只在相应会话可见，远程联系人不因此到场。现实线仅已降临者在本地活动，新来者须在本幕实际抵达。接续玩家最新行动。\n每次正文末尾附一段 <状态更新>，逐行写本幕确有的变化，空项省略。用标准舰名，多人用顿号。\n<状态更新>\n时间：日期 HH:MM\n地点：当前位置\n天气：当前天气\n同场：镜头内舰名（人员变化时列全，独处写无）\n舰名：好感+1\n本源共鸣：舰名\n誓约：舰名\n降临：舰名\n</状态更新>\n好感按互动微调（每人每回合 −3 至 +3），本源共鸣仅记本幕实际发生的亲密共鸣，誓约仅记双方正式宣誓，降临仅记现实初次到达。战斗、经验与开销由终端计算。\n</JUUS>",
+      "excludeRecursion": true,
+      "preventRecursion": true,
+      "probability": 100,
+      "useProbability": true
+    }
+  }
+}
