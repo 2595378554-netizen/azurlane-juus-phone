@@ -80,16 +80,6 @@ function persist(cfg) {
   P.localStorage.setItem(configKey,JSON.stringify(cfg));
   Object.assign(connection,cfg);ui.config=null;
 }
-async function copyTags(tags) {
-  if(P.navigator.clipboard)await P.navigator.clipboard.writeText(tags);
-  else {
-    const field=root.createElement('textarea');
-    field.value=tags;main.appendChild(field);field.select();
-    check(root.execCommand('copy'),'浏览器未允许复制，已选中可手动复制的 Tag');
-    field.remove();
-  }
-  return '已复制当前造型 Tag';
-}
 function confirmPick() {
   const [n]=ui.chosen;
   check(n && ui.chosen.every(x=>pickable(x,ui.mode)),'请选择可用的舰娘');
@@ -132,7 +122,6 @@ const actions={
   },
   ship(n){ui.fromHome=ui.tab==='home';ui.backScroll=main.scrollTop;ui.tab='dock';ui.ship=n;ui.skin=s.people[n].skin;},
   skin(i){ui.skin=+i;},
-  copy(i){return copyTags(ships[ui.ship].skins[i].tags);},
   unlock(i){perform('unlock',ui.ship,+i);},
   wear(i){perform('wear',ui.ship,+i);return '已设为当前穿搭';},
   gift(){perform('gift',ui.ship);},

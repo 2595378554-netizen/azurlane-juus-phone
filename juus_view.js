@@ -182,7 +182,7 @@ function wardrobe() {
   const giftCount=s.bag.gifts[m.faction] || 0;
   return `<div class="poster big">${art(n,i,'full')}<span class="nameplate"><b>${esc(skin.title)}</b>${m.faction} · ${m.hull} ／ S${i}</span></div>
     <div class="form-sw">${forms}</div>`+
-    row(btn(i===g.skin?'✓ 当前穿搭':'设为当前穿搭','wear',i,'primary',!open || !g.arrived || g.skin===i),btn('🎨 复制生图 Tag','copy',i))+
+    btn(i===g.skin?'✓ 当前穿搭':'设为当前穿搭','wear',i,'primary wide',!open || !g.arrived || g.skin===i)+
     unlocker+hint(skin.look)+(!g.arrived?'':box(`<h3>Lv.${g.lv} / ${ceiling(g)}　${levelStage(g)} · ${g.oath?'💍 已誓约':'未誓约'}</h3>`+
     gauge('经验',g.xp,100)+gauge('好感 · '+affection(g),g.fav,100,'love')+gauge('心情',g.mood,100,'spirit')+
     row(btn(m.faction+'礼物 ×'+giftCount,'gift','','',!giftCount || g.fav===100),btn('💬 私聊','thread',n))+

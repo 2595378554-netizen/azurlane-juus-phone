@@ -12,46 +12,6 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def tag_index():
-    path = DOCS / "danbooru_skin_tags_675.json"
-    if not path.exists():
-        return {}
-    rows = read(path)
-    if isinstance(rows, dict) and "ships" in rows:
-        rows = [skin for group in rows["ships"].values() for skin in group]
-    if isinstance(rows, dict):
-        rows = rows.get("skins", rows.get("items", rows.get("records", rows)))
-    if isinstance(rows, dict):
-        rows = rows.values()
-    result = {}
-    for row in rows:
-        key = (row["ship"], int(row["skin_index"]))
-        if key in result:
-            raise ValueError(f"生图标签槽位重复 {key}")
-        result[key] = row
-    return result
-
-
-def make_tags(name, title, look, row):
-    if row.get("full_prompt"):
-        return row["full_prompt"]
-    parts = []
-    for field in ("character_tag", "appearance_tags", "outfit_tags"):
-        val = row.get(field, "")
-        parts.extend(val if isinstance(val, list) else [val])
-    if not row.get("character_tag"):
-        parts[:0] = ["1girl", "solo", "azur_lane", name]
-    if not row.get("outfit_tags"):
-        for word, tag in (("婚纱", "wedding_dress"), ("旗袍", "china_dress"), ("兔女郎", "bunny_girl"),
-                          ("礼服", "evening_gown"), ("泳装", "swimsuit"), ("女仆", "maid"),
-                          ("浴衣", "yukata"), ("和服", "kimono"), ("连衣裙", "dress"),
-                          ("制服", "uniform"), ("外套", "coat"), ("长靴", "boots")):
-            if word in title + look:
-                parts.append(tag)
-        parts.append(title)
-    return ", ".join(filter(None, parts))
-
-
 def speech(c):
     personality = c.split("\n性格:\n")[1].split("\n关系:")[0]
     phrases = [s.strip() for s in re.split(r"[。\n]", personality) if s.strip()]
@@ -73,8 +33,6 @@ def load_data():
     roster = read(DOCS / "roster_159.json")
     entries = read(ROOT.parent / "worldbook/碧蓝大世界-v2.json")["entries"]
     profiles = {e["comment"]: e for e in entries if e["content"].startswith("<persona ")}
-    tags = tag_index()
-    count = len(tags)
     ships = {}
     for item in roster["shipgirls"]:
         name = item["name"]
@@ -89,23 +47,20 @@ def load_data():
         skins = []
         for i, (title, look) in enumerate(clothes):
             stem = name + (f"__s{i}" if i else "")
-            row = tags.pop((name, i), {})
-            if row.get("file_stem", stem) != stem:
-                raise ValueError(f"标签文件名不匹配 {stem}")
-            oath = (bool(re.search("誓约|婚纱|婚服", title)) or bool(row.get("is_oath"))
+            oath = (bool(re.search("誓约|婚纱|婚服", title))
+                    or (name == "埃尔德里奇" and title == "金月桂香（换装）")
                     or (name == "君主" and title == "素罗华威（礼服）" and "婚纱" in look))
             # 保留第一组衣料、色彩和轮廓细节，优先在标点处收句。
             desc = look[:94]
             if len(look) > len(desc):
                 end = max(desc.rfind(ch) for ch in "。；，")
                 desc = desc[:end] if end > 32 else desc + "…"
-            skins.append(dict(title=title, stem=stem, index=i, oath=oath, look=desc,
-                              tags=make_tags(name, title, look, row)))
+            skins.append(dict(title=title, stem=stem, index=i, oath=oath, look=desc))
         match = next((k[1:-2] for k in item["keys"] if k.startswith("/") and k.endswith("/u")), None)
         ships[name] = dict(name=name, faction=item["faction"], hull=item["hull"],
                            match=match, voice=tone, address=address, skins=skins)
-    if tags or len(ships) != 159 or len(roster["factions"]) != 12 or sum(len(s["skins"]) for s in ships.values()) != 675:
-        raise ValueError(f"舰娘、阵营或造型数量错误，未匹配标签 {list(tags)[:3]}")
+    if len(ships) != 159 or len(roster["factions"]) != 12 or sum(len(s["skins"]) for s in ships.values()) != 675:
+        raise ValueError("舰娘、阵营或造型数量错误")
     expected = {"avatars": set(ships),
                 "portraits": {skin["stem"] for ship in ships.values() for skin in ship["skins"]}}
     art = {folder: sorted(f.stem for f in (ROOT / folder).glob("*.webp") if f.stem in allowed)
@@ -118,5 +73,5 @@ def load_data():
             if (ROOT / path).is_file():
                 art["funds"][key] = path
                 break
-    print(f"159 艘 / 12 阵营 / 675 套造型 · 外部 Tag {count} 套 · 基础回退 {675-count} 套")
+    print("159 艘 / 12 阵营 / 675 套造型")
     return dict(ships=ships, factions=roster["factions"], art=art, repo=REPO)
