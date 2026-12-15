@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JUUS · 港区终端预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#4979a0,#143550 58%,#091f37);height:100dvh;font:14px system-ui;color:white;overflow:hidden}
+body:before{content:"";position:absolute;inset:-18px;background:center/cover url("maps/port-night.webp");filter:blur(14px);opacity:.26}
+header{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:12px 3px;align-items:center}
+button{font:inherit;cursor:pointer;background:#0c243c9e;color:white;border:1px solid #fff4;border-radius:24px;padding:7px 13px}
+button:hover,.selected{background:#e8f4ff;color:#1651a0}
+output{position:absolute;bottom:8px;left:12px;max-width:280px}
+@media(max-width:700px){button{font-size:12px;padding:4px 9px}header{padding:7px 3px}output{display:none}}
+</style>
+</head>
+<body>
+<header>
+<button data-world="初临港区">初临港区</button><button data-world="五年后日谈">五年后日谈</button>
+<button data-world="现实反穿">现实反穿</button><button data-world="">未开局</button>
+<button id="day">亮色</button><button id="night">暗色</button><button id="tick">推进一楼</button>
+</header>
+<output id="result"></output>
+<script>
+window.__JUUS_PREVIEW__=true;
+const listeners={},cast={'初临港区':'贝尔法斯特、企业','五年后日谈':'新泽西、镇海','现实反穿':'信浓'};
+const tavern_events={MESSAGE_RECEIVED:'reply',CHAT_CHANGED:'chat',MESSAGE_SENT:'send'};
+let store={},log=[];
+function getVariables(){return store}
+function replaceVariables(data){store=data}
+function getLastMessageId(){return log.length-1}
+function getChatMessages(){return log}
+function eventOn(k,fn){listeners[k]=fn}
+function triggerSlash(cmd){
+  if(!cmd.startsWith('/send '))return;
+  log.push({role:'user',message:cmd.slice(6)});listeners.send();
+  document.getElementById('result').textContent=cmd.slice(6);
+  window.__AZ_JUUS.open();
+}
+function previewWorld(line){
+  store={};log=[{role:'assistant',message:line?'【世界线：'+line+'】首发登场舰娘为：'+cast[line]+'。':'{azur_start}'}];
+  document.querySelectorAll('[data-world]').forEach(el=>el.classList.toggle('selected',el.dataset.world===line));
+  if(listeners.chat){listeners.chat();window.__AZ_JUUS.open()}
+}
+previewWorld('初临港区');
+</script>
+<script src="dist/azur_juus.bundle.js"></script>
+<script>
+window.__AZ_JUUS.open();
+document.querySelectorAll('[data-world]').forEach(el=>el.onclick=()=>previewWorld(el.dataset.world));
+document.getElementById('day').onclick=()=>window.__AZ_JUUS.theme(false);
+document.getElementById('night').onclick=()=>window.__AZ_JUUS.theme(true);
+document.getElementById('tick').onclick=()=>{
+  const time=store.az_juus?.turn%2?'09:30':'20:30';
+  log.push({role:'assistant',message:'预览正文。<状态更新>\n时间：'+time+'\n</状态更新>'});
+  listeners.reply();
+};
+</script>
+</body>
+</html>

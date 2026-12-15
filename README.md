@@ -9,6 +9,13 @@
 
 ## 构建与校验命令（Windows PowerShell 5.1）
 
+从 AIRP 根目录运行下方命令。直接打开 `preview.html` 即可预览本地构建，页面与酒馆使用同一 bundle，图片来自当前目录。顶部按钮可更换世界线、试用未开局状态、切换主题或模拟一轮正文。预览不会把剧情发送到酒馆。
+
+- 设置中保存的副 API 地址、模型、明文密钥、自动活跃开关与间隔只存于当前浏览器的本地存储。公用设备上请使用「清除设置」。本地文件预览与酒馆站点各自保存配置。
+- 地图支持拖动、双指缩放和滚轮缩放。自动昼夜读取剧情时刻，各线分别记住缩放位置、图层和昼夜偏好。卡内尚未选线时可先试用，再通过「开启」发送首发名单。
+- 正文结算按聊天保存楼层指纹和操作记录。改写历史时重算资源和养成，已经不满足条件的操作会撤销。升级前的旧存档从首次载入的当前进度开始记录操作。
+- 常规测试仅需 Node 自带模块。可选的 `node cards\碧蓝大世界\scripts\verify_juus_phone.js --dom` 还使用 jsdom 测试 iframe 内的实际控件和可视化开局器。
+
 ```powershell
 python cards\碧蓝大世界\azurlane-juus-phone\build_azur_phone.py ; if ($LASTEXITCODE -eq 0) { node cards\碧蓝大世界\scripts\verify_juus_phone.js } ; if ($LASTEXITCODE -eq 0) { python cards\碧蓝大世界\scripts\sync_card.py } ; if ($LASTEXITCODE -eq 0) { python cards\碧蓝大世界\scripts\audit_card.py }
 ```

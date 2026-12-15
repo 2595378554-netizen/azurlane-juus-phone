@@ -1,5 +1,10 @@
-// 副 API 的密钥只在当前浏览器会话中使用，不进聊天变量或角色卡。
-const connection = {url:'', key:'', model:''};
+// 配置与聊天存档分离，始终只读写宿主站点的本地存储。
+const configKey='az_juus_settings_v2';
+function stored(key,fallback) {
+  try { return JSON.parse(P.localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+const connection = {url:'',key:'',model:'',auto:true,every:5,...stored(configKey,{})};
 const configured = () => !!(connection.url && connection.model);
 function groups() {
   const topic = [
@@ -11,7 +16,7 @@ function groups() {
   const defaults = [...Object.entries(factions).map(([k,v]) => [k+'交流群',v]), ...topic]
     .map(([title,members],i) => ({id:'g'+i,title,members:members.filter(active)}));
   if (modern()) defaults.unshift({id:'home',title:'现实同居大家庭',members:contacts()});
-  return [...defaults,...s.custom];
+  return [...defaults,...s.custom.map(g=>({...g,members:g.members.filter(active)}))];
 }
 function createGroup(title,members) {
   title = title.trim();
@@ -32,13 +37,15 @@ function note(label,text) {
   s.notes = s.notes.filter(x => x.text !== clean).slice(-5);
   s.notes.push({label:clip(label,20),text:clean,turn:s.turn});
 }
-function post(author,text) {
+function post(author,text,meta={}) {
   check(author === '我' || active(author),'跨维信号未接通');
   check(text.trim(),'动态不能为空');
-  const item = {author, text:text.trim(), id:++s.seq, liked:false, comments:[], time:s.time};
+  const item = {author, text:text.trim(), id:++s.seq, liked:false, comments:[], time:s.time,...meta};
   s.posts.unshift(item);
+  if(author!=='我' && (ui.tab!=='social' || ui.sub!==2 || phone.hidden)) s.unread++;
   s.posts.length = Math.min(s.posts.length,50);
   note(author+'发帖',item.text);
+  if(s.notes.at(-1)?.text===item.text)Object.assign(s.notes.at(-1),meta);
   return item;
 }
 function celebrate(who,event) {
@@ -46,18 +53,18 @@ function celebrate(who,event) {
   const author = pick(others) || who;
   if (!author) return;
   const vows = event.includes('誓约'), arrival = event.includes('城市');
-  const item = post(author,event + '！' + (vows?'花都备好了，谁和我一起送过去？':arrival?'我去买点心，口味有什么要避开的吗？':'要不要一起去剪彩？'));
+  const item = post(author,event + '！' + (vows?'花都备好了，谁和我一起送过去？':arrival?'我去买点心，口味有什么要避开的吗？':'要不要一起去剪彩？'),{event:true});
   const sister = pick(others.filter(n => n!==author));
   if (sister) item.comments.push({author:sister,text:vows?'祝福先送到，明天的晚餐时间可要留给我。':arrival?'我来收拾房间。':'算我一个！'});
 }
-async function request(models,messages) {
-  const base = connection.url.trim().replace(/\/+$/,'').replace(/\/(chat\/completions|models)$/i,'');
+async function request(models,messages,cfg=connection) {
+  const base = cfg.url.trim().replace(/\/+$/,'').replace(/\/(chat\/completions|models)$/i,'');
   check(/^https?:\/\/[^/]+/.test(base),'请输入副 API 地址，例如 https://example.org/v1');
-  if (!models) check(connection.model,'请先填写模型');
+  if (!models) check(cfg.model,'请先填写模型');
   const headers = {'Content-Type':'application/json'};
-  if (connection.key) headers.Authorization = 'Bearer '+connection.key;
+  if (cfg.key) headers.Authorization = 'Bearer '+cfg.key;
   const options = {headers,signal:AbortSignal.timeout(45000)};
-  if (!models) Object.assign(options,{method:'POST',body:JSON.stringify({model:connection.model,messages,stream:false})});
+  if (!models) Object.assign(options,{method:'POST',body:JSON.stringify({model:cfg.model,messages,stream:false})});
   const res = await fetch(base+(models?'/models':'/chat/completions'),options);
   check(res.ok,'副 API 请求失败 · HTTP '+res.status);
   const data = await res.json();
@@ -66,7 +73,7 @@ async function request(models,messages) {
   check(reply,'副 API 返回了空消息');
   return reply;
 }
-const testApi = () => request(false,[{role:'user',content:'连接测试，请回复 OK'}]);
+const testApi = cfg => request(false,[{role:'user',content:'连接测试，请回复 OK'}],cfg);
 async function generate(kind, candidates, input) {
   const selected = candidates.filter(active);
   check(selected.length,'当前没有可发言的成员');
@@ -90,7 +97,7 @@ ${cast.join('\n')}`;
   return valid;
 }
 function speakers(pool, count) {
-  const start = Math.floor(Math.random()*pool.length);
+  const start = Math.floor(random()*pool.length);
   return [...pool.slice(start),...pool.slice(0,start)].slice(0,count);
 }
 async function message(id,text) {
@@ -99,7 +106,8 @@ async function message(id,text) {
   const candidates = mentions.length ? mentions : speakers(group.members,3);
   check(text.trim(),'请输入消息');
   function append(author,body) {
-    history.push({author,text:body,time:s.time});
+    history.push({author,text:body,time:s.time,turn:s.turn});
+    if(author!=='我' && (ui.thread!==id || phone.hidden)) s.unread++;
     if (history.length>60) history.shift();
     note((group.private?'私聊 '+group.title:group.title)+'·'+author,body);
   }
@@ -110,7 +118,8 @@ async function message(id,text) {
     history.slice(-8).map(m => m.author+'：'+m.text).join('\n'));
   responses.forEach(m => append(m.name,m.text));
 }
-async function moments() {
+async function moments(autoTurn,autoMark) {
+  const meta=autoTurn?{autoTurn,autoMark}:{};
   const pool = contacts();
   if (!pool.length) return;
   const people = speakers(pool,2);
@@ -119,11 +128,11 @@ async function moments() {
     const text = region ? `正在${region.title}${region.activity}。有谁也在附近吗？` :
       pick(modern()?['楼下便利店换了新品，回家要带一份吗？','末班车还有十分钟，我在站口等你。']:
         ['食堂的咖喱快卖完了，需要我帮你留份吗？','海风刚好，今晚去码头散步吧。']);
-    post(author,text);
+    post(author,text,meta);
     return;
   }
   const rows = await generate('动态',people,'写今天身边的小事。近期动态仅供避免重复：'+s.posts.slice(0,3).map(x=>clip(x.text,60)).join('；'));
-  rows.forEach(m => post(m.name,m.text));
+  rows.forEach(m => post(m.name,m.text,meta));
 }
 async function discuss(id,text) {
   const item = s.posts.find(p => p.id===id);

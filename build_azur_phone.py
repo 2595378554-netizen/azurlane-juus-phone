@@ -3,7 +3,7 @@ import json
 import re
 from azur_data import ROOT, REPO, load_data
 from juus_css import CSS
-from juus_ui import SHELL
+from juus_ui import SHELL, HOST_CSS
 from juus_regex import regex_pack, worldbook, script_id
 
 DIST = ROOT / "dist"
@@ -30,14 +30,14 @@ def script(label, code, info):
 def main():
     for folder in ("dist", "regex", "avatars", "portraits"):
         (ROOT / folder).mkdir(exist_ok=True)
-    offline_legacy = DIST / (SCRIPT_PREFIX + "离线版.json")
-    if offline_legacy.exists():
-        offline_legacy.unlink()
     data = load_data()
+    doc = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
+           '<meta name="viewport" content="width=device-width, initial-scale=1">'
+           '<style>' + CSS + '</style></head><body>' + SHELL + '</body></html>')
     js = ["/* AZ_JUUS_V2 */", "(function () {", "'use strict';",
-          "const LOCAL_ART = null;", "const DATA = " + literal(data) + ";",
-          "const SHELL = " + literal("<style>" + CSS + "</style>" + SHELL) + ";"]
-    for module in ("core", "farm_fleet", "map", "social", "view", "management", "host"):
+          "const DATA = " + literal(data) + ";", "const HOST_CSS = " + literal(HOST_CSS) + ";",
+          "const SHELL = " + literal(doc) + ";"]
+    for module in ("core", "farm_fleet", "map", "social", "view", "management", "messages", "timeline", "host"):
         js.append((ROOT / f"juus_{module}.js").read_text(encoding="utf-8"))
     js.extend(["})();", "/* AZ_END */", ""])
     bundle = "\n".join(js).replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
@@ -47,6 +47,7 @@ def main():
     write(DIST / "azur_juus.bundle.js", bundle)
     write(DIST / (SCRIPT_PREFIX + "在线版.json"), script("在线版", loader, f"{REPO}@main · 本地秒开，后台五路更新，下次启动生效。"))
     write(DIST / "世界书条目-碧蓝大世界·JUUS系统.json", worldbook())
+    write(ROOT / "preview.html", (ROOT / "preview.template.html").read_text(encoding="utf-8"))
     for item in regex_pack():
         write(ROOT / "regex" / (item["scriptName"] + ".json"), item)
     print(f"JUUS 在线产物 · bundle {len(bundle.encode()):,} bytes · loader {len(loader.encode()):,} bytes · {DIST}")

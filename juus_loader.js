@@ -1,7 +1,7 @@
 /* 碧蓝大世界 · JUUS 在线启动器 */
 (async function () {
   const repo = '__REPO__', file = 'dist/azur_juus.bundle.js', key = 'az_juus_bundle_v2';
-  const paths = ['cdn', 'fastly', 'gcore', 'testingcf'].map(host =>
+  const paths = ['cdn', 'fastly', 'testingcf', 'gcore'].map(host =>
     `https://${host}.jsdelivr.net/gh/${repo}@main/${file}`);
   const raw = `https://raw.githubusercontent.com/${repo}/main/${file}`;
   const valid = code => typeof code === 'string' && code.startsWith('/* AZ_JUUS_V2 */') &&

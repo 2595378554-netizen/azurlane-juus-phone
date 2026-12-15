@@ -1,131 +1,148 @@
+// 原生双色矢量图标，统一 24 单位画布。
+const icons = {
+  home:['M3 10 12 3l9 7v10H3Z','M9 20v-7h6v7'],
+  social:['M3 4h18v13H9l-5 4v-4H3Z','M7 9h10M7 13h6'],
+  dock:['M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0','M12 8v13M7 11h10M2 14q1 6 10 7 9-1 10-7M2 18v-4h4m12 0h4v4'],
+  map:['M3 5 9 3l6 3 6-2v15l-6 2-6-3-6 2Z','M9 3v15M15 6v15'],
+  port:['M12 21C5 21 2 17 2 11q12 0 10 10ZM12 15Q11 3 22 3q0 12-10 12Z','M12 21v-7l5-6M7 15l5 6'],
+  store:['M4 10v11h16V10M2 10l3-7h14l3 7q-3 5-6 0-4 5-8 0-3 5-6 0Z','M9 21v-6h6v6'],
+  beds:['M3 10h18v7H3Z','M3 20V5m18 15V9M5 10V6h6v4M3 15h18'],
+  fleet:['M2 10 12 6l10 4-5 9H7ZM7 7V3h10v4','M12 6v10M2 21q3-2 5 0 3 2 5 0 3-2 5 0 2 2 5 0'],
+  jobs:['M12 2a10 10 0 1 0 .01 0Z','m16 8-3 6-6 3 3-6Z'],
+  settings:['M9 3h6l1 3 4 1 2 5-3 3 1 4-5 3-3-2-4 2-5-4 1-4-2-3 2-5 4 .2Z','M12 9a3 3 0 1 0 .01 0Z'],
+  swap:['M3 7h17l-4-4m4 14H3l4 4','M20 7l-4 4M3 17l4-4'],
+  sun:['M12 7a5 5 0 1 0 .01 0Z','M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1'],
+  moon:['M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12Z','M17 3v6m-3-3h6'],
+  gold:['M12 2a10 10 0 1 0 .01 0Z','M12 7l4 5-4 5-4-5Z'],
+  oil:['M12 2C7 9 5 11 5 15a7 7 0 0 0 14 0c0-4-2-6-7-13Z','M9 14q0 3 3 4'],
+  mind:['M12 2 3 7v10l9 5 9-5V7Z','M3 7l9 5 9-5M12 12v10'],
+  gems:['M2 9l5-6h10l5 6-10 12Z','M2 9h20M12 3 8 9l4 12 4-12Z'],
+  heart:['M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z','M15 7q2-2 4 1'],
+  gift:['M4 10v11h16V10M2 6h20v5H2Z','M12 6v15M12 6C4 7 5-1 9 2l3 4 3-4c4-3 5 5-3 4'],
+  ring:['M12 8a7 7 0 1 0 .1 0Z','M8 4l2-2h4l2 2-4 4Z'],
+  ticket:['M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z','M15 6v2m0 3v2m0 3v2'],
+  pin:['M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z','M12 7a3 3 0 1 0 .1 0Z'],
+  search:['M10 3a7 7 0 1 0 .1 0Z','M15 15l6 6'],
+  news:['M3 4h18v16H3Z','M7 9h10M7 13h10M7 16h4']
+};
+function icon(id) {
+  const [body,detail]=icons[id];
+  return `<svg class="ico i-${id}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${body}" fill="currentColor" fill-opacity=".16"/><path d="${detail}" stroke="var(--tone,currentColor)"/></svg>`;
+}
 const esc = val => String(val).replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn = (label,act,v='',cls='',disabled=false) =>
-  `<button data-act="${act}" data-v="${esc(v)}" class="${cls}" ${disabled?'disabled':''}>${esc(label)}</button>`;
-const box = txt => '<div class="box">'+txt+'</div>';
-const hint = txt => '<div class="hint">'+esc(txt)+'</div>';
-const row = (...items) => '<div class="row">'+items.join('')+'</div>';
-const strip = items => '<div class="strip">'+items.join('')+'</div>';
-const moneyText = cost => Object.entries(cost).map(([k,v])=>MONEY[k]+v).join(' · ');
-const options = (list,selected) => list.map(v=>`<option ${v===selected?'selected':''}>${esc(v)}</option>`).join('');
-const select = (id,list,selected,multi=false) =>
-  `<select aria-label="${id}" id="${id}" ${multi?'multiple':''}>${options(list,selected)}</select>`;
+const button = (html,act,v='',cls='',disabled=false) =>
+  `<button type="button" data-act="${act}" data-v="${esc(v)}" class="${cls}" ${disabled?'disabled':''}>${html}</button>`;
+const btn = (label,...args)=>button(esc(label),...args);
+const box = txt=>'<section class="box">'+txt+'</section>';
+const hint = txt=>'<div class="hint">'+esc(txt)+'</div>';
+const row = (...items)=>'<div class="row">'+items.join('')+'</div>';
 const input = (id,label,value='',type='text') =>
-  `<input id="${id}" aria-label="${label}" type="${type}" placeholder="${label}" value="${esc(value)}">`;
-const initUI = () => ({tab:0,sub:0,farm:0,region:0,ship:'',skin:0,thread:'',q:'',fac:'全部阵营',hull:'全部舰种',vow:'全部关系'});
-let ui = initUI(), modelList = [];
-const tabs = [['💬','JUUS'],['⚓','船坞'],['🗺️','地图'],['🌱','基建'],['⚔️','出击']];
-const segments = (list,act,current) => strip(list.map((title,i)=>btn(title,act,i,i===current?'on':'')));
-const artIndex = {portraits:new Set(DATA.art.portraits),avatars:new Set(DATA.art.avatars)};
-// 离线图只解码一次。通讯录反复筛选时 HTML 使用短地址，不再重复解析大段 Base64。
-const localURLs = new Map();
-const IMG_CDNS = [
-  k => 'https://cdn.jsdelivr.net/gh/'+DATA.repo+'@main/'+encodeURI(k)+'.webp',
-  k => 'https://fastly.jsdelivr.net/gh/'+DATA.repo+'@main/'+encodeURI(k)+'.webp',
-  k => 'https://testingcf.jsdelivr.net/gh/'+DATA.repo+'@main/'+encodeURI(k)+'.webp',
-  k => 'https://gcore.jsdelivr.net/gh/'+DATA.repo+'@main/'+encodeURI(k)+'.webp',
-  k => 'https://raw.githubusercontent.com/'+DATA.repo+'/main/'+encodeURI(k)+'.webp'
-];
-let activeCdn = 0;
-function artURL(key, cdnIdx=activeCdn) {
-  if (!LOCAL_ART) return IMG_CDNS[cdnIdx % IMG_CDNS.length](key);
-  if (!P.URL?.createObjectURL) return LOCAL_ART[key];
-  if (!localURLs.has(key)) {
-    const raw = atob(LOCAL_ART[key].split(',')[1]);
-    const bytes = new Uint8Array(raw.length);
-    for (let i=0; i<raw.length; i++) bytes[i]=raw.charCodeAt(i);
-    localURLs.set(key, P.URL.createObjectURL(new Blob([bytes],{type:'image/webp'})));
-  }
-  return localURLs.get(key);
+  `<input id="${id}" type="${type}" aria-label="${label}" placeholder="${label}" autocomplete="off" value="${esc(value)}">`;
+const search = (id,value)=>`<label class="search">${icon('search')}${input(id,'搜索舰名',value,'search')}</label>`;
+const chips = (items,act,current)=>`<div class="chips" data-scroll="${act}">${items.map(x=>btn(x,act,x,x===current?'on':'')).join('')}</div>`;
+const segments = (items,act,current)=>`<div class="segments">${items.map((x,i)=>btn(x,act,i,i===current?'on':'')).join('')}</div>`;
+const initUI = ()=>({tab:'home',sub:0,farm:0,region:0,ship:'',skin:0,thread:'',q:'',fac:'全部阵营',hull:'全部舰种',
+  vow:'全部关系',arrived:'全部信号',sheet:'',chosen:[],filter:'全部阵营',query:'',drafts:{},fold:{},backScroll:0});
+let ui=initUI(), modelList=[];
+const tabs={home:'首页',social:'通讯',dock:'船坞',map:'地图',port:'港区'};
+const factionList = ['全部阵营',...Object.keys(factions)];
+const local = window.__JUUS_PREVIEW__ === true;
+const routes=['cdn','fastly','testingcf','gcore'].map(h=>`https://${h}.jsdelivr.net/gh/${DATA.repo}@main/`)
+  .concat('https://raw.githubusercontent.com/'+DATA.repo+'/main/');
+const goodMirror=new Map();
+function urlFor(path,step=0) {
+  if (local) return encodeURI(path);
+  return routes[((goodMirror.get(path) || 0)+step)%routes.length]+encodeURI(path);
 }
-function artPaths(n,i) {
-  const skin = ships[n].skins[i];
-  const paths = unique(['portraits/'+skin.stem,'portraits/'+n,'avatars/'+n]);
-  return paths.filter(p => {
-    const [kind,stem] = p.split('/');
-    return artIndex[kind].has(stem);
-  });
+function picture(paths,cls='',lazy=true) {
+  return `<img class="${cls}" data-files="${esc(paths.join('|'))}" data-step="0" data-index="0" src="${esc(urlFor(paths[0]))}" alt="" draggable="false" loading="${lazy?'lazy':'eager'}" decoding="async">`;
 }
-function art(n,i,large=false) {
-  const m = ships[n], g = s.people[n], paths = artPaths(n,i);
-  const picture = paths.length ? `<img loading="lazy" alt="" src="${esc(artURL(paths[0]))}" data-ship="${n}" data-skin="${i}" data-step="0" data-cdn="${activeCdn}" data-tries="0">` : '';
-  const crest = large ? `<span class="crest"><i>⚓</i>${n}<small>${m.faction} ／ ${m.hull}</small></span>` : n[0];
-  const stamp = large ? `<span class="stamp">${g.oath?'💍 ':''}${m.faction} · ${m.hull} / S${i}</span>` : '';
-  return `<span class="art ${large?'portrait':'avatar'} ${g.oath?'ring':''}" style="--t:${tint(n)}">${crest}${picture}${stamp}</span>`;
+function imageError(img) {
+  const meta=img.dataset;
+  if (!meta.files) return;
+  const list=meta.files.split('|');
+  if (local || ++meta.step>=routes.length) { meta.step=0; meta.index++; }
+  if (+meta.index>=list.length) {img.remove();return;}
+  img.src=urlFor(list[meta.index],+meta.step);
 }
-function person(n,dock) {
-  const m = ships[n], g = s.people[n], last = s.chats[n]?.at(-1);
-  const desc = !dock && last ? clip(last.text,21) : m.faction+' · '+m.hull+' · '+(g.arrived?'Lv.'+g.lv+' '+affection(g):'待降临');
-  return `<button class="person" data-act="${dock?'ship':'thread'}" data-v="${n}">${art(n,g.skin)}<span>${n} ${g.oath?'💍':''}<small>${esc(desc)}</small></span><i>›</i></button>`;
+function art(n,i=s.people[n].skin,kind='avatar') {
+  const m=ships[n], g=s.people[n], stem=m.skins[i].stem;
+  const avatar='avatars/'+n+'.webp';
+  const files=kind==='avatar' && !i ? [avatar] :
+    unique(['portraits/'+stem+'.webp','portraits/'+n+'.webp',avatar]);
+  return `<span class="art ${kind} ${g.oath?'ring':''}" style="--t:${tint(n)}">
+    <span class="crest">${kind==='avatar'?n[0]:icon('dock')+'<b>'+n+'</b><small>'+m.faction+'</small>'}</span>
+    ${picture(files,'',kind!=='full')}</span>`;
 }
-function directory(dock) {
-  const matches = names.filter(n => {
-    const m = ships[n], g = s.people[n];
-    return n.toLowerCase().includes(ui.q.toLowerCase()) && (ui.fac==='全部阵营' || m.faction===ui.fac) &&
-      (!dock || ((ui.hull==='全部舰种' || ui.hull===m.hull) && (ui.vow==='全部关系' || (ui.vow==='已誓约')===g.oath)));
-  });
-  const list = dock ? matches : matches.filter(active), waiting = matches.filter(n=>!active(n));
-  return row(input('search','搜索舰名',ui.q),select('fac',['全部阵营',...Object.keys(factions)],ui.fac)) +
-    (dock?row(select('hull',['全部舰种',...unique(names.map(n=>ships[n].hull))],ui.hull),
-      select('vow',['全部关系','已誓约','未誓约'],ui.vow)):'') +
-    hint((dock?'造型档案 · 675 套':'已接通')+' ／ '+list.length+' 人') +
-    '<div class="list">'+list.map(n=>person(n,dock)).join('')+'</div>'+
-    (dock || !waiting.length?'':`<details><summary>📡 跨维信号未接通 · ${waiting.length}</summary>${waiting.join('、')}</details>`);
+const labels={gold:'物资',oil:'石油',mind:'心智单元',gems:'红尖尖'};
+function wallet(big=false) {
+  return `<div class="funds ${big?'large':''}">${Object.entries(s.funds).map(([id,v])=>
+    `<div title="${labels[id]}">${icon(id)}${big?'<small>'+labels[id]+'</small>':''}<b>${v.toLocaleString('en-US')}</b></div>`).join('')}</div>`;
 }
+function todolist() {
+  const todo=[];
+  if(ready()) todo.push(btn('远征委托已完成 ›','quick','jobs'));
+  if(s.beacon) todo.push(btn('⚡ 跨维信标 · '+s.beacon.name,'locate'));
+  if(s.duel) todo.push(btn('旗舰决战待结算','quick','fleet'));
+  for(const n of contacts().filter(n=>s.people[n].lv===s.people[n].cap && s.people[n].cap<125))
+    todo.push(btn(n+' · 可心智突破','ship',n));
+  return todo;
+}
+function homePage() {
+  const todo=todolist(), links={dock:'船坞衣橱',beds:'后宅宿舍',jobs:'远征委托',store:'明石商会',fleet:'舰队出击',settings:'副 API',swap:'世界线',news:'啾啾动态'};
+  const hour=hourOfDay(), period=hour<6?'凌晨':hour<12?'上午':hour<18?'午后':'晚间';
+  const date=s.time.replace(/\d{1,2}[:：]\d{2}/,'').trim();
+  const quick=Object.entries(links).map(([id,label])=>button('<i>'+icon(id)+'</i>'+label,'quick',id)).join('');
+  const skim=s.scene.map(n=>button(art(n,undefined,'mini')+'<b>'+n+'</b>','ship',n)).join('');
+  const posts=s.posts.slice(0,3).map(m=>button((m.author==='我'?icon('social'):art(m.author))+
+    `<span><b>${m.author}</b> · ${esc(m.time)}<p>${esc(clip(m.text,45))}</p></span>`,'quick','news','snippet')).join('');
+  return (trial ? lineGuide() : '')+
+    `<section class="hero">
+      <div class="scenery">${picture([backgroundFile()],'',false)}</div>
+      <div class="line"><span class="badge">${icon('dock')}${s.line}</span>
+      ${button(icon('settings'),'quick','settings','round')}</div>
+      <div class="when">${esc(date || (s.turn?'第 '+s.turn+' 回合':'启程日'))} · ${period}　${esc(s.weather)}</div>
+      <strong>${esc(clockText())}</strong>
+      ${button(icon('pin')+esc(s.place)+' ›','tab','map','place')}
+      ${wallet(true)}
+    </section>
+    <section class="home-todo"><div class="line"><b>港区待办</b>${ready()?btn('一键收菜','harvest','','sm'):'<small>'+(todo.length?todo.length+' 项':'暂无待办')+'</small>'}</div>${todo.join('')}</section>
+    <div class="qa">${quick}</div>
+    <details data-fold="scene" ${ui.fold.scene===false?'':'open'}><summary>当前同场 <small>${s.scene.length} 人</small></summary><div class="skim">${skim || hint('暂时独处，去地图看看大家吧。')}</div></details>
+    <details data-fold="news" ${ui.fold.news===false?'':'open'}><summary>最近动态 <small>${s.posts.slice(0,3).length} 条</small></summary>${posts || btn('去看看啾啾动态 ›','quick','news','wide')}</details>`;
+}
+function lineGuide() {
+  return box('<h3>选择世界线</h3>'+hint(local?'本地模拟，不会发送到酒馆。':trial?'可先预览三种开局。确认开启后将首发名单发送至正文。':'已锚定本局。为保护存档，切换世界线请新开聊天。')+
+    (local || trial ? row(...[PORT,PEACE,CITY].map(x=>btn(x,'line',x,x===s.line?'on':''))) : '')+
+    (trial && !local ? btn('开启「'+s.line+'」','launch','','wide primary'):''));
+}
+const filterNames = (query,fac)=>names.filter(n=>(fac==='全部阵营' || ships[n].faction===fac) && n.toLowerCase().includes(query.toLowerCase()));
+function dockPage() {
+  const list=filterNames(ui.q,ui.fac).filter(n=>(ui.hull==='全部舰种' || ships[n].hull===ui.hull) &&
+    (ui.vow==='全部关系' || (ui.vow==='已誓约')===s.people[n].oath) &&
+    (ui.arrived==='全部信号' || (ui.arrived==='已降临')===active(n)));
+  return search('search',ui.q)+chips(factionList,'fac',ui.fac)+chips(['全部舰种',...unique(names.map(n=>ships[n].hull))],'hull',ui.hull)+
+    chips(['全部关系','已誓约','未誓约'],'vow',ui.vow)+(modern()?chips(['全部信号','已降临','待降临'],'arrived',ui.arrived):'')+
+    `<div class="line caption"><b>舰娘档案 · ${list.length}</b><small>675 套造型</small></div><div class="wall">${list.map(n=>{
+      const g=s.people[n];
+      return button(art(n,g.skin,'portrait')+`<small class="flag" style="--t:${tint(n)}">${ships[n].faction}</small>
+      <small class="level">${g.oath?'💍 ':''}Lv.${g.lv}</small><span class="nameplate"><b>${n}</b>${ships[n].hull} · ${g.arrived?affection(g):'待降临'}</span>`,'ship',n,'poster');
+    }).join('')}</div>`+(!list.length?hint('没有符合这些条件的舰娘，请调整筛选。'):'');
+}
+const gauge=(title,v,max,cls='')=>`<div class="line"><small>${title}</small><div class="gauge ${cls}"><i style="width:${100*v/max}%"></i></div><small>${v}/${max}</small></div>`;
 function wardrobe() {
-  const n = ui.ship, i = ui.skin, g = s.people[n], m = ships[n], skin = m.skins[i], open = owned(n,i);
-  const chips = m.skins.map((k,j)=>btn((owned(n,j)?'':'🔒')+'S'+j+' '+k.title,'skin',j,i===j?'on':''));
-  const action = open ? btn(g.skin===i?'✓ 当前穿搭':'设为当前穿搭','wear',i,'primary',g.skin===i || !g.arrived) :
-    skin.oath ? btn('💍 誓约后解锁','none','','',true) : btn('解锁 · 券 '+s.bag.ticket+' 张','unlock',i,'',!g.arrived || !s.bag.ticket);
-  return btn('‹ 船坞','back')+' <b>'+n+'</b>'+art(n,i,true)+strip(chips)+
-    '<h3>'+esc(skin.title)+'</h3>'+hint(skin.look)+row(action,btn('🎨 复制生图 Tag','copy',i))+
-    (!g.arrived?box('📡 跨维信号未接通 · 可在地图定向呼唤'):
-    box(`<h3>Lv.${g.lv} / ${ceiling(g)} · ${levelStage(g)}　${g.oath?'💍 已誓约':'未誓约'}</h3>
-    <p>经验 ${g.xp}/100　心情 ${g.mood}　好感 ${g.fav} · ${affection(g)}</p>`+
-    row(btn('🎁 '+m.faction+'礼物 ×'+(s.bag.gifts[m.faction]||0),'gift','','',g.fav>=100 || !s.bag.gifts[m.faction]),
-        btn('💬 私聊','thread',n))+
-    (g.cap<125 ? btn('心智突破 · 🪙800 💠30','awaken','','wide',g.lv!==g.cap) : '')+
-    (g.oath ? hint('誓约上限 Lv.130 · 专属婚纱已开放') :
-      btn('💍 缔结神圣誓约 · 戒指 ×'+s.bag.ring,'oath','','gold wide',g.fav!==100 || !s.bag.ring)+hint('好感 100 且持戒可宣誓，解锁 Lv.130'))));
-}
-function apiForm() {
-  return box('<h3>独立副 API</h3>'+hint('地址请包含版本路径。只在当前会话使用密钥，不会写入聊天或卡片。')+
-    input('url','https://example.org/v1',connection.url)+input('key','API Key',connection.key,'password')+
-    input('model','模型 ID',connection.model)+(modelList.length?select('models',['选择模型',...modelList]):'')+
-    row(btn('拉取模型','models'),btn('测试连接','test'))+
-    `<label><input id="auto" type="checkbox" ${s.auto?'checked':''}> 每隔 N 楼自动刷新动态</label>`+
-    input('every','楼层间隔',s.every,'number')+btn('保存设置','settings','','wide primary'));
-}
-function threadPage() {
-  const t = thread(ui.thread);
-  const msgs = (s.chats[ui.thread] || []).map(m=>`<div class="bubble ${m.author==='我'?'mine':''}"><small>${esc(m.author)} · ${esc(m.time)}</small>\n${esc(m.text)}</div>`).join('');
-  return btn('‹ 返回','back')+' <b>'+esc(t.title)+'</b>'+
-    (t.private?art(ui.thread,s.people[ui.thread].skin):strip(t.members.map(n=>btn('@'+n,'mention',n))))+
-    (msgs || hint('还没有消息，打个招呼吧。'))+input('msg','输入消息')+btn('发送','send','','primary wide');
-}
-function timeline() {
-  return input('draft','分享此刻…')+row(btn('发布动态','post','','primary'),btn('刷新动态','moments'))+
-    s.posts.map(p=>box(`<div class="line">${p.author==='我'?'':art(p.author,s.people[p.author].skin)}<b>${p.author}</b><small>${esc(p.time)}</small></div>
-    <p>${esc(p.text)}</p>`+p.comments.map(c=>`<div class="comments">${esc(c.author)} · ${esc(c.text)}</div>`).join('')+
-      input('reply'+p.id,'写评论')+row(btn(p.liked?'♥ 已点赞':'♡ 点赞','like',p.id),btn('评论','comment',p.id)))).join('');
-}
-function groupPage() {
-  return '<details><summary>＋ 创建群聊</summary>'+input('group','群名')+select('members',contacts(),null,true)+
-    btn('创建并进入','create','','wide')+'</details><div class="list">'+
-    groups().filter(g=>g.members.length).map(g=>btn(g.title+' · '+g.members.length+' 人','thread',g.id,'person')).join('')+'</div>';
-}
-function socialPage() {
-  if (ui.thread) return threadPage();
-  return segments(['私聊','群聊','啾啾动态','设置'],'sub',ui.sub)+[()=>directory(false),groupPage,timeline,apiForm][ui.sub]();
-}
-function mapPage() {
-  const zones = regions(), zone = zones[ui.region], b = s.beacon;
-  const people = zone.residents.map(n=>btn(n+' · 找她聊聊','visit',n,'wide')).join('');
-  const waiting = names.filter(n=>!active(n));
-  const signal = modern() && waiting.length ? box('<h3>⚡ 跨维魔方信标波动点</h3>'+
-    (b?`<p style="color:${tint(b.name)}">${zones[b.region].title} · ${ships[b.name].faction} ／ ${ships[b.name].hull} · ${b.name}</p>`+
-      btn('出门接引','welcome','','wide gold'):hint('暂无信号'))+
-    hint('下次刷新 · '+Math.max(0,s.calledAt+beaconPeriod()-s.turn)+' 楼后')+
-    select('target',waiting)+row(btn('定向呼唤 💠30','call'),btn('共鸣刷新 ×'+s.charge,'pulse','','',!s.charge))):'';
-  return chart(zones,ui.region)+box('<h3>'+zone.title+'</h3>'+hint(people?zone.activity:'目前无人驻留')+
-    people+btn('前往此处','visit','','wide primary'))+signal;
+  const n=ui.ship, i=ui.skin, g=s.people[n], m=ships[n], skin=m.skins[i], open=owned(n,i);
+  const forms=m.skins.map((k,j)=>button(art(n,j,'thumb')+`<span>${!owned(n,j)?'🔒 ':g.skin===j?'✓ ':''}${esc(k.title)}</span>`,'skin',j,i===j?'on':'')).join('');
+  const unlocker=!g.arrived?btn('⚡ 定向呼唤 · 💠30','target',n,'wide'):
+    open?'':skin.oath?hint('缔结誓约后即可穿戴婚纱'):g.unlocked.includes(i)?'':
+      s.bag.ticket?btn('解锁换装 · 券 ×'+s.bag.ticket,'unlock',i,'wide'):btn('前往明石商会购买换装券','quick','store','wide');
+  const giftCount=s.bag.gifts[m.faction] || 0;
+  return `<div class="poster big">${art(n,i,'full')}<span class="nameplate"><b>${esc(skin.title)}</b>${m.faction} · ${m.hull} ／ S${i}</span></div>
+    <div class="form-sw">${forms}</div>`+
+    row(btn(i===g.skin?'✓ 当前穿搭':'设为当前穿搭','wear',i,'primary',!open || !g.arrived || g.skin===i),btn('🎨 复制生图 Tag','copy',i))+
+    unlocker+hint(skin.look)+(!g.arrived?'':box(`<h3>Lv.${g.lv} / ${ceiling(g)}　${levelStage(g)} · ${g.oath?'💍 已誓约':'未誓约'}</h3>`+
+    gauge('经验',g.xp,100)+gauge('好感 · '+affection(g),g.fav,100,'love')+gauge('心情',g.mood,100,'spirit')+
+    row(btn(m.faction+'礼物 ×'+giftCount,'gift','','',!giftCount || g.fav===100),btn('💬 私聊','thread',n))+
+    (g.cap<125?btn('心智突破 · 🪙800 💠30','awaken','','wide',g.lv!==g.cap):'')+
+    (g.oath?hint('誓约等级上限 Lv.130 · 婚纱已开放'):btn('💍 缔结神圣誓约 · 戒指 ×'+s.bag.ring,'oath','','gold wide',g.fav!==100 || !s.bag.ring)+hint('好感 100 且持戒可宣誓，解锁 Lv.130'))));
 }

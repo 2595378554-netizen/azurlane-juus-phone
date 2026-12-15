@@ -52,7 +52,7 @@ function dispatch(team,duration) {
 function collect(i) {
   const job = s.jobs[i];
   check(job && job.end <= s.turn,'委托尚未到期');
-  const bonus = Math.random() < .5, f = ships[pick(job.team)].faction;
+  const bonus = random() < .5, f = ships[pick(job.team)].faction;
   gain({gold:200*job.duration,mind:6*job.duration,gems:bonus ? 10 : 0});
   if (!bonus) s.bag.gifts[f] = (s.bag.gifts[f] || 0)+1;
   job.team.forEach(n => xp(n,25*job.duration));
@@ -63,7 +63,7 @@ function tick() {
   s.turn++;
   s.event = '';
   gain(output());
-  if (s.buildings[3] >= 4 && s.turn%3 === 0 && Math.random() < .45) gain({gems:5});
+  if (s.buildings[3] >= 4 && s.turn%3 === 0 && random() < .45) gain({gems:5});
   for (const n of s.beds) {
     const g = member(n);
     g.mood = Math.min(100,g.mood+10);
@@ -124,7 +124,7 @@ function finish(team,where,won) {
   team.forEach(n => { xp(n,exp); s.people[n].mood = Math.max(0,s.people[n].mood-10); });
   s.report = where + (won?' · 胜利':' · 撤退') + '｜全员经验 +' + exp;
   if (!won) return;
-  const drops = {gold:180*s.chapter,mind:boss ? 26 : 10,gems:Math.random()<.2 ? 8 : 0};
+  const drops = {gold:180*s.chapter,mind:boss ? 26 : 10,gems:random()<.2 ? 8 : 0};
   gain(drops);
   s.report += `｜物资 +${drops.gold} · 心智 +${drops.mind} · 红尖尖 +${drops.gems}`;
   if (!boss) s.node++;

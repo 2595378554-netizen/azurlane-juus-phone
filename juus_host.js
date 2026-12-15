@@ -1,267 +1,284 @@
-const chat = {type:'chat'};
-const vars = () => getVariables(chat);
-const clone = value => JSON.parse(JSON.stringify(value));
-let stopped = false, beforeLast, lastFloor, noticeTimer;
 P.__AZ_JUUS?.stop();
-const host = D.createElement('div');
-host.id = 'az-juus-root';
-const root = host.attachShadow({mode:'open'});
-root.innerHTML = SHELL;
-D.body.appendChild(host);
-const $ = selector => root.querySelector(selector);
-const val = id => $('#'+id).value.trim();
-const selected = id => Array.from($('#'+id).selectedOptions,o=>o.value);
-const main = $('main'), phone = $('#phone'), orb = $('#orb');
-function save() {
-  if (!s || stopped) return;
-  replaceVariables({...vars(),az_juus:clone(s),az_worldline:s.line,az_status_text:status()},chat);
+const host=D.createElement('div'), orb=D.createElement('button'), style=D.createElement('style');
+style.textContent=HOST_CSS; D.head.appendChild(style);
+host.id='az-juus-root';host.hidden=true;
+if(local)host.className='preview';
+const shell=D.createElement('div'), frame=D.createElement('iframe');
+shell.id='az-phone-box';frame.id='az-phone-frame';frame.title='JUUS 港区总控终端';
+shell.appendChild(frame);host.appendChild(shell);D.body.appendChild(host);
+orb.id='az-orb';orb.innerHTML=icon('dock');orb.title='JUUS · 点击展开，上下拖动';D.body.appendChild(orb);
+const root=frame.contentDocument;
+root.open();root.write(SHELL);root.close();
+const $=selector=>root.querySelector(selector);
+const main=$('#view'), sheet=$('#sheet'), phone=host;
+const val=id=>$('#'+id).value.trim();
+let dark=stored('az_juus_dark',false),noticeTimer;
+function theme(value,persist=true) {
+  dark=value;
+  root.documentElement.classList.toggle('dk',value);
+  $('#theme').innerHTML=icon(dark?'sun':'moon');
+  if(persist)P.localStorage.setItem('az_juus_dark',JSON.stringify(dark));
 }
+theme(dark,false);
 function notice(msg) {
-  const area = $('aside');
-  area.textContent = msg;
-  area.hidden = false;
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(()=>area.hidden=true,3200);
+  const area=$('aside');
+  area.textContent=msg;area.hidden=false;clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>area.hidden=true,3200);
 }
-function draw(reset=false) {
-  if (phone.hidden) return;
-  const scroll = reset ? 0 : main.scrollTop;
-  $('#sky').textContent = s ? s.time+' · '+s.weather : '等待世界线';
-  $('#funds').innerHTML = Object.entries(MONEY).map(([k,title])=>`<span>${title}<b>${s?s.funds[k]:'—'}</b></span>`).join('');
-  $('nav').innerHTML = tabs.map(([icon,title],i)=>`<button data-act="tab" data-v="${i}" class="${i===ui.tab?'on':''}"><b>${icon}</b>${title}${s && i===3 && ready()?' 🔴':''}</button>`).join('');
-  if (!s) { main.innerHTML = box('请先从首楼选择世界线，或滑到一篇文字开场白。'); return; }
-  const titles = ['啾啾通讯','舰娘档案',modern()?'都市生活圈':'港区海图',modern()?'居所与产业':'港区建设',modern()?'跨维裂隙':'舰队出击'];
-  main.innerHTML = `<div class="kicker">${s.line} ／ 第 ${s.turn} 回合</div><h2>${titles[ui.tab]}</h2>`+
-    [socialPage,()=>ui.ship?wardrobe():directory(true),mapPage,farmPage,fleetPage][ui.tab]();
-  main.scrollTop = ui.thread ? main.scrollHeight : scroll;
-  if (ui.ship) $('.strip .on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+function scrollPositions() {
+  return Array.from(root.querySelectorAll('[data-scroll]'),el=>[el.dataset.scroll,el.scrollLeft,el.scrollTop]);
 }
-function open() { phone.hidden = true; sync(); orb.hidden = true; phone.hidden = false; draw(); }
-function close() { phone.hidden = true; orb.hidden = false; }
-function reset() {
-  s = beforeLast = lastFloor = undefined;
-  pendingPrompt = recentBody = '';
-  ui = initUI();
-}
-function sync() {
-  if (stopped) return;
-  const last = getLastMessageId(), v = vars();
-  const logs = last >= 0 ? getChatMessages('0-'+last) : [];
-  const start = logs.findIndex(m => route.test(m.message));
-  const opening = logs[start]?.message || '';
-  if (start < 0 && logs[0]?.message==='{azur_start}') {
-    reset();
-    if (v.az_status_text) replaceVariables({...v,az_status_text:''},chat);
-    draw(); return;
-  }
-  const line = route.exec(opening)?.[1] || v.az_worldline || v.az_juus?.line;
-  if (![PORT,PEACE,CITY].includes(line)) { reset(); draw(); return; }
-  const scene = opening ? mentioned(opening) : v.az_juus?.scene || [];
-  const key = line+'#'+scene.join(',');
-  if (!s || line!==s.line || (opening && s.origin!==key)) {
-    reset();
-    const saved = v.az_juus;
-    if (saved?.line===line && (!opening || saved.origin===key)) s = clone(saved);
-    else {
-      s = initial(line,scene);
-      s.origin = key;
-      if (modern()) refreshBeacon();
-    }
-  }
-  const replies = logs.slice(start+1).filter(m => m.role==='assistant' && m.message.trim() && m.message!=='{azur_start}');
-  recentBody = logs.slice(-8).map(m=>m.message.replace(/<状态更新>[\s\S]*?<\/状态更新>/g,'')).join('\n');
-  // 近期重抽、编辑及删除可回滚至本楼之前。手动操作后保留已确认的手机交易。
-  if (beforeLast && (replies.length<s.turn || replies[s.turn-1]?.message!==lastFloor)) {
-    s = beforeLast;
-    beforeLast = lastFloor = undefined;
-  }
-  const old = s.turn;
-  let refresh = false;
-  for (let i=s.turn; i<replies.length; i++) {
-    const body = replies[i].message;
-    if (i===replies.length-1) { beforeLast = clone(s); lastFloor = body; }
-    tick();
-    if (modern() && !contacts().length) {
-      s.scene = mentioned(body.split('<状态更新>')[0]).slice(0,1);
-      s.scene.forEach(arrive);
-    }
-    parseDelta(body);
-    if (s.auto && s.turn%s.every===0) refresh = true;
-  }
-  if (!v.az_juus || v.az_juus.origin!==s.origin || old!==s.turn || v.az_juus.turn!==s.turn || v.az_status_text!==status()) save();
-  if (!root.activeElement?.matches('input,textarea,select')) draw();
-  if (refresh) {
-    const current = s;
-    moments().then(()=>{
-      if (s===current && !stopped) { save(); if (!root.activeElement?.matches('input,textarea,select')) draw(); }
-    }).catch(e=>{ console.warn('JUUS 动态刷新失败',e); if (s===current) notice(e.message); });
+function draw(resetScroll=false) {
+  if(!s || stopped)return;
+  const alert=ready() || s.unread || s.beacon || s.duel;
+  orb.classList.toggle('alert',!!alert);
+  if(host.hidden)return;
+  const positions=resetScroll?[]:scrollPositions(), y=resetScroll?0:main.scrollTop;
+  const title=ui.thread?thread(ui.thread).title:ui.ship || ({home:'港区总控',social:'通讯',dock:'船坞',map:'地图',port:modern()?'居所与产业':'港区'})[ui.tab];
+  const subtitle=ui.tab==='home'?'JUUS  /  COMMAND':ui.thread?(active(ui.thread)?ships[ui.thread].faction+' · '+ships[ui.thread].hull:thread(ui.thread).members.length+' 人'):s.line;
+  $('#clock').textContent=clockText()+' · '+clip(s.weather,4);
+  $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>{
+    const red={home:ready(),social:s.unread,map:s.beacon,port:s.duel || ready()}[k];
+    return button(icon(k)+v+(red?'<i></i>':''),'tab',k,k===ui.tab?'active':'');
+  }).join('');
+  const view={home:homePage,social:socialPage,dock:ui.ship?wardrobe:dockPage,map:mapPage,port:portPage};
+  const back=ui.thread || ui.ship;
+  main.innerHTML=`<header class="bar">${back?btn('‹','back','','round'):''}<h1>${esc(title)}<small>${esc(subtitle)}</small></h1>
+    ${ui.tab==='home'?button(icon('swap')+(trial?'预览中':'世界线'),'quick','swap','sm'):wallet()}</header>
+    <div class="body ${ui.thread?'sms-body':''} ${resetScroll?'enter':''}">${view[ui.tab]()}</div>`;
+  sheet.innerHTML=sheetBody();sheet.hidden=!ui.sheet;
+  main.inert=$('#nav').inert=!!ui.sheet;
+  if(ui.tab==='map')bindMap();
+  main.scrollTop=y;
+  if(ui.thread){const list=$('.bubbles');list.scrollTop=list.scrollHeight;}
+  for(const [id,x,top] of positions) {
+    const item=$('[data-scroll="'+id+'"]');
+    if(item){item.scrollLeft=x;item.scrollTop=top;}
   }
 }
-async function sendStory() {
-  const text = pendingPrompt;
-  pendingPrompt = '';
-  close();
-  await triggerSlash('/send '+text);
-  await triggerSlash('/trigger');
+function open() {
+  if(stopped)return;
+  sync();host.hidden=false;orb.hidden=true;draw();
 }
-function apiFields() {
-  connection.url = val('url');
-  connection.key = val('key');
-  connection.model = val('model');
+function close() {host.hidden=true;orb.hidden=false;}
+function tab(name) {
+  ui={...initUI(),tab:name,fold:ui.fold,drafts:ui.drafts,pending:ui.pending};
+  if(name==='social')s.unread=0;
+}
+function quick(id) {
+  if(id==='swap'){ui.sheet='guide';return;}
+  if(id==='dock'){tab('dock');return;}
+  if(id==='news' || id==='settings'){tab('social');ui.sub=id==='news'?2:3;return;}
+  tab('port');ui.farm={beds:1,jobs:1,store:2,fleet:3}[id];
+}
+function formSettings() {
+  const every=Number(val('every'));
+  check(Number.isSafeInteger(every) && every>0,'N 必须为正整数');
+  return {url:val('url'),key:val('key'),model:val('model'),auto:$('#auto').checked,every};
+}
+function persist(cfg) {
+  P.localStorage.setItem(configKey,JSON.stringify(cfg));
+  Object.assign(connection,cfg);ui.config=null;
 }
 async function copyTags(tags) {
-  if (P.navigator.clipboard) await P.navigator.clipboard.writeText(tags);
+  if(P.navigator.clipboard)await P.navigator.clipboard.writeText(tags);
   else {
-    const field=D.createElement('textarea');
-    field.value=tags; main.appendChild(field); field.select();
-    check(D.execCommand('copy'),'浏览器未允许复制，已选中可手动复制的 Tag');
+    const field=root.createElement('textarea');
+    field.value=tags;main.appendChild(field);field.select();
+    check(root.execCommand('copy'),'浏览器未允许复制，已选中可手动复制的 Tag');
     field.remove();
   }
   return '已复制当前造型 Tag';
 }
-const actions = {
-  tab(i){ ui = {...initUI(),tab:+i}; },
-  sub(i){ ui.sub = +i; },
-  farm(i){ ui.farm = +i; },
-  region(i){ ui.region = +i; },
-  back(){ ui.ship = ui.thread = ''; },
-  ship(n){ ui.ship=n; ui.skin=s.people[n].skin; },
-  skin(i){ ui.skin=+i; },
-  copy(i){ return copyTags(ships[ui.ship].skins[i].tags); },
-  unlock(i){ unlock(ui.ship,+i); },
-  wear(i){ wear(ui.ship,+i); return '已设为当前穿搭'; },
-  gift(){ gift(ui.ship); },
-  awaken(){ awaken(ui.ship); },
-  oath(){ swear(ui.ship); },
-  visit(n){ visit(ui.region,n); },
-  welcome,
-  call(){ refreshBeacon(val('target')); ui.region=s.beacon.region; },
-  pulse(){ refreshBeacon('',true); ui.region=s.beacon.region; },
-  upgrade(i){ upgrade(+i); },
-  buy(id){ buy(id,val('giftFac')); return '已放入背包'; },
-  bed(){ rest(val('tenant')); },
-  rest,
-  feed(i){ serve(+i); },
-  job(n){ dispatch(selected('crew'),+n); },
-  collect(i){ return collect(+i); },
-  best,
-  clear(){ formation([],[]); },
-  leave(n){ formation(...s.fleet.map(list=>list.filter(x=>x!==n))); },
-  join(i){ formation(...s.fleet.map((list,j)=>j===+i ? [...list,val('line'+i)] : list)); },
-  sortie(){ sortie(); }, duel(){ sortie(true); },
-  won(){ confirmDuel(true); }, lost(){ confirmDuel(false); },
-  thread(id){ ui.tab=0; ui.ship=''; ui.thread=id; ui.sub=active(id)?0:1; },
-  create(){ ui.thread=createGroup(val('group'),selected('members')); },
-  send(){ const text=val('msg'); $('#msg').value=''; return message(ui.thread,text); },
-  post(){ post('我',val('draft')); },
-  moments,
-  like(id){ like(+id); },
-  comment(id){ return discuss(+id,val('reply'+id)); },
-  async models(){ apiFields(); modelList=await request(true); return '已拉取 '+modelList.length+' 个模型'; },
-  async test(){ apiFields(); await testApi(); return '连接成功'; },
-  settings(){
-    const n = Number(val('every'));
-    check(Number.isSafeInteger(n) && n>0,'N 必须为正整数');
-    apiFields(); s.auto=$('#auto').checked; s.every=n;
-    return '设置已保存';
+function confirmPick() {
+  const [n]=ui.chosen;
+  check(n && ui.chosen.every(x=>pickable(x,ui.mode)),'请选择可用的舰娘');
+  switch(ui.mode) {
+    case 'group':ui.thread=createGroup(val('group'),ui.chosen);break;
+    case 'mention':ui.drafts[ui.thread]=(ui.drafts[ui.thread] || '')+'@'+n+' ';break;
+    case 'call':actions.target(n);break;
+    case 'gift':perform('gift',n);break;
+    case 'holiday':perform('holiday',ui.item,n);break;
+    case 'bed':perform('rest',n);break;
+    case 'job':perform('dispatch',ui.chosen,[3,5,8][ui.duration]);break;
+    case 'line0':case 'line1':perform('formation',...s.fleet.map((r,i)=>ui.mode==='line'+i?[...r,n]:r));break;
   }
+  ui.sheet='';
+}
+const actions={
+  tab,quick,choose,confirm:confirmPick,pick:pickSheet,
+  dismiss(){ui.sheet=ui.sheet==='release'?'picker':'';},
+  duration(i){ui.duration=+i;},
+  release(n){ui.release=n;ui.sheet='release';},
+  free(){perform('release',ui.release);ui.sheet='picker';},
+  sub(i){ui.sub=+i;ui.q='';ui.fac='全部阵营';},
+  farm(i){ui.farm=+i;},
+  theme(){theme(!dark);},
+  line(line){
+    check(trial || local,'当前聊天已锚定');
+    if(local)P.previewWorld(line);
+    else {previewLine(line);draw(true);}
+  },
+  launch(){
+    check(trial,'当前聊天已锚定');
+    pendingPrompt=`【世界线：${s.line}】\n首发登场舰娘为：${s.scene.join('、')}（请从此刻的见面写起，她们会如何回应？）`;
+  },
+  back(){
+    if(ui.thread && ui.fromDock){ui.thread='';ui.tab='dock';ui.fromDock=false;return;}
+    if(ui.ship && ui.fromHome){ui.tab='home';ui.fromHome=false;}
+    ui.ship=ui.thread='';
+  },
+  ship(n){ui.fromHome=ui.tab==='home';ui.backScroll=main.scrollTop;ui.tab='dock';ui.ship=n;ui.skin=s.people[n].skin;},
+  skin(i){ui.skin=+i;},
+  copy(i){return copyTags(ships[ui.ship].skins[i].tags);},
+  unlock(i){perform('unlock',ui.ship,+i);},
+  wear(i){perform('wear',ui.ship,+i);return '已设为当前穿搭';},
+  gift(){perform('gift',ui.ship);},
+  awaken(){perform('awaken',ui.ship);},
+  oath(){perform('swear',ui.ship);},
+  locate(){tab('map');ui.region=s.beacon.region;ui.sheet='region';},
+  region(i){ui.region=+i;ui.sheet='region';ui.focus='';},
+  resident(data){const [i,n]=data.split(':');ui.region=+i;ui.sheet='region';ui.focus=n;},
+  visit(n){perform('visit',ui.region,n);ui.sheet='';},
+  welcome(){perform('welcome',s.beacon?.name);ui.sheet='';},
+  target(n){perform('refreshBeacon',n);actions.locate();},
+  pulse(){perform('refreshBeacon','',true);ui.region=s.beacon.region;},
+  layer(key){chart[key]=!chart[key];saveChart();},
+  upgrade(i){perform('upgrade',+i);},
+  product(id){ui.item=id;ui.sheet='shop';ui.giftFac=factionList[1];},
+  present(f){ui.giftFac=f;pickSheet('gift');},
+  buy(id){check(shelves().includes(id),'商品已下架');perform('buy',id,ui.giftFac);ui.sheet='';return '已放入背包';},
+  rest(n){perform('rest',n);},
+  feed(i){perform('serve',+i);},
+  collect(i){return perform('collect',+i);},
+  harvest(){return perform('harvest');},
+  best(){perform('best');},
+  clear(){perform('formation',[],[]);},
+  leave(n){perform('formation',...s.fleet.map(list=>list.filter(x=>x!==n)));},
+  sortie(){perform('sortie');},duel(){perform('sortie',true);},
+  won(){perform('confirmDuel',true);},lost(){perform('confirmDuel',false);},
+  thread(id){thread(id);ui.fromDock=ui.tab==='dock';ui.tab='social';ui.thread=id;ui.sub=active(id)?0:1;s.unread=0;},
+  async send(){
+    const id=ui.thread,text=val('msg');
+    check(!ui.pending && text,'请输入消息，等上一条回复完成后发送');
+    ui.pending=id;ui.drafts[id]='';$('#msg').value='';
+    const current=s;
+    try {const waiting=message(id,text);draw();return await waiting;}
+    finally {if(current===s){ui.pending='';draw();}}
+  },
+  edit(i){ui.sheet='edit';ui.index=+i;},
+  applyEdit(){changeMessage(ui.thread,ui.index,val('edit'));ui.sheet='';},
+  delete(i){ui.sheet='delete';ui.index=+i;},
+  removeMsg(){changeMessage(ui.thread,ui.index,null);ui.sheet='';},
+  regen(i){return regenerate(ui.thread,+i);},
+  post(){post('我',val('draft'));ui.post='';},
+  moments(){return moments();},
+  like(id){like(+id);},
+  comment(id){return discuss(+id,val('reply'+id));},
+  async models(){ui.config=formSettings();modelList=await request(true,null,ui.config);return '已拉取 '+modelList.length+' 个模型';},
+  model(id){ui.config={...formSettings(),model:id};},
+  async test(){ui.config=formSettings();await testApi(ui.config);return '连接成功';},
+  settings(){persist(formSettings());return '设置已保存';},
+  forget(){persist({url:'',key:'',model:'',auto:true,every:5});modelList=[];return '已清除本地配置';}
 };
-const navigation = ['tab','sub','farm','region','ship','skin','thread','back','copy','models','test'];
+const fresh=['tab','sub','farm','ship','thread','back','quick','line'];
+const writes=['free','confirm','unlock','wear','gift','awaken','oath','visit','welcome','target','pulse','upgrade','buy',
+  'rest','feed','collect','harvest','best','clear','leave','sortie','duel','won','lost','send','applyEdit','removeMsg','regen','post','moments','like','comment','tab','thread','quick'];
 async function run(action,value='') {
-  if (action==='close') { close(); return; }
-  if (!s || stopped) return;
-  if (action==='mention') { $('#msg').value+='@'+value+' '; $('#msg').focus(); return; }
-  const current = s, local = navigation.includes(action);
-  const result = actions[action](value);
-  if (!local) {
-    beforeLast = undefined;
-    save();
+  if(action==='close'){close();return;}
+  if(action==='light'){changeLight(value);return;}
+  if(fresh.includes(action))$('aside').hidden=true;
+  if(action==='zoom'){
+    if(value==='reset'){Object.assign(chart,{x:0,y:0,k:1});mapTransform();}
+    else zoom(value==='in'?1.35:1/1.35);
+    saveChart();
+    return;
   }
-  if (pendingPrompt) await sendStory();
-  const info = await result;
-  if (s!==current || stopped) return;
-  if (result instanceof Promise && !local) save();
-  draw(['tab','sub','farm','ship','thread','back','create'].includes(action));
-  if (info) notice(info);
+  if(!s || stopped)return;
+  const current=s;
+  if(['fac','hull','vow','arrived','filter','giftFac'].includes(action))ui[action]=value;
+  else {
+    const result=actions[action](value);
+    const info=result instanceof Promise?await result:result;
+    if(stopped || current!==s)return;
+    if(writes.includes(action))save();
+    if(info)notice(info);
+  }
+  draw(fresh.includes(action) || action==='skin');
+  if(action==='back' && !ui.ship)main.scrollTop=ui.backScroll;
+  if(action==='quick' && value==='jobs')$('#jobs')?.scrollIntoView({block:'start'});
+  if(action==='confirm' && ui.thread)$('#msg').focus();
+  if(pendingPrompt){
+    const text=pendingPrompt;pendingPrompt='';
+    if(trial && action!=='launch'){notice('预览中，未发送正文');return;}
+    close();
+    try {await triggerSlash('/send '+text);await triggerSlash('/trigger');}
+    catch(e){open();throw e;}
+  }
 }
 root.addEventListener('click',async e=>{
+  if(e.target===sheet){ui.sheet='';draw();return;}
   const target=e.target.closest('[data-act]');
-  if (!target || target.disabled) return;
+  if(!target || target.disabled)return;
   const {act,v}=target.dataset;
-  if (['send','test','models','moments','comment'].includes(act)) target.disabled=true;
-  try { await run(act,v); }
-  catch (err) { notice(err.message); }
-  finally { if (target.disabled) target.disabled=false; }
+  const lock=['send','test','models','moments','comment','regen'].includes(act);
+  if(lock)target.disabled=true;
+  try {await run(act,v);}
+  catch(err){notice(err.message);}
+  finally {if(lock)target.disabled=false;}
 });
 root.addEventListener('input',e=>{
-  if (e.target.id!=='search' || e.isComposing) return;
-  ui.q=e.target.value;
-  const pos=e.target.selectionStart;
+  const el=e.target,id=el.id;
+  if(id==='group')ui.group=el.value;
+  if(id==='msg')ui.drafts[ui.thread]=el.value;
+  if(id==='draft')ui.post=el.value;
+  if(['model','url','key','every','auto'].includes(id))ui.config={
+    url:val('url'),model:val('model'),key:val('key'),every:val('every'),auto:$('#auto').checked
+  };
+  if(!['search','query'].includes(id) || e.isComposing)return;
+  ui[id==='search'?'q':'query']=el.value;
+  const pos=el.selectionStart;
   draw(true);
-  $('#search').focus();
-  $('#search').setSelectionRange(pos,pos);
+  $('#'+id).focus();$('#'+id).setSelectionRange(pos,pos);
 });
-root.addEventListener('change',e=>{
-  const {id,value}=e.target;
-  if (id==='models' && e.target.selectedIndex>0) $('#model').value=value;
-  if (['fac','hull','vow'].includes(id)) { ui[id]=value; draw(true); }
-});
+root.addEventListener('toggle',e=>{if(e.target.dataset?.fold)ui.fold[e.target.dataset.fold]=e.target.open;},true);
 root.addEventListener('keydown',e=>{
-  e.stopPropagation();
-  if (e.key==='Escape') close();
-  if (e.key==='Enter' && e.target.id==='msg' && !e.isComposing) $('[data-act="send"]').click();
-  if (e.key==='Enter' && e.target.matches('g[data-act]')) run('region',e.target.dataset.v);
+  if(e.key==='Escape'){if(ui.sheet){ui.sheet='';draw();}else close();}
+  if(e.key==='Enter' && e.target.id==='msg' && !e.isComposing)$('[data-act="send"]').click();
 });
+root.addEventListener('error',e=>{if(e.target.tagName==='IMG')imageError(e.target);},true);
 root.addEventListener('load',e=>{
-  if (e.target.tagName==='IMG' && !LOCAL_ART && e.target.dataset.cdn) activeCdn=+e.target.dataset.cdn;
+  const img=e.target;
+  if(img.tagName!=='IMG' || !img.dataset.files)return;
+  if(!local)goodMirror.set(img.dataset.files.split('|')[img.dataset.index],routes.findIndex(base=>img.src.startsWith(base)));
+  img.classList.add('loaded');
 },true);
-root.addEventListener('error',e=>{
-  if (e.target.tagName!=='IMG') return;
-  const meta=e.target.dataset, list=artPaths(meta.ship,+meta.skin);
-  if (!LOCAL_ART) {
-    const tries=(+meta.tries||0)+1;
-    if (tries < IMG_CDNS.length) {
-      meta.tries=tries;
-      meta.cdn=(+meta.cdn+1)%IMG_CDNS.length;
-      e.target.src=artURL(list[+meta.step],+meta.cdn);
-      return;
-    }
-    meta.tries=0;
-  }
-  const next=list[++meta.step];
-  if (!next) e.target.remove();
-  else { meta.cdn=activeCdn; e.target.src=artURL(next,activeCdn); }
-},true);
-let drag, moved=false;
+host.addEventListener('click',e=>{if(e.target===host)close();});
+let drag,moved=false;
 orb.addEventListener('pointerdown',e=>{
   drag={y:e.clientY,top:orb.getBoundingClientRect().top};
-  moved=false; orb.setPointerCapture(e.pointerId);
+  moved=false;orb.setPointerCapture(e.pointerId);
 });
 orb.addEventListener('pointermove',e=>{
-  if (!drag) return;
+  if(!drag)return;
   const dy=e.clientY-drag.y;
-  if (Math.abs(dy)>4) moved=true;
-  if (moved) orb.style.top=clamp(drag.top+dy,5,P.innerHeight-64)+'px';
+  if(Math.abs(dy)>4)moved=true;
+  if(moved)orb.style.top=clamp(drag.top+dy,5,P.innerHeight-64)+'px';
 });
 orb.addEventListener('lostpointercapture',()=>drag=null);
-orb.addEventListener('click',()=>{ if (!moved) open(); moved=false; });
+orb.addEventListener('click',()=>{if(!moved)open();moved=false;});
 const subscriptions=[];
-function listen(event,fn) {
-  if (event) subscriptions.push(eventOn(event,fn));
-}
+function listen(event,fn){if(event)subscriptions.push(eventOn(event,fn));}
 function stop() {
-  stopped=true;
-  clearTimeout(noticeTimer);
+  stopped=true;clearTimeout(noticeTimer);
   subscriptions.forEach(sub=>sub?.stop?.());
-  localURLs.forEach(url=>P.URL.revokeObjectURL(url));
-  localURLs.clear();
-  host.remove();
-  if (P.__AZ_JUUS?.stop===stop) delete P.__AZ_JUUS;
+  host.remove();orb.remove();style.remove();
+  if(P.__AZ_JUUS?.stop===stop)delete P.__AZ_JUUS;
 }
-P.__AZ_JUUS = {open,close,stop};
+P.__AZ_JUUS={open,close,stop,theme};
 window.addEventListener('pagehide',stop,{once:true});
-for (const e of ['MESSAGE_SENT','MESSAGE_RECEIVED','MESSAGE_SWIPED','MESSAGE_EDITED','MESSAGE_DELETED',
-  'GENERATION_STARTED','GENERATION_AFTER_COMMANDS','GENERATION_ENDED']) listen(tavern_events[e],sync);
-listen(tavern_events.CHAT_CHANGED,()=>{ reset(); close(); sync(); });
-if (typeof getButtonEvent==='function') listen(getButtonEvent('⚓ JUUS'),open);
+for(const e of ['MESSAGE_SENT','MESSAGE_RECEIVED','MESSAGE_SWIPED','MESSAGE_EDITED','MESSAGE_DELETED',
+  'GENERATION_STARTED','GENERATION_AFTER_COMMANDS','GENERATION_ENDED'])listen(tavern_events[e],sync);
+listen(tavern_events.CHAT_CHANGED,()=>{reset();close();sync();});
+if(typeof getButtonEvent==='function')listen(getButtonEvent('⚓ JUUS'),open);
 sync();

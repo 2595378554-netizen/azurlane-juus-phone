@@ -6,7 +6,8 @@ const P = window.parent, D = P.document;
 const unique = list => [...new Set(list)];
 const clip = (text, n) => text.length <= n ? text : text.slice(0, n-1) + '…';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const pick = list => list[Math.floor(Math.random() * list.length)];
+let random = Math.random;
+const pick = list => list[Math.floor(random() * list.length)];
 const known = n => Object.hasOwn(ships, n);
 const splitNames = str => unique(str.split(/[，、,｜|／/；; \n]+/).filter(known));
 const matchers = names.map(n => [n, new RegExp(ships[n].match || n, 'u')]);
@@ -45,7 +46,7 @@ function initial(line, scene) {
     buildings:Array(4).fill(end ? 5 : 1), beds:[], buff:null, jobs:[],
     bag:{ring:0, ticket:0, gifts:{}}, beacon:null, charge:0, calledAt:0,
     fleet:[[],[]], chapter:1, node:1, report:'', chats:{}, custom:[], posts:[], notes:[], seq:0,
-    auto:true, every:5
+    unread:0
   };
 }
 function pay(cost) {
