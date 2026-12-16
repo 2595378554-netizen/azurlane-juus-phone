@@ -8,7 +8,7 @@ from juus_ui import SHELL, HOST_CSS
 from juus_regex import regex_pack, worldbook, script_id
 
 DIST = ROOT / "dist"
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 SCRIPT_PREFIX = "酒馆助手脚本-碧蓝大世界·JUUS终端-"
 
 

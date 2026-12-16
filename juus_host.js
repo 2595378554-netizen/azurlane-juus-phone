@@ -6,7 +6,7 @@ if(local)host.className='preview';
 const shell=D.createElement('div'), frame=D.createElement('iframe');
 shell.id='az-phone-box';frame.id='az-phone-frame';frame.title='JUUS 港区总控终端';
 shell.appendChild(frame);host.appendChild(shell);D.body.appendChild(host);
-orb.id='az-orb';orb.innerHTML=icon('dock');orb.title='JUUS · 点击展开，上下拖动';D.body.appendChild(orb);
+orb.id='az-orb';orb.innerHTML=icon('dock');orb.title='JUUS · 点击展开，拖动后自动贴边';D.body.appendChild(orb);
 const root=frame.contentDocument;
 root.open();root.write(SHELL);root.close();
 const $=selector=>root.querySelector(selector);
@@ -62,7 +62,7 @@ function open() {
   if(stopped)return;
   sync();host.hidden=false;orb.hidden=true;draw();
 }
-function close() {host.hidden=true;orb.hidden=false;}
+function close() {host.hidden=true;orb.hidden=false;placeOrb(orbDock.side,orbDock.top,false);}
 function tab(name) {
   ui={...initUI(),tab:name,fold:ui.fold,drafts:ui.drafts,sticks:ui.sticks,pending:ui.pending};
   if(name==='social')s.unread=0;
@@ -278,23 +278,75 @@ root.addEventListener('load',e=>{
   img.classList.add('loaded');
 },true);
 host.addEventListener('click',e=>{if(e.target===host)close();});
-let drag,moved=false;
+const orbKey='az_juus_orb_pos',orbGap=16,orbPad=8;
+const orbSize=()=>orb.offsetWidth || 54;
+const viewBox=()=>({
+  w:P.innerWidth || D.documentElement?.clientWidth || 1280,
+  h:P.innerHeight || D.documentElement?.clientHeight || 840
+});
+let orbDock={side:'right',top:Math.round(viewBox().h*0.44)};
+function placeOrb(side,top,animate=false) {
+  const {w,h}=viewBox(), size=orbSize();
+  const maxX=Math.max(orbPad,w-size-orbGap);
+  const left=side==='left'?Math.min(orbGap,maxX):maxX;
+  const y=clamp(Number.isFinite(top)?top:Math.round(h*0.44),orbPad,Math.max(orbPad,h-size-orbPad));
+  orbDock={side:side==='left'?'left':'right',top:y};
+  orb.classList.toggle('snap',animate);
+  orb.style.right='auto';
+  orb.style.left=left+'px';
+  orb.style.top=y+'px';
+}
+{
+  const savedOrb=stored(orbKey,null);
+  if(savedOrb && (savedOrb.side==='left' || savedOrb.side==='right') && Number.isFinite(savedOrb.top)) {
+    placeOrb(savedOrb.side,savedOrb.top,false);
+  } else placeOrb('right',Math.round(viewBox().h*0.44),false);
+}
+const onHostResize=()=>placeOrb(orbDock.side,orbDock.top,false);
+P.addEventListener?.('resize',onHostResize);
+let drag,moved=false,dragEndedAt=0;
 orb.addEventListener('pointerdown',e=>{
-  drag={y:e.clientY,top:orb.getBoundingClientRect().top};
-  moved=false;orb.setPointerCapture(e.pointerId);
+  if(e.button && e.button!==0)return;
+  const rect=orb.getBoundingClientRect?.();
+  const left=rect && rect.width?rect.left:(parseFloat(orb.style.left) || 0);
+  const top=rect && rect.height?rect.top:(parseFloat(orb.style.top) || orbDock.top);
+  drag={x:e.clientX,y:e.clientY,left,top};
+  moved=false;
+  orb.classList.remove('snap');
+  orb.setPointerCapture?.(e.pointerId);
 });
 orb.addEventListener('pointermove',e=>{
   if(!drag)return;
-  const dy=e.clientY-drag.y;
-  if(Math.abs(dy)>4)moved=true;
-  if(moved)orb.style.top=clamp(drag.top+dy,5,P.innerHeight-64)+'px';
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!moved && Math.hypot(dx,dy)>4){moved=true;orb.classList.add('dragging');}
+  if(moved){
+    const {w,h}=viewBox(), size=orbSize();
+    orb.style.right='auto';
+    orb.style.left=clamp(drag.left+dx,orbPad,Math.max(orbPad,w-size-orbPad))+'px';
+    orb.style.top=clamp(drag.top+dy,orbPad,Math.max(orbPad,h-size-orbPad))+'px';
+  }
 });
-orb.addEventListener('lostpointercapture',()=>drag=null);
-orb.addEventListener('click',()=>{if(!moved)open();moved=false;});
+function finishOrbDrag() {
+  if(!drag)return;
+  const wasMoved=moved;
+  drag=null;moved=false;
+  orb.classList.remove('dragging');
+  if(!wasMoved)return;
+  dragEndedAt=Date.now();
+  const {w}=viewBox(), size=orbSize();
+  const left=parseFloat(orb.style.left) || 0, top=parseFloat(orb.style.top);
+  placeOrb(left+size/2<w/2?'left':'right',top,true);
+  try{P.localStorage.setItem(orbKey,JSON.stringify(orbDock));}catch{}
+}
+orb.addEventListener('pointerup',finishOrbDrag);
+orb.addEventListener('pointercancel',finishOrbDrag);
+orb.addEventListener('lostpointercapture',finishOrbDrag);
+orb.addEventListener('click',()=>{if(Date.now()-dragEndedAt<350)return;open();});
 const subscriptions=[];
 function listen(event,fn){if(event)subscriptions.push(eventOn(event,fn));}
 function stop() {
   stopped=true;clearTimeout(noticeTimer);
+  P.removeEventListener?.('resize',onHostResize);
   releaseStickers();
   subscriptions.forEach(sub=>sub?.stop?.());
   host.remove();orb.remove();style.remove();

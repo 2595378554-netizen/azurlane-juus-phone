@@ -24,6 +24,9 @@ HOST_CSS = """
 #az-orb{position:fixed;z-index:2147483599;right:16px;top:44%;width:54px;height:54px;display:grid;place-items:center;
  border-radius:50%;padding:0;cursor:grab;touch-action:none;user-select:none;color:white;border:2px solid #fff;
  background:linear-gradient(145deg,#68dbff,#1c76dd 64%,#0c43ab);box-shadow:0 6px 24px #0074dd60,inset 0 0 0 3px #fff3}
+#az-orb.dragging{cursor:grabbing}
+#az-orb.snap{transition:left .22s cubic-bezier(.22,1,.36,1),top .22s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){#az-orb.snap{transition:none}}
 #az-orb svg{width:31px;height:31px;--tone:#ffd685}
 #az-orb.alert:after{content:'';position:absolute;right:0;top:0;border-radius:50%;background:#fa5067;width:10px;height:10px;border:2px solid white}
 #az-juus-root.preview{background:transparent;backdrop-filter:none;pointer-events:none}
